@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste do Ritmo</title><meta name="robots" content="noindex"><meta name="theme-color" content="#E8D8CE"><link rel="icon" href="../icone-192.png">
+<style>
+@font-face{font-family:Mulish;src:url(../mulish.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(../garamond-600.woff2) format("woff2");font-weight:600;font-display:swap}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#E8D8CE;color:#3B2F2A;font:17px/1.55 Mulish,Arial,sans-serif;padding:20px 14px 48px}
+main{max-width:720px;margin:0 auto}
+.card{background:#FBF7F4;border:1px solid #DCC8BC;padding:clamp(18px,5vw,30px);margin-bottom:14px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 6px}h1{font-size:36px}h2{font-size:26px}h3{font-size:22px}
+p{margin:0 0 12px}.p{color:#6B554C;font-size:15px}a{color:#7A4E46}
+button,.bt{font:700 16px/1.2 Mulish,Arial,sans-serif;min-height:46px;padding:10px 18px;border:1px solid #7A6258;background:#7A6258;color:#FBF7F4;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.g{background:transparent;color:#3B2F2A;border-color:#C9AFA3}button:disabled{opacity:.55}
+:focus-visible{outline:3px solid #B98F88;outline-offset:2px}
+.l{display:flex;gap:8px;flex-wrap:wrap}
+label,legend{font-weight:700;display:block;margin:16px 0 6px;padding:0}fieldset{border:0;margin:0;padding:0;min-width:0}
+input[type=text],input[type=number],textarea,select{font:16px/1.4 Mulish,Arial,sans-serif;width:100%;min-height:46px;padding:10px 12px;border:1px solid #B79D91;background:#fff;color:#3B2F2A}
+textarea{min-height:84px;resize:vertical}
+.op{display:flex;flex-wrap:wrap;gap:8px}.op label{margin:0;font-weight:400;border:1px solid #C9AFA3;padding:10px 14px;display:flex;gap:8px;align-items:center;min-height:46px;cursor:pointer}.op input{accent-color:#7A6258;width:18px;height:18px;margin:0}
+.op label:has(:checked){background:#E8D8CE;border-color:#7A6258}
+.ok{border-left:4px solid #7A6258}</style></head><body><main>
+<div class="card">
+ <h1>Teste do Ritmo</h1>
+ <p>De 4 a 17 de janeiro, você usa o Ritmo do seu jeito e responde a duas rodadas curtas de perguntas. Quem participar até o fim ganha 1 ano de assinatura grátis.</p>
+ <p class="p" id="quem"></p>
+ <div id="s-entrar"><button id="entrar">Entrar com Google e participar</button></div>
+ <p class="p" id="msg" role="status" style="margin:10px 0 0">Carregando...</p>
+</div>
+<form class="card" id="s-ficha" hidden>
+ <h2>Sua inscrição</h2>
+ <label for="nome">Qual é o seu nome?</label><input type="text" id="nome" maxlength="80" required autocomplete="name">
+ <fieldset><legend>Onde você vai usar o Ritmo?</legend><div class="op"><label><input type="checkbox" name="ap" value="Celular Android">Celular Android</label><label><input type="checkbox" name="ap" value="iPhone">iPhone</label><label><input type="checkbox" name="ap" value="Tablet">Tablet</label><label><input type="checkbox" name="ap" value="Computador">Computador</label></div></fieldset>
+ <p class="p" style="margin-top:16px">A responsável pelo teste vê seu nome, seu e-mail, seus aparelhos, os dias em que você abriu o Ritmo e as respostas desta página. O que você anota no app não aparece para ela no painel do teste. <a href="../privacidade/">Política de privacidade</a></p>
+ <button>Participar do teste</button>
+</form>
+<div class="card" id="s-dentro" hidden>
+ <h2 id="oi"></h2>
+ <ol style="margin:0 0 14px;padding-left:22px">
+  <li>Abra o Ritmo com esta mesma conta Google.</li>
+  <li>Toque em "Adicionar ícone" para deixar o app na tela do aparelho.</li>
+  <li>Use por duas semanas. As perguntas abrem aqui e avisamos dentro do app.</li>
+ </ol>
+ <p class="p">Conectar o Google Agenda é opcional. O Google mostra um aviso de app não verificado, porque o Ritmo ainda está em teste. Para continuar, toque em "Avançado" e em "Acessar".</p>
+ <a class="bt" href="../app/">Abrir o Ritmo</a>
+</div>
+<form class="card" id="f1" hidden>
+ <h2>Perguntas da primeira semana</h2>
+ <fieldset><legend>Você conseguiu entrar no Ritmo sem ajuda?</legend><div class="op"><label><input type="radio" name="entrou" value="Sim" required>Sim</label><label><input type="radio" name="entrou" value="Não" required>Não</label></div></fieldset>
+ <label for="travou">Em que ponto você travou, se travou?</label><textarea id="travou" name="travou" maxlength="1500"></textarea>
+ <fieldset><legend>Qual tela você mais usou?</legend><div class="op"><label><input type="radio" name="mais" value="Hoje" required>Hoje</label><label><input type="radio" name="mais" value="Semana" required>Semana</label><label><input type="radio" name="mais" value="Agenda" required>Agenda</label><label><input type="radio" name="mais" value="Estudos" required>Estudos</label><label><input type="radio" name="mais" value="Dinheiro" required>Dinheiro</label><label><input type="radio" name="mais" value="Mais" required>Mais</label></div></fieldset>
+ <label for="duvida">Alguma palavra ou botão deixou dúvida?</label><textarea id="duvida" name="duvida" maxlength="1500"></textarea>
+ <div style="margin-top:16px"><button>Enviar respostas</button></div>
+</form>
+<form class="card" id="f2" hidden>
+ <h2>Perguntas finais</h2>
+ <label for="continuar">O que faria você continuar usando o Ritmo?</label><textarea id="continuar" name="continuar" maxlength="1500" required></textarea>
+ <label for="parar">O que faria você parar?</label><textarea id="parar" name="parar" maxlength="1500" required></textarea>
+ <label for="faltou">Faltou alguma coisa?</label><textarea id="faltou" name="faltou" maxlength="1500"></textarea>
+ <fieldset><legend>Você pagaria pelo Ritmo?</legend><div class="op"><label><input type="radio" name="pagaria" value="Sim" required>Sim</label><label><input type="radio" name="pagaria" value="Talvez" required>Talvez</label><label><input type="radio" name="pagaria" value="Não" required>Não</label></div></fieldset>
+ <label for="quanto">Quanto acha justo por mês, em reais?</label><input type="number" id="quanto" name="quanto" min="0" max="999" step="0.01" inputmode="decimal">
+ <label for="indicaria">Para quem você indicaria?</label><textarea id="indicaria" name="indicaria" maxlength="1500"></textarea>
+ <div style="margin-top:16px"><button>Enviar respostas</button></div>
+</form>
+<div class="card ok" id="s-rodadas" hidden><h2>Suas rodadas</h2><p id="r1s" style="margin:0 0 4px"></p><p id="r2s" style="margin:0"></p></div>
+</main><script src="../app/nuvem-cf25ebff.js"></script><script>
+const D={ini:'2027-01-04',r1:'2027-01-10',r2:'2027-01-17',fim:'2027-01-17',limite:'2027-01-24'};
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const $=i=>document.getElementById(i);
+let ficha=null;
+const ERRO={'auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/popup-blocked':'O navegador bloqueou a janela do Google. Libere as janelas para este site e toque de novo.','auth/network-request-failed':'Sem internet agora. Tente de novo quando voltar.'};
+function tela(p){
+ $('s-entrar').hidden=!!p;$('quem').textContent=p?'Você entrou como '+p.email+'.':'';
+ $('s-ficha').hidden=!p||!!ficha;$('s-dentro').hidden=!p||!ficha;$('s-rodadas').hidden=!p||!ficha;
+ const h=hoje(),um=ficha&&ficha.r1,dois=ficha&&ficha.r2,aberto=h<=D.limite;
+ $('f1').hidden=!ficha||!!um||h<D.r1||!aberto;$('f2').hidden=!ficha||!!dois||h<D.r2||!aberto;
+ if(!ficha)return;
+ $('oi').textContent='Olá, '+ficha.nome+'. Você está no teste.';
+ const s=(r,d,t)=>r?t+': respondida. Obrigada!':h<d?t+': abre em '+d.slice(8)+' de janeiro.':aberto?t+': aberta nesta página.':t+': encerrada.';
+ $('r1s').textContent=s(um,D.r1,'Primeira semana');$('r2s').textContent=s(dois,D.r2,'Perguntas finais');
+}
+let pessoa=null;
+const falha=e=>{$('msg').textContent=e&&e.code==='permission-denied'?'A inscrição ainda não está aberta. Tente mais tarde.':'Não consegui salvar agora. Confira a internet e tente de novo.'};
+if(!window.nuvem)$('msg').textContent='Não consegui carregar. Recarregue a página.';
+else{
+ $('entrar').onclick=async()=>{$('msg').textContent='';try{await nuvem.entrar()}catch(e){$('msg').textContent=ERRO[e.code]??'Não consegui entrar agora. Tente de novo.'}};
+ nuvem.aoMudarPessoa(async p=>{pessoa=p;ficha=null;
+  if(!p){tela(null);$('msg').textContent='';return}
+  $('s-entrar').hidden=true;$('msg').textContent='Carregando...';
+  try{if(!await nuvem.convidado()){$('s-entrar').hidden=false;$('entrar').textContent='Entrar com outra conta';$('msg').textContent='O e-mail '+p.email+' não está na lista de convidados. Entre com o e-mail convidado ou peça a quem te convidou para incluir este.';return}
+   ficha=await nuvem.teste.ler();$('msg').textContent='';if(!$('nome').value)$('nome').value=p.nome.split(' ')[0]}catch(e){falha(e);return}
+  tela(p)});
+ const envia=(f,monta)=>{f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;$('msg').textContent='';
+  try{const o=monta(new FormData(f));if(o){await nuvem.teste.gravar(o);ficha={...ficha,...o};tela(pessoa);scrollTo(0,0);$('msg').textContent='Pronto, recebemos.'}}catch(x){falha(x);$('msg').scrollIntoView({block:'center'})}b.disabled=false}};
+ envia($('s-ficha'),d=>{const ap=d.getAll('ap');if(!ap.length){$('msg').textContent='Marque pelo menos um aparelho.';$('msg').scrollIntoView({block:'center'});return null}return{nome:$('nome').value.trim()||'Sem nome',aparelhos:ap,entrou:hoje()}});
+ envia($('f1'),d=>({r1:{...Object.fromEntries(d),em:hoje()}}));
+ envia($('f2'),d=>({r2:{...Object.fromEntries(d),em:hoje()}}));
+}
+</script></body></html>

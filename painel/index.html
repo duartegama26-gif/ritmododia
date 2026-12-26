@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel do teste</title><meta name="robots" content="noindex"><meta name="theme-color" content="#E8D8CE"><link rel="icon" href="../icone-192.png">
+<style>
+@font-face{font-family:Mulish;src:url(../mulish.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(../garamond-600.woff2) format("woff2");font-weight:600;font-display:swap}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#E8D8CE;color:#3B2F2A;font:17px/1.55 Mulish,Arial,sans-serif;padding:20px 14px 48px}
+main{max-width:720px;margin:0 auto}
+.card{background:#FBF7F4;border:1px solid #DCC8BC;padding:clamp(18px,5vw,30px);margin-bottom:14px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 6px}h1{font-size:36px}h2{font-size:26px}h3{font-size:22px}
+p{margin:0 0 12px}.p{color:#6B554C;font-size:15px}a{color:#7A4E46}
+button,.bt{font:700 16px/1.2 Mulish,Arial,sans-serif;min-height:46px;padding:10px 18px;border:1px solid #7A6258;background:#7A6258;color:#FBF7F4;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.g{background:transparent;color:#3B2F2A;border-color:#C9AFA3}button:disabled{opacity:.55}
+:focus-visible{outline:3px solid #B98F88;outline-offset:2px}
+.l{display:flex;gap:8px;flex-wrap:wrap}
+label,legend{font-weight:700;display:block;margin:16px 0 6px;padding:0}fieldset{border:0;margin:0;padding:0;min-width:0}
+input[type=text],input[type=number],textarea,select{font:16px/1.4 Mulish,Arial,sans-serif;width:100%;min-height:46px;padding:10px 12px;border:1px solid #B79D91;background:#fff;color:#3B2F2A}
+textarea{min-height:84px;resize:vertical}
+.op{display:flex;flex-wrap:wrap;gap:8px}.op label{margin:0;font-weight:400;border:1px solid #C9AFA3;padding:10px 14px;display:flex;gap:8px;align-items:center;min-height:46px;cursor:pointer}.op input{accent-color:#7A6258;width:18px;height:18px;margin:0}
+.op label:has(:checked){background:#E8D8CE;border-color:#7A6258}
+.n{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.n div{background:#FBF7F4;border:1px solid #DCC8BC;padding:14px}.n b{display:block;font:600 34px/1 "Cormorant Garamond",Georgia,serif}.n{margin-bottom:14px}
+.d{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;max-width:380px;margin:10px 0}.d i{height:16px;background:#E8D8CE}.d i.u{background:#7A6258}.d i.f{background:transparent;border:1px solid #DCC8BC}
+.m{border-top:1px solid #DCC8BC;padding:14px 0}.m:first-of-type{border-top:0}.m pre{white-space:pre-wrap;font:15px/1.5 Mulish,Arial,sans-serif;margin:8px 0 12px;background:#F3EAE4;padding:12px}.m summary{cursor:pointer;font-weight:700;min-height:32px}
+dl{margin:10px 0 0}dt{font-weight:700;font-size:15px;margin-top:10px}dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}.tag{display:inline-block;background:#E8D8CE;padding:3px 10px;font-size:14px;margin:0 6px 6px 0}.tag.s{background:#7A6258;color:#FBF7F4}</style></head><body><main>
+<div class="card">
+ <h1>Painel do teste</h1><p class="p" id="msg" role="status">Carregando...</p>
+ <div class="l"><button id="entrar" hidden>Entrar com Google</button><button class="g" id="csv" hidden>Baixar planilha</button></div>
+</div>
+<div id="dentro" hidden>
+ <div class="n" id="nums"></div>
+ <div class="card"><h2>O que fazer agora</h2><p id="agora" style="margin:0"></p></div>
+ <form class="card" id="fc"><h2>Lista de convidados</h2>
+  <p class="p">Só entra no Ritmo quem está nesta lista. Cole um ou vários e-mails do Google.</p>
+  <label for="emails" style="margin-top:0">E-mails</label><textarea id="emails" autocomplete="off" spellcheck="false" autocapitalize="off"></textarea>
+  <div style="margin-top:10px"><button>Incluir na lista</button></div><p class="p" id="fmsg" role="status" style="margin:10px 0 0"></p><div id="conv"></div></form>
+ <div class="card"><h2>Mensagens prontas</h2><p class="p">Toque numa mensagem para ver o texto. O WhatsApp abre com tudo escrito, e você escolhe para quem mandar.</p><div id="msgs"></div></div>
+ <h2 style="margin:22px 0 10px">Participantes</h2><div id="lista"></div>
+</div>
+</main><script src="../app/nuvem-cf25ebff.js"></script><script>
+const D={ini:'2027-01-04',r1:'2027-01-10',r2:'2027-01-17',fim:'2027-01-17',limite:'2027-01-24'};
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const $=i=>document.getElementById(i);
+const S='https://ritmododia.com.br/';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const MS=[
+ ['pedir','Antes do convite: pedir o e-mail','2026-12-26',`Oi! Vou abrir o teste do Ritmo, um organizador do dia que eu criei, para poucas pessoas, de 4 a 17 de janeiro. É grátis, e queria você no grupo. Se topar, me mande o seu e-mail do Google (Gmail), porque a entrada é só para quem está na lista.`],
+ ['convite','Convite',D.ini,`Oi! Estou testando o Ritmo, um organizador do dia que eu criei, e queria a sua ajuda por duas semanas, de 4 a 17 de janeiro. É grátis.
+
+Faça a inscrição neste link, no Chrome (Android ou computador) ou no Safari (iPhone). Leva um minuto, e a página explica o resto. Entre com o mesmo e-mail que você me passou, porque só ele está liberado:
+${S}teste/
+
+Use do seu jeito. Se algo der errado ou ficar confuso, me mande um print e diga qual é o seu aparelho.
+
+Quem usar o Ritmo nesse período e responder às duas rodadas de perguntas ganha 1 ano de assinatura grátis, contado a partir do dia em que o app começar a ser vendido. Você não precisa cadastrar cartão, e nada será cobrado sem a sua autorização.
+
+Como eu administro o sistema, tenho acesso técnico ao banco de dados, mas não vou abrir as anotações de ninguém sem pedir. Se preferir, use valores inventados em Dinheiro.`],
+ ['d3','Terceiro dia: conferir a entrada','2027-01-06',`Oi, pessoal! Todo mundo conseguiu entrar no Ritmo e colocar o ícone na tela? Se alguém travou, me mande um print e diga qual é o aparelho.
+
+O link da inscrição é este: ${S}teste/`],
+ ['r1','Perguntas da primeira semana',D.r1,`Oi, pessoal! Uma semana de Ritmo. Abri quatro perguntas rápidas para saber como foi até aqui. Podem criticar à vontade:
+${S}teste/`],
+ ['r2','Perguntas finais',D.r2,`Oi, pessoal! Hoje termina o teste do Ritmo. Faltam só as perguntas finais, que ficam abertas até 24 de janeiro:
+${S}teste/
+
+Obrigada por usar e por contar o que não funcionou. Sua conta e suas anotações continuam no mesmo lugar, e o uso segue grátis até a venda começar.`]];
+const PERG={entrou:'Entrou sem ajuda?',travou:'Onde travou',mais:'Tela mais usada',duvida:'Palavra ou botão com dúvida',continuar:'O que faria continuar',parar:'O que faria parar',faltou:'O que faltou',pagaria:'Pagaria?',quanto:'Quanto por mês (R$)',indicaria:'Indicaria para'};
+const dias=[...Array(14)].map((_,i)=>'2027-01-'+String(4+i).padStart(2,'0'));
+const usados=p=>dias.filter(d=>(p.dias||[]).includes(d));
+const completa=p=>!!(p.r1&&p.r2&&usados(p).some(d=>d<D.r1)&&usados(p).some(d=>d>=D.r1));
+async function copia(t,b){const a=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){b.textContent='Não copiou'}setTimeout(()=>b.textContent=a,1800)}
+const zap=t=>{const a=el('a','bt','Enviar pelo WhatsApp');a.href='https://wa.me/?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';return a};
+function acoes(t){const l=el('div','l'),b=el('button','g','Copiar');b.onclick=()=>copia(t,b);l.append(zap(t),b);return l}
+let L=[];
+function mensagens(){const h=hoje();const vez=[...MS].reverse().find(m=>m[2]<=h)||MS[0];
+ $('msgs').replaceChildren(...MS.map(m=>{const d=el('details','m'),s=el('summary',null,m[1]+' ('+m[2].slice(8)+'/01)');if(m===vez)d.open=true;d.append(s,el('pre',null,m[3]),acoes(m[3]));return d}))}
+function agora(){const h=hoje(),n=L.length,f1=L.filter(p=>!p.r1).map(p=>p.nome),f2=L.filter(p=>!p.r2).map(p=>p.nome);
+ return h<D.ini?'O teste começa na segunda, 4 de janeiro. Inclua os e-mails na lista de convidados e envie o convite. '+(n?'Já há '+n+(n>1?' pessoas inscritas.':' pessoa inscrita.'):'Ninguém se inscreveu ainda.')
+ :h<D.r1?'Primeira semana em andamento. As perguntas abrem no domingo, 10.'
+ :h<D.r2?(f1.length?'Falta responder às perguntas da primeira semana: '+f1.join(', ')+'.':'Todos responderam à primeira rodada. A próxima abre no domingo, 17.')
+ :h<=D.limite?(f2.length?'Falta responder às perguntas finais: '+f2.join(', ')+'.':'Todos responderam. Confira quem ganhou o ano grátis.')
+ :'O teste terminou. Confira quem ganhou o ano grátis e baixe a planilha.'}
+function pinta(){const abertos=new Set([...document.querySelectorAll('#lista details[open]')].map(d=>d.dataset.id));
+ $('nums').replaceChildren(...[[L.length,'inscritos'],[L.filter(p=>(p.dias||[]).includes(hoje())).length,'usaram hoje'],[L.filter(p=>p.r1).length,'responderam a 1ª rodada'],[L.filter(p=>p.r2).length,'responderam a final']].map(([n,t])=>{const d=el('div');d.append(el('b',null,n),el('span','p',t));return d}));
+ $('agora').textContent=agora();
+ $('lista').replaceChildren(...(L.length?L.map(p=>{const c=el('div','card'),u=usados(p);
+  c.append(el('h3',null,p.nome),el('p','p',p.email+' · '+(p.aparelhos||[]).join(', ')));
+  const g=el('div','d');g.setAttribute('role','img');g.setAttribute('aria-label','Usou em '+u.length+' de 14 dias');dias.forEach(d=>{const i=el('i',u.includes(d)?'u':d>hoje()?'f':'');i.title=d.slice(8)+'/01';g.append(i)});
+  c.append(g,el('p','p','Abriu o Ritmo em '+u.length+' dos 14 dias do teste.'));
+  const t=el('div');t.append(el('span','tag'+(p.r1?' s':''),p.r1?'1ª rodada respondida':'1ª rodada pendente'),el('span','tag'+(p.r2?' s':''),p.r2?'Final respondida':'Final pendente'));
+  if(p.presente)t.append(el('span','tag s','1 ano grátis confirmado'));else if(completa(p))t.append(el('span','tag','Cumpriu tudo para ganhar 1 ano'));c.append(t);
+  if(p.r1||p.r2){const d=el('details','m');d.dataset.id=p.uid;d.open=abertos.has(p.uid);d.append(el('summary',null,'Ver respostas'));const dl=el('dl');[p.r1,p.r2].forEach(r=>r&&Object.keys(PERG).forEach(k=>{if(r[k])dl.append(el('dt',null,PERG[k]),el('dd',null,r[k]))}));d.append(dl);c.append(d)}
+  const l=el('div','l'),a=el('button','g',p.presente?'Desfazer 1 ano grátis':'Confirmar 1 ano grátis'),x=el('button','g','Remover');
+  a.onclick=async()=>{a.disabled=true;try{await nuvem.teste.presente(p.uid,!p.presente)}catch(e){$('msg').textContent='Não consegui salvar. Tente de novo.';a.disabled=false}};
+  x.onclick=async()=>{if(x.dataset.c!=='1'){x.dataset.c='1';x.textContent='Toque de novo para remover';setTimeout(()=>{x.dataset.c='';x.textContent='Remover'},4000);return}try{await nuvem.teste.apagar(p.uid)}catch(e){$('msg').textContent='Não consegui remover. Tente de novo.'}};
+  l.append(a,x);c.append(l);return c}):[el('p','card','Quando alguém se inscrever pelo link do convite, aparece aqui.')]))}
+$('csv').onclick=()=>{const q=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'},k=Object.keys(PERG);
+ const t=[['Nome','E-mail','Aparelhos','Dias de uso','1 ano grátis',...k.map(x=>PERG[x])],...L.map(p=>[p.nome,p.email,(p.aparelhos||[]).join(', '),usados(p).length,p.presente?'Sim':'Não',...k.map(x=>(p.r1||{})[x]??(p.r2||{})[x])])].map(l=>l.map(q).join(';')).join('\r\n');
+ const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv;charset=utf-8'}));a.download='teste-ritmo.csv';a.click()};
+let para=null,para2=null,CV=[];
+function pintaConv(){$('conv').replaceChildren(...CV.map(e=>{const l=el('div','m'),q=L.find(p=>(p.email||'').toLowerCase()===e),b=el('button','g','Tirar da lista');
+ l.style.cssText='display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap';const t=el('span',null,e+(q?' · inscrição feita ('+q.nome+')':' · ainda não se inscreveu'));t.style.overflowWrap='anywhere';b.type='button';
+ b.onclick=async()=>{if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Toque de novo para tirar';setTimeout(()=>{b.dataset.c='';b.textContent='Tirar da lista'},4000);return}try{await nuvem.teste.desconvidar(e)}catch(x){$('fmsg').textContent='Não consegui tirar. Tente de novo.'}};l.append(t,b);return l}))}
+$('fc').onsubmit=async e=>{e.preventDefault();const x=$('emails').value.toLowerCase().split(/[\s,;<>()]+/).filter(Boolean),bons=[...new Set(x.filter(v=>/^[^@/]+@[^@/]+\.[^@/]+$/.test(v)))],ruins=x.filter(v=>v.includes('@')&&!bons.includes(v));
+ if(!bons.length){$('fmsg').textContent='Não encontrei nenhum e-mail completo.';return}
+ try{await nuvem.teste.convidar(bons);$('emails').value='';$('fmsg').textContent=(bons.length>1?bons.length+' e-mails incluídos.':'E-mail incluído.')+(ruins.length?' Confira estes: '+ruins.join(', '):'')}catch(x){$('fmsg').textContent='Não consegui incluir. Tente de novo.'}};
+if(!window.nuvem)$('msg').textContent='Não consegui carregar. Recarregue a página.';
+else{
+ $('entrar').onclick=async()=>{try{await nuvem.entrar()}catch(e){$('msg').textContent='Não consegui entrar agora. Tente de novo.'}};
+ nuvem.aoMudarPessoa(p=>{if(para){para();para=null}if(para2){para2();para2=null}$('entrar').hidden=!!p;$('dentro').hidden=true;$('csv').hidden=true;
+  if(!p){$('msg').textContent='Entre com a conta que administra o Ritmo.';return}
+  $('msg').textContent='Carregando...';
+  para2=nuvem.teste.lista(l=>{CV=l.sort();pintaConv()},()=>{});
+  para=nuvem.teste.listar(l=>{L=l.sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));$('msg').textContent='Atualiza sozinho. Você entrou como '+p.email+'.';$('dentro').hidden=false;$('csv').hidden=!L.length;pinta();pintaConv()},
+   e=>{$('dentro').hidden=true;$('csv').hidden=true;$('entrar').hidden=false;$('msg').textContent=e.code==='permission-denied'?'A conta '+p.email+' não tem acesso ao painel. Entre com a conta que administra o Ritmo.':'Não consegui carregar. Confira a internet e recarregue.'})});
+ mensagens();
+}
+</script></body></html>
