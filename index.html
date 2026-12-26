@@ -1,24 +1,96 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ritmo: organizador do dia</title><meta name="description" content="O Ritmo organiza tarefas, agenda, estudos e dinheiro de acordo com a energia do dia."><meta name="theme-color" content="#E8D8CE"><link rel="icon" href="icone-192.png">
-<style>@font-face{font-family:Mulish;src:url(mulish.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+<title>Ritmo: organizador do dia</title>
+<meta name="description" content="O Ritmo organiza tarefas, agenda, estudos e dinheiro de acordo com a energia que você tem hoje. Para quem tem TDAH, autismo ou vive com a cabeça cheia.">
+<link rel="canonical" href="https://ritmododia.com.br/"><meta name="theme-color" content="#E8D8CE"><meta name="color-scheme" content="light">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://ritmododia.com.br/"><meta property="og:title" content="Ritmo: o seu dia do tamanho da sua energia"><meta property="og:description" content="Tarefas, agenda, estudos e dinheiro num app só, de acordo com a energia que você tem hoje."><meta property="og:image" content="https://ritmododia.com.br/site/capa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Mulish;src:url(mulish.woff2) format("woff2");font-weight:200 1000;font-display:swap}
 @font-face{font-family:"Cormorant Garamond";src:url(garamond-600.woff2) format("woff2");font-weight:600;font-display:swap}
-*{box-sizing:border-box}body{margin:0;background:#E8D8CE;color:#3B2F2A;font:17px/1.6 Mulish,Arial,sans-serif;padding:24px 16px 48px}
-main{max-width:720px;margin:0 auto;background:#FBF7F4;border:1px solid #DCC8BC;padding:clamp(22px,6vw,48px)}
-h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15}h1{font-size:38px;margin:14px 0 6px}h2{font-size:26px;margin:32px 0 6px}
-p,ul{margin:0 0 12px}ul{padding-left:22px}li{margin-bottom:6px}a{color:#7A4E46}.d{color:#6B554C;font-size:15px}
-img.i{width:64px;height:64px;border-radius:14px;display:block}.b{display:inline-block;background:#7A6258;color:#FBF7F4;padding:14px 22px;text-decoration:none;font-weight:700;margin:8px 0}
-footer{max-width:720px;margin:18px auto 0;text-align:center;font-size:15px}footer a{margin:0 8px;display:inline-block;padding:6px 0}</style></head><body><main>
-<img class="i" src="icone-192.png" alt="Ícone do Ritmo">
-<h1>Ritmo</h1>
-<p>O Ritmo é um organizador do dia feito para quem tem a mente agitada. A pessoa marca a energia que tem hoje e o app mostra só as tarefas que cabem nela.</p>
-<p><a class="b" href="app/">Abrir o Ritmo</a></p>
-<h2>O que dá para fazer</h2>
-<ul><li>Organizar tarefas pela energia do dia: baixa, média ou alta.</li><li>Montar a rotina da semana e acompanhar hábitos.</li><li>Ver compromissos num calendário, com os do Google Agenda, se quiser.</li><li>Registrar minutos de estudo e metas.</li><li>Anotar entradas, gastos, cartões, parcelas e contas a pagar.</li><li>Usar um timer de foco, listas de compras e uma tela de respiração.</li></ul>
-<h2>Por que o Ritmo pede acesso à conta Google</h2>
-<p>O login serve para reconhecer você e mostrar as mesmas anotações no celular, no tablet e no computador. O Ritmo está em teste, e por enquanto só entra quem foi convidado.</p>
-<p>O acesso ao Google Agenda também é opcional e só é pedido quando a pessoa toca em "Conectar meu Google Agenda". O Ritmo lê os compromissos para mostrá-los nas telas Hoje e Agenda. Ele só cria um evento quando a pessoa pede para lembrar uma conta a pagar.</p>
-<h2>In English</h2>
-<p lang="en">Ritmo is a daily planner for people with busy minds. It uses Google Sign-In to sync notes across devices. If the user chooses to connect Google Calendar, Ritmo shows their events next to their tasks and, only when asked, creates a reminder event for a bill. Read our <a href="privacidade/">privacy policy</a>.</p>
-<h2>Contato</h2><p>Vanessa Duarte, <a href="mailto:app.ritmo26@gmail.com">app.ritmo26@gmail.com</a></p>
-</main><footer><a href="app/">Abrir o Ritmo</a><a href="./">Sobre</a><a href="privacidade/">Privacidade</a><a href="termos/">Termos de uso</a></footer></body></html>
+:root{color-scheme:light;--milk:#FBF7F4;--oat:#E8D8CE;--rose:#B98F88;--taupe:#7A6258;--esp:#3B2F2A;--g:max(20px,5vw)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--milk);color:var(--esp);font:17px/1.6 Mulish,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,5.4vw,76px)}h2{font-size:clamp(34px,4.4vw,56px)}h3{font-size:28px}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.w{max-width:1200px;margin:0 auto}.sec{padding:clamp(64px,9vw,120px) var(--g)}.oat{background:var(--oat)}.esc{background:var(--esp);color:var(--milk)}
+.bt{display:inline-flex;align-items:center;min-height:52px;padding:12px 24px;border-radius:4px;font-weight:700;text-decoration:none;background:var(--esp);color:var(--milk)}.bt:hover{background:#54443c}
+.esc .bt{background:var(--oat);color:var(--esp)}.esc .bt:hover{background:var(--milk)}
+.lk{font-weight:700;text-underline-offset:5px;text-decoration-color:var(--rose);text-decoration-thickness:2px;display:inline-flex;align-items:center;min-height:44px}
+header{padding:18px var(--g)}header .w{display:flex;align-items:center;gap:28px}
+.marca{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;font:600 27px/1 "Cormorant Garamond",Georgia,serif}.marca img{width:42px;height:42px;border-radius:9px}
+header nav{display:flex;gap:26px}header nav a{text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+/* abertura */
+.ini{padding:clamp(20px,4vw,56px) var(--g) 0;overflow:hidden}.ini .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,80px);align-items:end}
+.ini .tx{padding-bottom:clamp(48px,8vw,110px)}.ini .tx>p{font-size:clamp(18px,1.5vw,20px);max-width:34em;margin-top:22px}
+fieldset{border:0;padding:0;margin:26px 0 0}legend{font-weight:700;padding:0;margin-bottom:12px}
+.en{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:460px}.en label{position:relative;cursor:pointer}.en input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.en span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;background:var(--milk);border:1px solid #cdb5a8;border-radius:4px;font-weight:600}
+.en svg{width:38px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}.en input:checked+span{background:var(--taupe);color:var(--milk);border-color:var(--taupe)}.en input:focus-visible+span{outline:3px solid var(--esp);outline-offset:3px}
+#diz{min-height:3.2em;margin-top:14px;max-width:460px}
+.ac{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:22px}
+.cel{background:var(--esp);padding:9px;border-radius:38px;box-shadow:0 26px 50px -24px rgba(59,47,42,.55)}.cel img{border-radius:30px;width:100%;background:var(--oat)}
+.pal{position:relative;max-width:390px;width:100%;justify-self:center;margin-bottom:-90px}.pal .cel{display:none}.pal .cel.on{display:block}
+/* telas */
+.cab{max-width:760px;margin-bottom:clamp(36px,5vw,64px)}.cab p{margin-top:18px;font-size:19px;max-width:36em}
+figure{margin:0}figcaption{padding-top:22px}figcaption p{margin-top:8px}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px clamp(28px,5vw,72px)}.gr .cel{max-width:300px}
+.fil{display:grid;grid-auto-flow:column;grid-auto-columns:270px;gap:34px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 calc(var(--g)*-1);padding:0 max(var(--g),calc((100vw - 1200px)/2)) 26px;scrollbar-color:var(--rose) transparent}.fil figure{scroll-snap-align:center}
+.esc .cel{background:#1f1815;box-shadow:none;outline:1px solid #6d5a51}
+.qt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px clamp(22px,3vw,40px)}.qt .cel{max-width:270px}
+.dif{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:start}.dif p+p{margin-top:16px}
+.dif ul{list-style:none;margin:0;padding:0}.dif li{padding:18px 0;border-top:1px solid #cdb5a8}.dif li:last-child{border-bottom:1px solid #cdb5a8}
+.vid video{width:100%;height:auto;border-radius:10px;background:var(--esp);display:block}
+details{border-top:1px solid #d9c5b9}details:last-of-type{border-bottom:1px solid #d9c5b9}summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:18px;min-height:44px}details p{padding:0 0 22px;max-width:44em}
+.per{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px)}
+.fim .w{display:grid;justify-items:start;gap:22px}.fim p{max-width:36em;font-size:19px}
+footer{background:var(--esp);color:var(--oat);padding:0 var(--g) 44px;font-size:15px}footer .w{border-top:1px solid #6d5a51;padding-top:26px;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}footer p{margin-right:auto}footer a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:900px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}.qt{grid-template-columns:repeat(2,minmax(0,1fr))}header nav a:not(.ap){display:none}}
+@media(max-width:700px){.ini .w,.dif,.per{grid-template-columns:minmax(0,1fr)}.ini .tx{padding-bottom:8px}.pal{max-width:300px;margin-bottom:-120px}
+.gr,.qt{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(250px,74vw);gap:26px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 calc(var(--g)*-1);padding:0 var(--g) 24px;scrollbar-color:var(--rose) transparent}.gr figure,.qt figure{scroll-snap-align:center}.fil{grid-auto-columns:min(250px,74vw);gap:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="oat"><div class="w"><a class="marca" href="./"><img src="icone-192.png" width="42" height="42" alt="">Ritmo</a><nav aria-label="Principal"><a href="#telas">Telas</a><a href="#dinheiro">Dinheiro</a><a href="#perguntas">Perguntas</a><a class="ap" href="app/">Tenho convite</a></nav></div></header>
+<main>
+<section class="ini oat"><div class="w"><div class="tx">
+<h1>O seu dia do tamanho da sua energia</h1>
+<p>O Ritmo junta tarefas, agenda, estudos e dinheiro num app só. Foi feito para quem tem TDAH, autismo ou vive com a cabeça cheia.</p>
+<fieldset><legend>Como está sua energia hoje?</legend><div class="en">
+<label><input type="radio" name="e" value="baixa"><span><svg viewBox="0 0 40 26" aria-hidden="true"><rect x="3" y="5" width="29" height="16" rx="3"/><path d="M36 11v4M8 10v6"/></svg>Baixa</span></label>
+<label><input type="radio" name="e" value="media" checked><span><svg viewBox="0 0 40 26" aria-hidden="true"><rect x="3" y="5" width="29" height="16" rx="3"/><path d="M36 11v4M8 10v6M15 10v6"/></svg>Média</span></label>
+<label><input type="radio" name="e" value="alta"><span><svg viewBox="0 0 40 26" aria-hidden="true"><rect x="3" y="5" width="29" height="16" rx="3"/><path d="M36 11v4M8 10v6M15 10v6M22 10v6"/></svg>Alta</span></label></div></fieldset>
+<p id="diz" role="status">Com energia média, o Ritmo mostra três tarefas. As outras ficam guardadas para outro dia.</p>
+<div class="ac"><a class="bt" href="mailto:app.ritmo26@gmail.com?subject=Quero%20saber%20do%20lan%C3%A7amento%20do%20Ritmo&amp;body=Ol%C3%A1!%20Quero%20receber%20um%20aviso%20quando%20o%20Ritmo%20for%20lan%C3%A7ado.">Quero saber do lançamento</a><a class="lk" href="#telas">Ver as telas</a></div>
+</div><div class="pal" id="pal"><div class="cel "><img src="site/hoje-baixa.webp" width="640" height="1313" alt="Lista de hoje com uma tarefa e quatro guardadas para outro dia"></div><div class="cel on"><img src="site/hoje-media.webp" width="640" height="1313" alt="Lista de hoje com três tarefas e duas guardadas para outro dia"></div><div class="cel "><img src="site/hoje-alta.webp" width="640" height="1313" alt="Lista de hoje com cinco tarefas"></div></div></div></section>
+<section class="sec vid"><div class="w"><div class="cab"><h2>Veja o Ritmo funcionando</h2><p>São 43 segundos, e dá para entender sem som.</p></div><video controls width="1920" height="1080" aria-label="Vídeo de 43 segundos com as telas do Ritmo" playsinline preload="none" poster="site/ritmo-capa.jpg" src="site/ritmo.mp4"></video></div></section>
+<section class="sec" id="telas"><div class="w"><div class="cab"><h2>Do café da manhã à hora de desligar as telas</h2><p>Estas são as telas do app, preenchidas com um dia de exemplo.</p></div><div class="gr" tabindex="0" role="group" aria-label="Telas do dia"><figure><div class="cel "><img src="site/hoje-topo.webp" width="640" height="1313" alt="Tela Hoje com relógio, versículo do dia e escolha de energia" loading=lazy></div><figcaption><h3>Hoje</h3><p>A primeira tela traz a hora, um versículo com espaço para anotar e a pergunta sobre a sua energia.</p></figcaption></figure><figure><div class="cel "><img src="site/energia.webp" width="640" height="1313" alt="Energia média escolhida, compromissos do dia e conta de internet que vence em 3 dias" loading=lazy></div><figcaption><h3>Agenda de hoje</h3><p>Compromissos e contas que estão para vencer aparecem na mesma lista. Se você marcar que está com sobrecarga, o Ritmo tira mais uma tarefa do dia.</p></figcaption></figure><figure><div class="cel "><img src="site/semana.webp" width="640" height="1313" alt="Rotina de terça-feira, das 7h às 22h30" loading=lazy></div><figcaption><h3>Semana</h3><p>Cadastre os horários que se repetem uma vez. Depois é só tocar no dia para ver a rotina em ordem.</p></figcaption></figure><figure><div class="cel "><img src="site/habitos.webp" width="640" height="1313" alt="Três hábitos com os dias da semana marcados" loading=lazy></div><figcaption><h3>Hábitos</h3><p>Você escolhe quantas vezes por semana quer fazer cada um. Se a meta é 3, faltar num dia não estraga a semana.</p></figcaption></figure><figure><div class="cel "><img src="site/agenda.webp" width="640" height="1313" alt="Calendário de janeiro de 2027 com compromissos marcados" loading=lazy></div><figcaption><h3>Agenda</h3><p>Um calendário do mês com os seus compromissos. Se quiser, conecte o Google Agenda e veja os dele no mesmo lugar.</p></figcaption></figure><figure><div class="cel "><img src="site/estudos.webp" width="640" height="1313" alt="Gráfico de minutos de estudo e progresso na matéria Inglês" loading=lazy></div><figcaption><h3>Estudos</h3><p>Registre os minutos com um toque, acompanhe em que aula ou capítulo parou e defina uma meta por semana.</p></figcaption></figure></div></div></section>
+<section class="sec esc" id="dinheiro"><div class="w"><div class="cab"><h2>O dinheiro fica junto com o resto do dia</h2><p>A conta que vence aparece na agenda. A parcela do cartão já está anotada no mês certo.</p></div></div><div class="fil" tabindex="0" role="group" aria-label="Telas de dinheiro"><figure><div class="cel "><img src="site/dinheiro.webp" width="640" height="1313" alt="Lançamento de R$ 64,90 no mercado e contas de internet e luz" loading=lazy></div><figcaption><h3>Mês</h3><p>Anote o que entrou e o que saiu. O Ritmo mostra como fica o saldo antes de você confirmar e lista as contas a pagar.</p></figcaption></figure><figure><div class="cel "><img src="site/din-contas.webp" width="640" height="1313" alt="Saldo da conta corrente e fatura do cartão" loading=lazy></div><figcaption><h3>Contas e cartões</h3><p>Fatura deste mês, próxima fatura e quanto ainda há de limite. Compra parcelada entra sozinha nos meses seguintes.</p></figcaption></figure><figure><div class="cel "><img src="site/din-orc.webp" width="640" height="1313" alt="Limites por categoria e aviso de que Lazer chegou a 84%" loading=lazy></div><figcaption><h3>Orçamento</h3><p>Ponha um limite por categoria e receba um aviso no app quando estiver chegando perto.</p></figcaption></figure><figure><div class="cel "><img src="site/din-graf.webp" width="640" height="1313" alt="Gráfico de despesas por categoria" loading=lazy></div><figcaption><h3>Gráficos</h3><p>Para onde foi o dinheiro do mês e como foram os últimos seis.</p></figcaption></figure><figure><div class="cel "><img src="site/din-dividas.webp" width="640" height="1313" alt="Empréstimo com 7 de 12 parcelas pagas" loading=lazy></div><figcaption><h3>Dívidas</h3><p>Quantas parcelas já foram, quantas faltam e quanto isso soma.</p></figcaption></figure></div></section>
+<section class="sec oat"><div class="w"><div class="cab"><h2>Para começar, para lembrar e para parar</h2></div><div class="qt" tabindex="0" role="group" aria-label="Foco, Despejo, Compras e Calma"><figure><div class="cel "><img src="site/foco.webp" width="640" height="1313" alt="Timer de foco com 10 minutos e 49 segundos restantes" loading=lazy></div><figcaption><h3>Foco</h3><p>Uma tarefa na tela e um relógio que mostra o tempo passando. Dá para começar com só 5 minutos e dividir a tarefa em passos.</p></figcaption></figure><figure><div class="cel "><img src="site/despejo.webp" width="640" height="1313" alt="Três ideias anotadas, cada uma com o botão Virar tarefa" loading=lazy></div><figcaption><h3>Despejo</h3><p>Escreva a ideia do jeito que vier e volte ao que estava fazendo. Depois, um toque transforma a anotação em tarefa.</p></figcaption></figure><figure><div class="cel "><img src="site/compras.webp" width="640" height="1313" alt="Lista de mercado com seis itens, dois já comprados" loading=lazy></div><figcaption><h3>Compras</h3><p>Uma lista para cada lugar, com quantidade. O que já foi para o carrinho desce para o fim.</p></figcaption></figure><figure><div class="cel "><img src="site/calma.webp" width="640" height="1313" alt="Respiração guiada e lista com o mínimo de hoje" loading=lazy></div><figcaption><h3>Calma</h3><p>Um minuto de respiração guiada e uma lista curta com o mínimo do dia, para quando tudo está demais.</p></figcaption></figure></div></div></section>
+<section class="sec"><div class="w dif"><div><h2>Por que criamos mais um organizador</h2></div><div>
+<p>Pesquisamos outros organizadores em dezembro de 2026. Entre os aplicativos que vimos, os feitos para TDAH e autismo não falavam em controle de dinheiro. Os que cuidavam do dinheiro não ajustavam o dia à energia da pessoa.</p>
+<p>Não encontramos outro que fizesse as duas coisas. No Ritmo, tudo isto fica no mesmo lugar:</p>
+<ul style="margin-top:26px"><li>Tarefas limitadas pela energia do dia, com um ajuste para sobrecarga</li><li>Rotina da semana, hábitos e calendário com Google Agenda</li><li>Estudos com minutos, progresso e meta</li><li>Cartão de crédito, parcelas, dívidas e contas a pagar</li><li>Timer de foco, compras, anotações rápidas e respiração</li></ul></div></div></section>
+<section class="sec oat" id="google"><div class="w dif"><div><h2>Por que o Ritmo pede a sua conta Google</h2></div><div>
+<p>O login identifica você e mostra as mesmas anotações no celular, no tablet e no computador. O Ritmo não vê a sua senha.</p>
+<p>Conectar o Google Agenda é opcional. Com a sua autorização, o Ritmo lê os compromissos para mostrá-los em Hoje e em Agenda. Ele só cria um evento quando você pede para ser lembrado de uma conta a pagar.</p>
+<p>Os dados não são vendidos nem usados para publicidade. A <a href="privacidade/">política de privacidade</a> explica o que é guardado, onde fica e como apagar.</p>
+<p lang="en" style="font-size:15px">Ritmo is a daily planner for people with busy minds. It uses Google Sign-In to sync notes across devices. If the user chooses to connect Google Calendar, Ritmo shows their events next to their tasks and, only when asked, creates a reminder event for a bill. Read our <a href="privacidade/">privacy policy</a>.</p></div></div></section>
+<section class="sec" id="perguntas"><div class="w per"><h2>Perguntas</h2><div>
+<details open><summary>Já posso usar?</summary><p>Ainda não está aberto ao público. De 4 a 17 de janeiro de 2027, um grupo de convidados testa o app. Quem escrever para a gente recebe um aviso quando ele for lançado.</p></details>
+<details><summary>Quanto vai custar?</summary><p>O preço ainda não foi definido. Ele será publicado nesta página antes do lançamento.</p></details>
+<details><summary>Em que aparelhos funciona?</summary><p>O Ritmo abre no navegador do celular, do tablet e do computador. Dá para colocar o ícone na tela inicial e abrir como um aplicativo, sem passar por uma loja.</p></details>
+<details><summary>Preciso ter diagnóstico?</summary><p>Não. O app foi pensado para quem tem TDAH ou autismo, mas serve para qualquer pessoa que se perde em listas longas. Ele ajuda na organização do dia e não substitui acompanhamento médico ou psicológico.</p></details>
+<details><summary>Funciona sem internet?</summary><p>Depois da primeira vez, o app abre sem internet e aceita anotações. Elas sobem para a sua conta quando a conexão volta. O Google Agenda precisa de internet para atualizar.</p></details>
+<details><summary>O Ritmo liga para o meu banco?</summary><p>Não. Você anota os valores, e o app não pede senha nem dados bancários.</p></details>
+</div></div></section>
+<section class="sec esc fim"><div class="w"><h2>Quer receber um aviso no lançamento?</h2><p>Escreva para a gente. O botão abre um e-mail pronto, é só enviar.</p><a class="bt" href="mailto:app.ritmo26@gmail.com?subject=Quero%20saber%20do%20lan%C3%A7amento%20do%20Ritmo&amp;body=Ol%C3%A1!%20Quero%20receber%20um%20aviso%20quando%20o%20Ritmo%20for%20lan%C3%A7ado.">Quero saber do lançamento</a><p style="font-size:16px">Se o botão não abrir, escreva para <a href="mailto:app.ritmo26@gmail.com">app.ritmo26@gmail.com</a>.</p></div></section>
+</main>
+<footer><div class="w"><p>Ritmo, criado por Vanessa Duarte</p><a href="privacidade/">Privacidade</a><a href="termos/">Termos de uso</a><a href="app/">Abrir o app</a></div></footer>
+<script>
+const DIZ={baixa:'Com energia baixa, o Ritmo mostra uma tarefa. As outras ficam guardadas para outro dia.',media:'Com energia média, o Ritmo mostra três tarefas. As outras ficam guardadas para outro dia.',alta:'Com energia alta, o Ritmo mostra até cinco tarefas.'},ORD=['baixa','media','alta'];
+function mostra(v){document.getElementById('diz').textContent=DIZ[v];document.querySelectorAll('#pal .cel').forEach((c,i)=>c.classList.toggle('on',ORD[i]===v))}
+document.querySelectorAll('.en input').forEach(i=>{i.onchange=()=>mostra(i.value);if(i.checked)mostra(i.value)});
+</script></body></html>
