@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ritmo</title>
-<meta name="description" content="Organizador do dia para mentes agitadas: tarefas por energia, agenda, foco com timer, dinheiro, estudos, compras e um versículo por dia.">
-<meta property="og:title" content="Ritmo"><meta property="og:description" content="Organizador do dia para mentes agitadas: tarefas por energia, agenda, foco com timer, dinheiro, estudos, compras e um versículo por dia."><meta property="og:type" content="website"><meta property="og:url" content="https://ritmododia.com.br/app/"><meta property="og:image" content="https://ritmododia.com.br/icone-512.png">
-<meta name="theme-color" content="#E8D8CE"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><meta name="apple-mobile-web-app-title" content="Ritmo">
+<title>Ritmo do Dia</title>
+<meta name="description" content="Organizador diário para mentes agitadas: tarefas por energia, agenda, foco com timer, dinheiro, estudos, compras e um versículo por dia.">
+<meta property="og:title" content="Ritmo do Dia"><meta property="og:description" content="Organizador diário para mentes agitadas: tarefas por energia, agenda, foco com timer, dinheiro, estudos, compras e um versículo por dia."><meta property="og:type" content="website"><meta property="og:url" content="https://ritmododia.com.br/app/"><meta property="og:image" content="https://ritmododia.com.br/icone-512.png">
+<meta name="theme-color" content="#E8D8CE"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><meta name="apple-mobile-web-app-title" content="Ritmo do Dia">
 <style>
 @font-face{font-family:'Mulish';src:url(mulish.woff2) format('woff2');font-weight:200 1000;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#F4F4F2,#161817);--card:light-dark(#FFFFFF,#232624);--card2:light-dark(#F0F0ED,#2A2D2B);--ink:light-dark(#25282A,#ECEAE5);--mute:light-dark(#5C625F,#A9AFAB);--olive:light-dark(#2A2E2D,#E8E6E1);--olived:light-dark(#2A2E2D,#2C302E);--terra:light-dark(#A0552C,#E79C70);--car:light-dark(#A8742A,#DDB063);--gold:light-dark(#8D744E,#CDB389);--sage:light-dark(#6B7D70,#9FB0A3);--line:light-dark(#E2DED6,#393D3A);--sh:light-dark(rgba(30,34,32,.10),rgba(0,0,0,.45));--hi:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.04));--on:light-dark(#FFFFFF,#191B1A)}
@@ -37,7 +37,7 @@ input,select,textarea{min-height:46px;border:1.5px solid var(--line);border-radi
 .legal{font-size:14px;text-align:center}.legal a{color:inherit;display:inline-block;padding:8px 2px}#entrada p.legal{margin:14px 0 0}
 #entrada>div{margin:auto;width:min(420px,100%);box-sizing:border-box;padding:32px 24px;text-align:center}
 #entrada .selo{width:88px;height:88px;border-radius:20px}
-#entrada h1{font:500 40px/1.1 'Cormorant Garamond',Georgia,serif;margin:22px 0 10px}
+#entrada h1{font:500 clamp(30px,10.5vw,40px)/1.1 'Cormorant Garamond',Georgia,serif;margin:22px 0 10px}
 #entrada p{color:var(--mute);line-height:1.5;margin:0 0 14px}
 #entrada button{display:block;width:100%;min-height:52px;margin-top:12px}
 #en-sem[hidden]{display:none!important}
@@ -45,12 +45,12 @@ input,select,textarea{min-height:46px;border:1.5px solid var(--line);border-radi
 </style>
 <div id="entrada" role="dialog" aria-modal="true" aria-labelledby="en-t" hidden><div>
  <img class="selo" src="icone-192.png" alt="">
- <h1 id="en-t">RITMO</h1>
+ <h1 id="en-t">RITMO DO DIA</h1>
  <p>Seu dia, no seu passo.</p>
  <button class="primary" id="en-google">Entrar com Google</button>
  <button class="ghost" id="en-sem" hidden>Continuar sem conta</button>
  <p class="legal">Ao continuar, você aceita os <a href="../termos/">termos de uso</a> e a <a href="../privacidade/">política de privacidade</a>.</p>
- <p class="small" style="margin:18px 0 0">O Ritmo está em teste, só para convidados. Entre com o e-mail do Google que você passou para quem te convidou.</p>
+ <p class="small" style="margin:18px 0 0">O Ritmo do Dia está em teste, só para convidados. Entre com o e-mail do Google que você passou para quem te convidou.</p>
  <p class="small" id="en-msg" role="status"></p>
 </div></div>
 <script>
@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded',()=>{if(!escolhida())entrada(true)}
 .sw:checked{background:var(--olive)}.sw:checked::after{left:27px}
 </style>
 <div class="hero" id="hero">
- <h1 class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--olive)"/><g stroke="var(--car)" stroke-width="3" stroke-linecap="round"><path d="M9 13v6M14 9v14M19 12v8M24 15v2"/></g></svg>ritmo</h1>
+ <h1 class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--olive)"/><g stroke="var(--car)" stroke-width="3" stroke-linecap="round"><path d="M9 13v6M14 9v14M19 12v8M24 15v2"/></g></svg>ritmo do dia</h1>
  <div class="time" id="now">--:--</div><div class="sub" id="quote">Um passo de cada vez.</div>
 </div>
 
@@ -111,11 +111,11 @@ document.addEventListener('DOMContentLoaded',()=>{if(!escolhida())entrada(true)}
 </style>
 <div class="card" id="pesq" hidden style="margin-bottom:16px">
   <h2 style="font-size:24px" id="pq-t"></h2>
-  <p class="small" style="margin:6px 0 0">Leva poucos minutos e ajuda a melhorar o Ritmo.</p>
+  <p class="small" style="margin:6px 0 0">Leva poucos minutos e ajuda a melhorar o Ritmo do Dia.</p>
   <button class="primary" id="pq-ir" style="margin-top:12px">Responder</button>
  </div>
 <div class="card" id="convite" hidden style="margin-bottom:16px">
-  <h2 style="font-size:24px">Tenha o Ritmo à mão</h2>
+  <h2 style="font-size:24px">Tenha o Ritmo do Dia à mão</h2>
   <p class="small" style="margin:6px 0 0">Coloque o ícone na tela do seu aparelho e abra como um aplicativo.</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="primary" id="cv-sim">Adicionar ícone</button><button class="ghost" id="cv-nao">Agora não</button></div>
  </div>
@@ -190,7 +190,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  <label class="sens" for="ed-p">Prioridade máxima <input type="checkbox" class="sw" id="ed-p"></label>
  <label class="sens hide" id="ed-gl" for="ed-g">Avisar pelo Google Agenda às 8h do dia <input type="checkbox" class="sw" id="ed-g"></label>
  <div class="bts"><button class="primary">Salvar</button><button type="button" class="ghost" id="ed-can">Cancelar</button><button type="button" class="ghost" id="ed-del">Apagar tarefa</button></div></form></dialog>
-<dialog class="jan" id="cron" aria-labelledby="cr-h"><h2 id="cr-h">Colocar cronograma no Ritmo?</h2><p id="cr-t"></p>
+<dialog class="jan" id="cron" aria-labelledby="cr-h"><h2 id="cr-h">Colocar cronograma no Ritmo do Dia?</h2><p id="cr-t"></p>
  <label class="sens hide" id="cr-gl" for="cr-g">Avisar as de prioridade máxima pelo Google Agenda <input type="checkbox" class="sw" id="cr-g" checked></label>
  <p class="small" id="cr-m" role="status"></p>
  <div class="bts"><button class="primary" id="cr-ok">Colocar</button><button class="ghost" id="cr-no">Agora não</button></div></dialog>
@@ -314,7 +314,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  </div>
  <div class="card" id="instalar" hidden style="margin-top:16px">
   <h2 style="font-size:26px">Ícone na tela do aparelho</h2>
-  <p class="small" style="margin:6px 0 0">Com o ícone, o Ritmo abre direto, como um aplicativo, e funciona sem internet. Faça isso uma vez em cada aparelho.</p>
+  <p class="small" style="margin:6px 0 0">Com o ícone, o Ritmo do Dia abre direto, como um aplicativo, e funciona sem internet. Faça isso uma vez em cada aparelho.</p>
   <p class="small" id="icand" style="margin:8px 0 0">No celular ou tablet Android, abra esta página no Chrome, toque nos três pontinhos e escolha "Adicionar à tela inicial" ou "Instalar aplicativo".</p>
   <p class="small" id="icios" hidden style="margin:8px 0 0">No iPhone ou iPad, abra esta página no Safari, toque em Compartilhar e escolha "Adicionar à Tela de Início". Depois, abra pelo ícone e entre com a mesma conta Google para ver suas anotações.</p>
   <p class="small" id="icpc" hidden style="margin:8px 0 0">No computador, abra esta página no Chrome ou no Edge e clique em "Instalar", no fim da barra de endereço.</p>
@@ -583,7 +583,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
   <div class="card">
    <div class="cap"><h2 style="font-size:24px">Avisos de orçamento</h2><input type="checkbox" class="sw" id="o-on" aria-label="Avisos de orçamento" checked></div>
    <label class="kv" for="o-pct" style="align-items:center">Avisar quando chegar em <select id="o-pct" style="width:auto"></select></label>
-   <p class="small" style="margin:8px 0 0">Também avisa quando passar de 100%. O aviso aparece aqui no Ritmo e na tela Hoje.</p>
+   <p class="small" style="margin:8px 0 0">Também avisa quando passar de 100%. O aviso aparece aqui no Ritmo do Dia e na tela Hoje.</p>
   </div>
   <div class="card">
    <div class="cap"><h2 style="font-size:24px">Categorias</h2><span class="small" id="o-sum"></span></div>
@@ -614,7 +614,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
      <button class="primary full">Salvar</button>
     </form>
    </details>
-   <p class="small" style="margin:8px 0 0">Use só o nome do banco ou do cartão. O Ritmo não precisa de número de conta nem de cartão.</p>
+   <p class="small" style="margin:8px 0 0">Use só o nome do banco ou do cartão. O Ritmo do Dia não precisa de número de conta nem de cartão.</p>
   </div>
  </div>
 
@@ -757,7 +757,7 @@ function put(o){items.set(o.id,o);saveLocal();render();if(mode==='conta'){levar.
 function del(id){items.delete(id);saveLocal();render();if(mode==='conta'){levar.delete(id);nuvem.apagar(id).catch(falhou)}}
 const all=k=>[...items.values()].filter(o=>o.k===k);
 let nuvem=null,parar=null,levar=new Map();// levar: o que estava no aparelho e ainda precisa subir para a conta
-function falhou(e){estado=e&&e.code==='resource-exhausted'?'O limite de hoje acabou. O que você anotar sobe sozinho depois.':'Não consegui salvar na sua conta. Em Mais, toque em Copiar meus dados, guarde e abra o Ritmo de novo.';$('store').textContent=estado}
+function falhou(e){estado=e&&e.code==='resource-exhausted'?'O limite de hoje acabou. O que você anotar sobe sozinho depois.':'Não consegui salvar na sua conta. Em Mais, toque em Copiar meus dados, guarde e abra o Ritmo do Dia de novo.';$('store').textContent=estado}
 const ERRO={'auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/popup-blocked':'O navegador bloqueou a janela do Google. Libere as janelas para este site e toque de novo.','auth/network-request-failed':'Sem internet agora. Tente de novo quando voltar.'};
 function telaConta(p){
  $('conta').hidden=false;$('ct-entrar').hidden=!!p;$('ct-sair').hidden=!p;
@@ -775,7 +775,7 @@ async function podeEntrar(p){let ok=false;const lembra=v=>{try{v?localStorage.se
  entrada(true);$('en-msg').textContent='Conferindo seu convite...';
  try{ok=await confere;if(ok){$('en-msg').textContent='';return true}
   $('en-msg').textContent='O e-mail '+p.email+' não está na lista de convidados. Entre com o e-mail convidado ou peça a quem te convidou para incluir este.'}
- catch(e){$('en-msg').textContent=e.code==='permission-denied'?'O teste ainda não foi aberto. Tente mais tarde.':'Não consegui conferir seu convite. Confira a internet e abra o Ritmo de novo.'}
+ catch(e){$('en-msg').textContent=e.code==='permission-denied'?'O teste ainda não foi aberto. Tente mais tarde.':'Não consegui conferir seu convite. Confira a internet e abra o Ritmo do Dia de novo.'}
  return false}
 // convidados do teste de janeiro de 2027: anota o dia de uso e avisa quando há perguntas. Pode sair do código depois de 24/01/2027
 async function convidado(p){$('pesq').hidden=true;const h=dayKey();if(!p||h>'2027-01-24')return;
@@ -857,11 +857,11 @@ $('f-ed').onsubmit=e=>{e.preventDefault();const o=items.get(edId),t=$('ed-t').va
  const n={...o,t,min:+$('ed-m').value,date:$('ed-d').value,pri:$('ed-p').checked?1:0},quer=!$('ed-gl').classList.contains('hide')&&$('ed-g').checked,muda=o.ge&&(!quer||n.t!==o.t||n.date!==o.date);
  if(muda)n.ge='';put(n);$('t-msg').textContent='';
  (async()=>{if(quer&&!n.ge)await gTarefas([n],m=>$('t-msg').textContent=m);if(muda)gTira(o)})()};
-// cria no Google Agenda um lembrete às 8h do dia; o Ritmo não mostra esses eventos para a tarefa não aparecer duas vezes
+// cria no Google Agenda um lembrete às 8h do dia; o Ritmo do Dia não mostra esses eventos para a tarefa não aparecer duas vezes
 async function gTarefas(l,diz){let n=0;l=l.filter(o=>noFuturo(o.date)&&!o.ge);if(!l.length)return;diz('Marcando no Google Agenda...');
  try{if(!gToken())await gConectar();
   for(const o of l){const timeZone=Intl.DateTimeFormat().resolvedOptions().timeZone;
-   const ev=await gApi('calendars/primary/events',{},{summary:'Ritmo: '+o.t,start:{dateTime:o.date+'T08:00:00',timeZone},end:{dateTime:o.date+'T08:15:00',timeZone},transparency:'transparent',reminders:{useDefault:false,overrides:[{method:'popup',minutes:0}]}});
+   const ev=await gApi('calendars/primary/events',{},{summary:'Ritmo do Dia: '+o.t,start:{dateTime:o.date+'T08:00:00',timeZone},end:{dateTime:o.date+'T08:15:00',timeZone},transparency:'transparent',reminders:{useDefault:false,overrides:[{method:'popup',minutes:0}]}});
    if(items.has(o.id))put({...items.get(o.id),ge:ev.id});n++}
   diz(n===1?'O Google Agenda vai avisar às 8h de '+diaTxt(l[0].date)+'.':n+' lembretes marcados no Google Agenda, sempre às 8h do dia.')}
  catch(x){diz((n?n+' lembretes foram marcados e o resto não.':'A tarefa está salva, mas não consegui marcar no Google Agenda.')+' '+gDiz(x))}}
@@ -877,7 +877,7 @@ function abreCronograma(){if(!location.hash.startsWith('#cronograma=')||$('cron'
   if(!crL.length)throw 0}
  catch(e){crL=null;limpaHash();$('t-msg').textContent='O link do cronograma veio incompleto.';return}
  const n=crL.filter(o=>!items.has(o.id)).length;
- $('cr-t').textContent=n?'São '+n+(n===1?' tarefa':' tarefas')+' com data, de '+diaTxt(crL[0].date)+' a '+diaTxt(crL[crL.length-1].date)+'. Só aparecem para você.':'Este cronograma já está no seu Ritmo.';
+ $('cr-t').textContent=n?'São '+n+(n===1?' tarefa':' tarefas')+' com data, de '+diaTxt(crL[0].date)+' a '+diaTxt(crL[crL.length-1].date)+'. Só aparecem para você.':'Este cronograma já está no seu Ritmo do Dia.';
  $('cr-ok').classList.toggle('hide',!n);$('cr-no').textContent=n?'Agora não':'Fechar';$('cr-m').textContent='';$('cr-gl').classList.toggle('hide',mode!=='conta'||!n);$('cron').showModal()}
 const limpaHash=()=>history.replaceState(null,'',location.pathname+location.search);
 addEventListener('hashchange',()=>{if(avPronto)abreCronograma()});
@@ -1171,7 +1171,7 @@ $('f-bill').onsubmit=async e=>{e.preventDefault();const t=$('b-t').value.trim(),
   if(rp)inp.recurrence=[d>28?'RRULE:FREQ=MONTHLY;BYMONTHDAY=-1':'RRULE:FREQ=MONTHLY'];
   $('b-msg').textContent='Conta salva. Marcando no Google Agenda...';
   try{if(!gToken())await gConectar();await gApi('calendars/primary/events',{},inp);put({...items.get(b.id)||b,g:true});$('b-msg').textContent='Conta salva e marcada no Google Agenda, com lembrete na véspera.'}
-  catch(x){$('b-msg').textContent='Conta salva no Ritmo, mas não consegui marcar no Google Agenda agora.'}
+  catch(x){$('b-msg').textContent='Conta salva no Ritmo do Dia, mas não consegui marcar no Google Agenda agora.'}
  }};
 
 /* ---------- agenda ---------- */
@@ -1180,7 +1180,7 @@ const occurs=(e,k)=>e.date===k||(e.rep==='w'&&k>e.date&&new Date(e.date+'T12:00'
 // Google Agenda: a autorização dura cerca de uma hora; o que já foi lido fica guardado neste aparelho
 const GK='ritmo-gcal',gDays=new Map(),gMonths=new Map();let gErr='',gAt=0,gLigada=false,gTok=null;
 const gToken=()=>gTok&&gTok.ate>Date.now()?gTok.t:null;
-const gErroTxt={sair:'A autorização venceu. Toque em Atualizar agenda.',permissao:'Faltou permissão. Toque de novo e deixe marcadas as opções da agenda.',desligada:'O Google Agenda ainda não está liberado no Ritmo.',limite:'Muitas consultas seguidas. Tente daqui a pouco.','auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/user-mismatch':'Escolha a mesma conta Google com que você entrou no Ritmo.'};
+const gErroTxt={sair:'A autorização venceu. Toque em Atualizar agenda.',permissao:'Faltou permissão. Toque de novo e deixe marcadas as opções da agenda.',desligada:'O Google Agenda ainda não está liberado no Ritmo do Dia.',limite:'Muitas consultas seguidas. Tente daqui a pouco.','auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/user-mismatch':'Escolha a mesma conta Google com que você entrou no Ritmo do Dia.'};
 const gDiz=e=>gErroTxt[e&&e.code]??ERRO[e&&e.code]??'Não consegui abrir o Google Agenda agora. Recarregue a página e tente de novo.'+(e&&(e.code||e.message)?' ('+String(e.code||e.message).slice(0,80)+')':'');
 async function gApi(rota,q,corpo,metodo){
  const r=await fetch('https://www.googleapis.com/calendar/v3/'+rota+'?'+new URLSearchParams(q),{method:metodo||(corpo?'POST':'GET'),headers:{Authorization:'Bearer '+gToken(),...(corpo?{'Content-Type':'application/json'}:{})},body:corpo?JSON.stringify(corpo):undefined});
@@ -1197,7 +1197,7 @@ const billsOn=k=>all('bill').filter(b=>dueFor(b,k.slice(0,7))===k).map(b=>({id:'
 const tarefasEm=k=>all('task').filter(o=>o.date===k&&!o.done).map(o=>({id:o.id,t:o.t,h:'',task:1}));
 const evsOn=k=>[...all('event').filter(e=>occurs(e,k)),...tarefasEm(k),...billsOn(k),...(gDays.get(k)||[])].sort((a,b)=>(a.h||'99').localeCompare(b.h||'99'));
 function addG(ev,mk){
- if(/^(Vence|Ritmo):/.test(ev.summary||''))return;
+ if(/^(Vence|Ritmo( do Dia)?):/.test(ev.summary||''))return;
  const t=ev.summary||'(sem título)',link=/^https:\/\//.test(ev.htmlLink||'')?ev.htmlLink:'';
  if(ev.start&&ev.start.dateTime){const d=new Date(ev.start.dateTime);const k=dayKey(d);if(k.startsWith(mk))(gDays.get(k)||gDays.set(k,[]).get(k)).push({id:'g'+ev.id,t,h:pad(d.getHours())+':'+pad(d.getMinutes()),g:1,link})}
  else if(ev.start&&ev.start.date){let d=new Date(ev.start.date+'T12:00');const e=new Date((ev.end&&ev.end.date||ev.start.date)+'T12:00');let n=0;do{const k=dayKey(d);if(k.startsWith(mk))(gDays.get(k)||gDays.set(k,[]).get(k)).push({id:'g'+ev.id+k,t,h:'',g:1,link});d.setDate(d.getDate()+1);n++}while(d<e&&n<40)}
@@ -1386,7 +1386,7 @@ setInterval(()=>{if(!tick)render()},60000);
   if(nova&&v!==null)ss('ritmo-visitou','1');if(pessoa&&pe!==null)ls('ritmo-pessoa','1');
   if(v===null)return;
   const f=n=>n.toLocaleString('pt-BR');
-  $('visitas').textContent=f(v)+(v==1?' visita':' visitas')+(pe!==null?' · '+f(pe)+(pe==1?' pessoa':' pessoas'):'')+' no Ritmo';
+  $('visitas').textContent=f(v)+(v==1?' visita':' visitas')+(pe!==null?' · '+f(pe)+(pe==1?' pessoa':' pessoas'):'')+' no Ritmo do Dia';
   $('visitas').hidden=false;
  })();
 }

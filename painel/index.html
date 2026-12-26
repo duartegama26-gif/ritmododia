@@ -31,7 +31,7 @@ dl{margin:10px 0 0}dt{font-weight:700;font-size:15px;margin-top:10px}dd{margin:0
  <div class="n" id="nums"></div>
  <div class="card"><h2>O que fazer agora</h2><p id="agora" style="margin:0"></p></div>
  <form class="card" id="fc"><h2>Lista de convidados</h2>
-  <p class="p">Só entra no Ritmo quem está nesta lista. Cole um ou vários e-mails do Google.</p>
+  <p class="p">Só entra no Ritmo do Dia quem está nesta lista. Cole um ou vários e-mails do Google.</p>
   <label for="emails" style="margin-top:0">E-mails</label><textarea id="emails" autocomplete="off" spellcheck="false" autocapitalize="off"></textarea>
   <div style="margin-top:10px"><button>Incluir na lista</button></div><p class="p" id="fmsg" role="status" style="margin:10px 0 0"></p><div id="conv"></div></form>
  <div class="card"><h2>Mensagens prontas</h2><p class="p">Toque numa mensagem para ver o texto. O WhatsApp abre com tudo escrito, e você escolhe para quem mandar.</p><div id="msgs"></div></div>
@@ -44,23 +44,23 @@ const $=i=>document.getElementById(i);
 const S='https://ritmododia.com.br/';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const MS=[
- ['pedir','Antes do convite: pedir o e-mail','2026-12-26',`Oi! Vou abrir o teste do Ritmo, um organizador do dia que eu criei, para poucas pessoas, de 4 a 17 de janeiro. É grátis, e queria você no grupo. Se topar, me mande o seu e-mail do Google (Gmail), porque a entrada é só para quem está na lista.`],
- ['convite','Convite',D.ini,`Oi! Estou testando o Ritmo, um organizador do dia que eu criei, e queria a sua ajuda por duas semanas, de 4 a 17 de janeiro. É grátis.
+ ['pedir','Antes do convite: pedir o e-mail','2026-12-26',`Oi! Vou abrir o teste do Ritmo do Dia, um organizador diário que eu criei, para poucas pessoas, de 4 a 17 de janeiro. É grátis, e queria você no grupo. Se topar, me mande o seu e-mail do Google (Gmail), porque a entrada é só para quem está na lista.`],
+ ['convite','Convite',D.ini,`Oi! Estou testando o Ritmo do Dia, um organizador diário que eu criei, e queria a sua ajuda por duas semanas, de 4 a 17 de janeiro. É grátis.
 
 Faça a inscrição neste link, no Chrome (Android ou computador) ou no Safari (iPhone). Leva um minuto, e a página explica o resto. Entre com o mesmo e-mail que você me passou, porque só ele está liberado:
 ${S}teste/
 
 Use do seu jeito. Se algo der errado ou ficar confuso, me mande um print e diga qual é o seu aparelho.
 
-Quem usar o Ritmo nesse período e responder às duas rodadas de perguntas ganha 1 ano de assinatura grátis, contado a partir do dia em que o app começar a ser vendido. Você não precisa cadastrar cartão, e nada será cobrado sem a sua autorização.
+Quem usar o Ritmo do Dia nesse período e responder às duas rodadas de perguntas ganha 1 ano de assinatura grátis, contado a partir do dia em que o app começar a ser vendido. Você não precisa cadastrar cartão, e nada será cobrado sem a sua autorização.
 
 Como eu administro o sistema, tenho acesso técnico ao banco de dados, mas não vou abrir as anotações de ninguém sem pedir. Se preferir, use valores inventados em Dinheiro.`],
- ['d3','Terceiro dia: conferir a entrada','2027-01-06',`Oi, pessoal! Todo mundo conseguiu entrar no Ritmo e colocar o ícone na tela? Se alguém travou, me mande um print e diga qual é o aparelho.
+ ['d3','Terceiro dia: conferir a entrada','2027-01-06',`Oi, pessoal! Todo mundo conseguiu entrar no Ritmo do Dia e colocar o ícone na tela? Se alguém travou, me mande um print e diga qual é o aparelho.
 
 O link da inscrição é este: ${S}teste/`],
- ['r1','Perguntas da primeira semana',D.r1,`Oi, pessoal! Uma semana de Ritmo. Abri quatro perguntas rápidas para saber como foi até aqui. Podem criticar à vontade:
+ ['r1','Perguntas da primeira semana',D.r1,`Oi, pessoal! Uma semana de Ritmo do Dia. Abri quatro perguntas rápidas para saber como foi até aqui. Podem criticar à vontade:
 ${S}teste/`],
- ['r2','Perguntas finais',D.r2,`Oi, pessoal! Hoje termina o teste do Ritmo. Faltam só as perguntas finais, que ficam abertas até 24 de janeiro:
+ ['r2','Perguntas finais',D.r2,`Oi, pessoal! Hoje termina o teste do Ritmo do Dia. Faltam só as perguntas finais, que ficam abertas até 24 de janeiro:
 ${S}teste/
 
 Obrigada por usar e por contar o que não funcionou. Sua conta e suas anotações continuam no mesmo lugar, e o uso segue grátis até a venda começar.`]];
@@ -86,7 +86,7 @@ function pinta(){const abertos=new Set([...document.querySelectorAll('#lista det
  $('lista').replaceChildren(...(L.length?L.map(p=>{const c=el('div','card'),u=usados(p);
   c.append(el('h3',null,p.nome),el('p','p',p.email+' · '+(p.aparelhos||[]).join(', ')));
   const g=el('div','d');g.setAttribute('role','img');g.setAttribute('aria-label','Usou em '+u.length+' de 14 dias');dias.forEach(d=>{const i=el('i',u.includes(d)?'u':d>hoje()?'f':'');i.title=d.slice(8)+'/01';g.append(i)});
-  c.append(g,el('p','p','Abriu o Ritmo em '+u.length+' dos 14 dias do teste.'));
+  c.append(g,el('p','p','Abriu o Ritmo do Dia em '+u.length+' dos 14 dias do teste.'));
   const t=el('div');t.append(el('span','tag'+(p.r1?' s':''),p.r1?'1ª rodada respondida':'1ª rodada pendente'),el('span','tag'+(p.r2?' s':''),p.r2?'Final respondida':'Final pendente'));
   if(p.presente)t.append(el('span','tag s','1 ano grátis confirmado'));else if(completa(p))t.append(el('span','tag','Cumpriu tudo para ganhar 1 ano'));c.append(t);
   if(p.r1||p.r2){const d=el('details','m');d.dataset.id=p.uid;d.open=abertos.has(p.uid);d.append(el('summary',null,'Ver respostas'));const dl=el('dl');[p.r1,p.r2].forEach(r=>r&&Object.keys(PERG).forEach(k=>{if(r[k])dl.append(el('dt',null,PERG[k]),el('dd',null,r[k]))}));d.append(dl);c.append(d)}
@@ -108,11 +108,11 @@ if(!window.nuvem)$('msg').textContent='Não consegui carregar. Recarregue a pág
 else{
  $('entrar').onclick=async()=>{try{await nuvem.entrar()}catch(e){$('msg').textContent='Não consegui entrar agora. Tente de novo.'}};
  nuvem.aoMudarPessoa(p=>{if(para){para();para=null}if(para2){para2();para2=null}$('entrar').hidden=!!p;$('dentro').hidden=true;$('csv').hidden=true;
-  if(!p){$('msg').textContent='Entre com a conta que administra o Ritmo.';return}
+  if(!p){$('msg').textContent='Entre com a conta que administra o Ritmo do Dia.';return}
   $('msg').textContent='Carregando...';
   para2=nuvem.teste.lista(l=>{CV=l.sort();pintaConv()},()=>{});
   para=nuvem.teste.listar(l=>{L=l.sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));$('msg').textContent='Atualiza sozinho. Você entrou como '+p.email+'.';$('dentro').hidden=false;$('csv').hidden=!L.length;pinta();pintaConv()},
-   e=>{$('dentro').hidden=true;$('csv').hidden=true;$('entrar').hidden=false;$('msg').textContent=e.code==='permission-denied'?'A conta '+p.email+' não tem acesso ao painel. Entre com a conta que administra o Ritmo.':'Não consegui carregar. Confira a internet e recarregue.'})});
+   e=>{$('dentro').hidden=true;$('csv').hidden=true;$('entrar').hidden=false;$('msg').textContent=e.code==='permission-denied'?'A conta '+p.email+' não tem acesso ao painel. Entre com a conta que administra o Ritmo do Dia.':'Não consegui carregar. Confira a internet e recarregue.'})});
  mensagens();
 }
 </script></body></html>

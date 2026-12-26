@@ -1,8 +1,8 @@
 {
  "id": "/app/",
- "name": "Ritmo",
- "short_name": "Ritmo",
- "description": "Organizador do dia para mentes agitadas: tarefas por energia, agenda, foco, dinheiro, estudos e compras.",
+ "name": "Ritmo do Dia",
+ "short_name": "Ritmo do Dia",
+ "description": "Organizador diário para mentes agitadas: tarefas por energia, agenda, foco, dinheiro, estudos e compras.",
  "lang": "pt-BR",
  "start_url": "./",
  "scope": "./",

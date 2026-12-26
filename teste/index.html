@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Teste do Ritmo</title><meta name="robots" content="noindex"><meta name="theme-color" content="#E8D8CE"><link rel="icon" href="../icone-192.png">
+<title>Teste do Ritmo do Dia</title><meta name="robots" content="noindex"><meta name="theme-color" content="#E8D8CE"><link rel="icon" href="../icone-192.png">
 <style>
 @font-face{font-family:Mulish;src:url(../mulish.woff2) format("woff2");font-weight:200 1000;font-display:swap}
 @font-face{font-family:"Cormorant Garamond";src:url(../garamond-600.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -21,8 +21,8 @@ textarea{min-height:84px;resize:vertical}
 .op label:has(:checked){background:#E8D8CE;border-color:#7A6258}
 .ok{border-left:4px solid #7A6258}</style></head><body><main>
 <div class="card">
- <h1>Teste do Ritmo</h1>
- <p>De 4 a 17 de janeiro, você usa o Ritmo do seu jeito e responde a duas rodadas curtas de perguntas. Quem participar até o fim ganha 1 ano de assinatura grátis.</p>
+ <h1>Teste do Ritmo do Dia</h1>
+ <p>De 4 a 17 de janeiro, você usa o app do seu jeito e responde a duas rodadas curtas de perguntas. Quem participar até o fim ganha 1 ano de assinatura grátis.</p>
  <p class="p" id="quem"></p>
  <div id="s-entrar"><button id="entrar">Entrar com Google e participar</button></div>
  <p class="p" id="msg" role="status" style="margin:10px 0 0">Carregando...</p>
@@ -30,23 +30,23 @@ textarea{min-height:84px;resize:vertical}
 <form class="card" id="s-ficha" hidden>
  <h2>Sua inscrição</h2>
  <label for="nome">Qual é o seu nome?</label><input type="text" id="nome" maxlength="80" required autocomplete="name">
- <fieldset><legend>Onde você vai usar o Ritmo?</legend><div class="op"><label><input type="checkbox" name="ap" value="Celular Android">Celular Android</label><label><input type="checkbox" name="ap" value="iPhone">iPhone</label><label><input type="checkbox" name="ap" value="Tablet">Tablet</label><label><input type="checkbox" name="ap" value="Computador">Computador</label></div></fieldset>
- <p class="p" style="margin-top:16px">A responsável pelo teste vê seu nome, seu e-mail, seus aparelhos, os dias em que você abriu o Ritmo e as respostas desta página. O que você anota no app não aparece para ela no painel do teste. <a href="../privacidade/">Política de privacidade</a></p>
+ <fieldset><legend>Onde você vai usar o Ritmo do Dia?</legend><div class="op"><label><input type="checkbox" name="ap" value="Celular Android">Celular Android</label><label><input type="checkbox" name="ap" value="iPhone">iPhone</label><label><input type="checkbox" name="ap" value="Tablet">Tablet</label><label><input type="checkbox" name="ap" value="Computador">Computador</label></div></fieldset>
+ <p class="p" style="margin-top:16px">A responsável pelo teste vê seu nome, seu e-mail, seus aparelhos, os dias em que você abriu o Ritmo do Dia e as respostas desta página. O que você anota no app não aparece para ela no painel do teste. <a href="../privacidade/">Política de privacidade</a></p>
  <button>Participar do teste</button>
 </form>
 <div class="card" id="s-dentro" hidden>
  <h2 id="oi"></h2>
  <ol style="margin:0 0 14px;padding-left:22px">
-  <li>Abra o Ritmo com esta mesma conta Google.</li>
+  <li>Abra o Ritmo do Dia com esta mesma conta Google.</li>
   <li>Toque em "Adicionar ícone" para deixar o app na tela do aparelho.</li>
   <li>Use por duas semanas. As perguntas abrem aqui e avisamos dentro do app.</li>
  </ol>
- <p class="p">Conectar o Google Agenda é opcional. O Google mostra um aviso de app não verificado, porque o Ritmo ainda está em teste. Para continuar, toque em "Avançado" e em "Acessar".</p>
- <a class="bt" href="../app/">Abrir o Ritmo</a>
+ <p class="p">Conectar o Google Agenda é opcional. O Google mostra um aviso de app não verificado, porque o Ritmo do Dia ainda está em teste. Para continuar, toque em "Avançado" e em "Acessar".</p>
+ <a class="bt" href="../app/">Abrir o Ritmo do Dia</a>
 </div>
 <form class="card" id="f1" hidden>
  <h2>Perguntas da primeira semana</h2>
- <fieldset><legend>Você conseguiu entrar no Ritmo sem ajuda?</legend><div class="op"><label><input type="radio" name="entrou" value="Sim" required>Sim</label><label><input type="radio" name="entrou" value="Não" required>Não</label></div></fieldset>
+ <fieldset><legend>Você conseguiu entrar no Ritmo do Dia sem ajuda?</legend><div class="op"><label><input type="radio" name="entrou" value="Sim" required>Sim</label><label><input type="radio" name="entrou" value="Não" required>Não</label></div></fieldset>
  <label for="travou">Em que ponto você travou, se travou?</label><textarea id="travou" name="travou" maxlength="1500"></textarea>
  <fieldset><legend>Qual tela você mais usou?</legend><div class="op"><label><input type="radio" name="mais" value="Hoje" required>Hoje</label><label><input type="radio" name="mais" value="Semana" required>Semana</label><label><input type="radio" name="mais" value="Agenda" required>Agenda</label><label><input type="radio" name="mais" value="Estudos" required>Estudos</label><label><input type="radio" name="mais" value="Dinheiro" required>Dinheiro</label><label><input type="radio" name="mais" value="Mais" required>Mais</label></div></fieldset>
  <label for="duvida">Alguma palavra ou botão deixou dúvida?</label><textarea id="duvida" name="duvida" maxlength="1500"></textarea>
@@ -54,10 +54,10 @@ textarea{min-height:84px;resize:vertical}
 </form>
 <form class="card" id="f2" hidden>
  <h2>Perguntas finais</h2>
- <label for="continuar">O que faria você continuar usando o Ritmo?</label><textarea id="continuar" name="continuar" maxlength="1500" required></textarea>
+ <label for="continuar">O que faria você continuar usando o Ritmo do Dia?</label><textarea id="continuar" name="continuar" maxlength="1500" required></textarea>
  <label for="parar">O que faria você parar?</label><textarea id="parar" name="parar" maxlength="1500" required></textarea>
  <label for="faltou">Faltou alguma coisa?</label><textarea id="faltou" name="faltou" maxlength="1500"></textarea>
- <fieldset><legend>Você pagaria pelo Ritmo?</legend><div class="op"><label><input type="radio" name="pagaria" value="Sim" required>Sim</label><label><input type="radio" name="pagaria" value="Talvez" required>Talvez</label><label><input type="radio" name="pagaria" value="Não" required>Não</label></div></fieldset>
+ <fieldset><legend>Você pagaria pelo Ritmo do Dia?</legend><div class="op"><label><input type="radio" name="pagaria" value="Sim" required>Sim</label><label><input type="radio" name="pagaria" value="Talvez" required>Talvez</label><label><input type="radio" name="pagaria" value="Não" required>Não</label></div></fieldset>
  <label for="quanto">Quanto acha justo por mês, em reais?</label><input type="number" id="quanto" name="quanto" min="0" max="999" step="0.01" inputmode="decimal">
  <label for="indicaria">Para quem você indicaria?</label><textarea id="indicaria" name="indicaria" maxlength="1500"></textarea>
  <div style="margin-top:16px"><button>Enviar respostas</button></div>
