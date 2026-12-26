@@ -1207,7 +1207,7 @@ function render(){renderWeek();
  const tasks=all('task').filter(o=>!o.done||o.done===dayKey()).sort((a,b)=>(!!a.done-!!b.done)||(a.min-b.min)||(a.at-b.at));
  const open=tasks.filter(o=>!o.done),done=tasks.filter(o=>o.done);
  const now=open.slice(0,cap),later=open.slice(cap);
- $('fit').textContent=d.e?'cabem '+cap+(cap>1?' tarefas':' tarefa'):'';
+ $('fit').textContent=d.e?(cap>1?'cabem '+cap+' tarefas':'cabe 1 tarefa'):'';
  $('today').innerHTML=now.length||done.length?now.map(o=>taskRow(o,true)).join('')+done.map(o=>taskRow(o,false)).join(''):'<li class="empty">Nada aqui ainda. Escreva acima a primeira coisa que está na sua cabeça.</li>';
  $('later-box').classList.toggle('hide',!later.length);
  $('later-sum').textContent=later.length+(later.length>1?' tarefas guardadas':' tarefa guardada')+' para outro dia';
