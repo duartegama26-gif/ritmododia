@@ -224,14 +224,15 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  <button class="primary" id="ad-abre">Adicionar</button>
  <p class="small" id="t-msg" role="status"></p>
  <div class="card">
-  <div class="cap"><h2>Compromissos de hoje</h2><button class="ghost" data-goto="agenda">Ver Agenda</button></div>
+  <div class="cap"><h2>Tarefas com hora marcada</h2><button class="ghost" data-goto="agenda">Ver Agenda</button></div>
   <ul class="list" id="today-evs"></ul>
   <details class="later hide" id="evs-box"><summary id="evs-sum"></summary><ul class="list" id="evs-resto"></ul></details>
-  <ul class="list" id="today-bills"></ul>
   <div id="today-alert"></div>
  </div>
  <div class="card">
-  <div class="cap"><h2>Tarefas de hoje</h2><span class="small" id="fit"></span></div>
+  <div class="cap"><h2>Tarefas sem hora marcada</h2><span class="small" id="fit"></span></div>
+  <ul class="list" id="today-bills"></ul>
+  <ul class="list" id="today-dia"></ul>
   <ul class="list" id="today"></ul>
   <details class="later" id="later-box"><summary id="later-sum">Não couberam hoje</summary><ul class="list" id="later"></ul></details>
   <details class="later" id="prox-box"><summary id="prox-sum">Próximos dias</summary><ul class="list" id="prox"></ul></details>
@@ -423,7 +424,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
 .sdias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:4px 0 14px}
 .sdias button{background:var(--card2);padding:0;border-radius:14px;font-size:14px}.sdias button.td{box-shadow:inset 0 0 0 1.5px var(--olive)}.sdias button[aria-pressed=true]{background:var(--olive);color:var(--on)}
 .srow{width:100%;display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;text-align:left;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:12px 2px;font-weight:400}
-.srow .sh{font:400 14px/1.6 Mulish,Arial,sans-serif;color:var(--mute)}.srow:last-child{border-bottom:0}.srow b{font:700 20px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--olive)}.srow i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.srow .sh,.hr.sh{font:400 14px/1.6 Mulish,Arial,sans-serif;color:var(--mute)}.srow:last-child{border-bottom:0}.srow b{font:700 20px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--olive)}.srow i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
 .sform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.sform .full{grid-column:1/-1}.sform label{font-size:14px;color:var(--mute)}
 .sdd{display:flex;flex-wrap:wrap;gap:4px 12px}.sdd label{display:flex;align-items:center;gap:6px;min-height:44px;font-size:16px;color:var(--ink)}.sdd input{width:20px;min-height:20px;height:20px;box-shadow:none;accent-color:var(--olive)}
 .hbt{padding:12px 0;border-bottom:1px solid var(--line)}.hbt:last-child{border-bottom:0}.hbt h3{font-size:22px}.hdd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:6px}
@@ -835,10 +836,11 @@ const FIT={1:1,2:3,3:5};
 const today=()=>items.get('dia-'+dayKey())||{id:'dia-'+dayKey(),k:'dia',e:0,sens:false,wins:0};
 document.querySelectorAll('.bat button').forEach(b=>b.onclick=()=>{put({...today(),e:+b.dataset.e})});
 $('sens').onchange=e=>put({...today(),sens:e.target.checked});
-function addWin(){const d=today();put({...d,wins:(d.wins||0)+1})}
+// desmarcar tira a vitória que a marca tinha dado
+function addWin(n=1){const d=today();put({...d,wins:Math.max(0,(d.wins||0)+n)})}
 
 /* ---------- tarefas ---------- */
-// um lugar só para anotar: cada resposta mostra a pergunta seguinte. Sem hora é tarefa; com hora é compromisso; os dois podem repetir.
+// um lugar só para anotar: cada resposta mostra a pergunta seguinte. Para quem usa, tudo é tarefa, com ou sem hora marcada. No registro, sem hora é 'task' e com hora é 'event'.
 // A mesma janela muda o que já existe
 const DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],DN=['no domingo','na segunda','na terça','na quarta','na quinta','na sexta','no sábado'],DO=[1,2,3,4,5,6,0];
 const diaSem=k=>new Date(k+'T12:00').getDay(),diasDe=o=>o.dias&&o.dias.length?o.dias:[diaSem(o.date||dayKey())];
@@ -855,7 +857,7 @@ function adTela(){const v=(id,on)=>$(id).classList.toggle('hide',!on),t=!!$('t-n
  v('t-gl',mode==='conta'&&ad.rep==='nao'&&ad.dia==='outro'&&noFuturo($('t-d').value));
  $('ad-h').textContent=adEd?'Mudar':'Adicionar';$('ad-ok').textContent=adEd?'Salvar':'Adicionar';
  const d=adDia(),q=ad.rep==='sim'?naSemana(ad.dias):d===dayKey()?'hoje':diaTxt(d||dayKey()),h=$('e-h').value?', às '+$('e-h').value:'';
- $('ad-x').textContent=!pronto?'':adEd&&ad.rep==='sim'?'O que você mudar ou apagar vale para todas as semanas.':(ad.hora==='sim'?'Compromisso: ':'Tarefa: ')+q+h+'.'+(ad.rep==='sim'&&d>dayKey()?' Começa em '+diaTxt(d)+'.':'')}
+ $('ad-x').textContent=!pronto?'':adEd&&ad.rep==='sim'?'O que você mudar ou apagar vale para todas as semanas.':'Tarefa: '+q+h+'.'+(ad.rep==='sim'&&d>dayKey()?' Começa em '+diaTxt(d)+'.':'')}
 function adAbre(o){adEd=o||null;$('f-task').reset();ad={dias:[]};
  if(o){ad={dia:'outro',hora:o.k==='event'?'sim':'nao',rep:o.rep==='w'?'sim':'nao',dias:o.rep==='w'?[...diasDe(o)]:[]};$('t-new').value=o.t;$('t-d').value=o.date||dayKey();$('e-h').value=o.h||'';$('e-f').value=o.f||'';if(o.k==='task'){$('t-size').value=[5,15,30,60].includes(o.min)?o.min:15;$('t-p').checked=!!o.pri}}
  $('t-msg').textContent='';adTela();$('add').showModal()}
@@ -871,11 +873,11 @@ $('f-task').onsubmit=e=>{e.preventDefault();if($('ad-ok').classList.contains('hi
  const t=$('t-new').value.trim(),rep=ad.rep==='sim'?'w':'',dias=rep?[...ad.dias]:[],date=adDia(),antes=adEd&&(items.get(adEd.id)||adEd),quando=rep?naSemana(dias):date===dayKey()?'hoje':diaTxt(date);
  $('add').close();if(rep){wd=dias.includes(diaSem(date))?diaSem(date):dias[0]}
  if(ad.hora==='sim'){const h=$('e-h').value,f=$('e-f').value;put({...(antes||{id:uid(),k:'event',at:Date.now()}),t,date,h,f,rep,dias});
-  $('t-msg').textContent=(antes?'Salvo: ':'Compromisso marcado: ')+t+', '+quando+(h?', às '+h:'')+'.';return}
+  $('t-msg').textContent=(antes?'Salvo: ':'Tarefa anotada: ')+t+', '+quando+(h?', às '+h:'')+'.';return}
  // tarefa de hoje sem repetição fica sem data: se não der hoje, continua em Hoje amanhã, sem aparecer como atrasada
  const o={...(antes||{id:uid(),k:'task',done:'',steps:[],at:Date.now()}),t,min:+$('t-size').value,date:rep||date!==dayKey()?date:'',pri:$('t-p').checked?1:0,rep,dias},g=!$('t-gl').classList.contains('hide')&&$('t-g').checked;put(o);
  const n=capacity(),emHoje=$('today').querySelector('[data-ed="'+CSS.escape(o.id)+'"]'),nesteDia=tarefasNo(dayKey()).some(x=>x.id===o.id);
- $('t-msg').textContent=antes?'Salvo: '+t+'.':emHoje?'Tarefa anotada: '+t+'. Está em Tarefas de hoje.':nesteDia||!o.date?'Tarefa anotada: '+t+'. Está em Não couberam hoje, porque hoje '+(n>1?'cabem '+n+'.':'cabe 1.'):'Tarefa anotada: '+t+', '+quando+'.';
+ $('t-msg').textContent=antes?'Salvo: '+t+'.':emHoje?'Tarefa anotada: '+t+'. Está em Tarefas sem hora marcada.':nesteDia||!o.date?'Tarefa anotada: '+t+'. Está em Não couberam hoje, porque hoje '+(n>1?'cabem '+n+'.':'cabe 1.'):'Tarefa anotada: '+t+', '+quando+'.';
  if(g)gTarefas([o],m=>$('t-msg').textContent=m)};
 // tarefa que repete: vale só nos seus dias. A que não foi feita não se acumula
 const tarefaNo=(o,k)=>o.rep!=='w'?o:diasDe(o).includes(diaSem(k))&&k>=(o.date||'')?{...o,date:k,done:o.done===k?k:''}:null;
@@ -940,7 +942,7 @@ $('cr-ok').onclick=async()=>{const velhas=[],novas=crNovas().map(({antes,...o})=
  novas.forEach(o=>items.set(o.id,o));saveLocal();render();if(mode==='conta')nuvem.gravarVarios(novas).catch(falhou);
  $('cr-m').textContent='Pronto. As tarefas estão em Hoje, em Próximos dias.';
  if(g)await gTarefas(novas.filter(o=>o.pri),m=>$('cr-m').textContent='Pronto. As tarefas estão em Hoje, em Próximos dias. '+m);velhas.forEach(gTira)};
-function toggle(id){const o=items.get(id);if(!o)return;const was=o.rep==='w'?o.done===dayKey():!!o.done;put({...o,done:was?'':dayKey(),...(!was&&o.ge&&gToken()?{ge:''}:{})});if(!was){addWin();gTira(o)}}
+function toggle(id){const o=items.get(id);if(!o)return;const was=o.rep==='w'?o.done===dayKey():!!o.done;put({...o,done:was?'':dayKey(),...(!was&&o.ge&&gToken()?{ge:''}:{})});addWin(was?-1:1);if(!was)gTira(o)}
 // "Trocar esta": vale só hoje; a tarefa vai para o fim da fila e a próxima ocupa o lugar
 const trocada=o=>o.troca&&dayKey(new Date(o.troca))===dayKey()?o.troca:0;
 function trocaTarefa(id){const o=items.get(id);if(!o)return;const ids=()=>[...$('today').querySelectorAll('[data-ed]')].map(b=>b.dataset.ed),antes=ids();put({...o,troca:Date.now()});
@@ -1284,19 +1286,19 @@ async function loadG(y,m){
 gAbre();
 $('g-st').onclick=e=>{if(e.target.id==='g-lig')gAtualiza();if(e.target.id==='g-ent')$('en-google').onclick()};
 // tarefa com data: a mesma linha de Hoje, com o círculo para concluir e o nome que abre a edição
-// compromisso concluído: fica anotado no dia. O que vem do Google é anotado só neste aparelho, porque os compromissos do Google não vão para o banco de dados
+// concluir o que tem hora: fica anotado no dia. O que vem do Google é anotado só neste aparelho, porque os dados do Google não vão para o banco de dados
 const LG='ritmo-gfeito';let gFeito={};try{gFeito=JSON.parse(localStorage.getItem(LG))||{}}catch(e){}
 const diaDe=k=>items.get('dia-'+k)||{id:'dia-'+k,k:'dia',e:0,sens:false,wins:0};
 const feitoEm=(e,k)=>e.g?(gFeito[k]||[]).includes(e.id):!!(diaDe(k).feitos||{})[e.id];
 function conclui(id,k){const e=evsOn(k).find(x=>x.id===id);if(!e)return;const era=feitoEm(e,k);
  if(e.g){const l=(gFeito[k]||[]).filter(x=>x!==id);gFeito[k]=era?l:[...l,id];const lim=dayKey(new Date(Date.now()-60*864e5));for(const d of Object.keys(gFeito))if(d<lim||!gFeito[d].length)delete gFeito[d];try{localStorage.setItem(LG,JSON.stringify(gFeito))}catch(x){}render()}
  else{const d=diaDe(k),f={...(d.feitos||{})};if(era)delete f[id];else f[id]=1;put({...d,feitos:f})}
- if(!era)addWin()}
-// compromisso anotado aqui: o nome abre a janela para mudar ou apagar
-const evRow=(e,k)=>{if(e.task&&!(e.rep&&k!==dayKey()))return taskRow(tarefaNo(items.get(e.id),k),false);
+ addWin(era?-1:1)}
+// o que foi anotado aqui: o nome abre a janela para mudar ou apagar
+const evRow=(e,k,semHr)=>{if(e.task&&!(e.rep&&k!==dayKey()))return taskRow(tarefaNo(items.get(e.id),k),false);
  const meu=e.k==='event'||e.k==='rot'||e.k==='fixo'||e.task;
  const cc=!e.bill&&!e.task&&k<=dayKey(),ok=cc&&feitoEm(e,k);
- return `<li class="task${cc?' cc':''}${ok?' done':''}">${cc?`<button class="chk" data-cc="${esc(e.id)}" data-ck="${k}" aria-pressed="${ok}" aria-label="Marcar ${esc(e.t)} como concluído"></button>`:''}<span class="hr">${e.h?esc(e.h):e.task?'tarefa':'dia todo'}</span><div>${meu?`<button class="t tt" data-ev="${esc(e.id)}" aria-label="Mudar ${esc(e.t)}">${esc(e.t)}</button>`:`<div class="t">${esc(e.t)}${e.g?'<span class="gtag">Google</span>':''}${e.bill?'<span class="ctag">'+(e.paid?'paga':'conta a pagar')+'</span>':''}</div>`}${e.f||e.mes||e.rep==='w'?`<div class="m">${[e.f?'até '+esc(e.f):'',e.mes?'todo mês':e.rep==='w'?'toda semana':''].filter(Boolean).join(' · ')}</div>`:''}</div>${e.g&&e.link?`<a class="ga" href="${esc(e.link)}" target="_blank" rel="noopener">abrir</a>`:'<span></span>'}</li>`};
+ return `<li class="task${cc&&!semHr?' cc':''}${ok?' done':''}">${cc?`<button class="chk" data-cc="${esc(e.id)}" data-ck="${k}" aria-pressed="${ok}" aria-label="Marcar ${esc(e.t)} como concluído"></button>`:''}${semHr?'':`<span class="hr${e.h?'':' sh'}">${e.h?esc(e.h):'sem hora'}</span>`}<div>${meu?`<button class="t tt" data-ev="${esc(e.id)}" aria-label="Mudar ${esc(e.t)}">${esc(e.t)}</button>`:`<div class="t">${esc(e.t)}${e.g?'<span class="gtag">Google</span>':''}${e.bill?'<span class="ctag">'+(e.paid?'paga':'conta a pagar')+'</span>':''}</div>`}${e.f||e.mes||e.rep==='w'?`<div class="m">${[e.f?'até '+esc(e.f):'',e.mes?'todo mês':e.rep==='w'?'toda semana':''].filter(Boolean).join(' · ')}</div>`:''}</div>${e.g&&e.link?`<a class="ga" href="${esc(e.link)}" target="_blank" rel="noopener">abrir</a>`:'<span></span>'}</li>`};
 $('cal-prev').onclick=()=>{calM--;if(calM<0){calM=11;calY--}render();loadG(calY,calM)};
 $('cal-next').onclick=()=>{calM++;if(calM>11){calM=0;calY++}render();loadG(calY,calM)};
 $('cal').onclick=e=>{const b=e.target.closest('[data-day]');if(b){sel=b.dataset.day;render()}};
@@ -1308,14 +1310,14 @@ function renderCal(){
  $('cal').innerHTML=h;
  $('cal-d').textContent=new Date(sel+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
  const ev=evsOn(sel);$('evs').innerHTML=ev.length?ev.map(e=>evRow(e,sel)).join(''):'<li class="empty">Nada marcado neste dia.</li>';
- $('g-st').innerHTML=mode!=='conta'?'<p class="small">Quer ver aqui os compromissos do seu Google Agenda? Entre com sua conta Google.</p><button class="ghost" id="g-ent">Entrar com Google</button>'
+ $('g-st').innerHTML=mode!=='conta'?'<p class="small">Quer ver aqui o que está no seu Google Agenda? Entre com sua conta Google.</p><button class="ghost" id="g-ent">Entrar com Google</button>'
   :(gErr?'<p class="small">'+esc(gErr)+'</p>':'')+(gLigada?(gAt?'<p class="small">Google Agenda atualizado '+(dayKey(new Date(gAt))===tk?'hoje':'em '+new Date(gAt).toLocaleDateString('pt-BR',{day:'numeric',month:'numeric'}))+' às '+new Date(gAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.</p>':'')+'<button class="ghost" id="g-lig">Atualizar agenda</button>'
-  :'<p class="small">Veja aqui os compromissos do seu Google Agenda.</p><button class="ghost" id="g-lig">Conectar meu Google Agenda</button>');
+  :'<p class="small">Veja aqui o que está no seu Google Agenda.</p><button class="ghost" id="g-lig">Conectar meu Google Agenda</button>');
  $('b-gl').classList.toggle('hide',mode!=='conta'||!gLigada);
  // em Hoje ficam todos os que faltam; os concluídos abrem num toque
- const te=evsOn(tk).filter(e=>!e.task&&!e.bill),falta=te.filter(e=>!feitoEm(e,tk)),feitos=te.filter(e=>feitoEm(e,tk));
- $('today-evs').innerHTML=falta.length?falta.map(e=>evRow(e,tk)).join(''):`<li class="empty">${te.length?'Todos os compromissos de hoje foram concluídos.':'Nenhum compromisso hoje.'}</li>`;
- $('evs-box').classList.toggle('hide',!feitos.length);$('evs-sum').textContent='Concluídos ('+feitos.length+')';$('evs-resto').innerHTML=feitos.map(e=>evRow(e,tk)).join('');
+ const td=evsOn(tk).filter(e=>!e.task&&!e.bill),te=td.filter(e=>e.h),falta=te.filter(e=>!feitoEm(e,tk)),feitos=te.filter(e=>feitoEm(e,tk));
+ $('today-evs').innerHTML=falta.length?falta.map(e=>evRow(e,tk)).join(''):`<li class="empty">${te.length?'Todas de hoje foram concluídas.':'Nenhuma tarefa com hora marcada hoje.'}</li>`;
+ $('evs-box').classList.toggle('hide',!feitos.length);$('evs-sum').textContent='Concluídas ('+feitos.length+')';$('today-dia').innerHTML=td.filter(e=>!e.h).map(e=>evRow(e,tk,true)).join('');$('evs-resto').innerHTML=feitos.map(e=>evRow(e,tk)).join('');
 }
 
 /* ---------- telas ---------- */
@@ -1379,7 +1381,7 @@ function renderHab(){const n=new Date(),d0=new Date(n.getFullYear(),n.getMonth()
  $('h-lista').innerHTML=all('hab').sort((a,b)=>a.at-b.at).map(o=>`<div class="hbt"><div class="cap" style="margin:0"><h3>${esc(o.t)}</h3><button class="x" data-hed="${esc(o.id)}">Mudar</button></div><p class="small" style="margin:0">${ds.filter(d=>o.f&&o.f[dayKey(d)]).length} de ${+o.n}</p><div class="hdd">${ds.map(d=>{const k=dayKey(d);return`<button data-hd="${esc(o.id)}|${k}" class="${k===dayKey()?'td':''}" aria-pressed="${!!(o.f&&o.f[k])}" aria-label="${esc(o.t)}, ${WD[d.getDay()]}">${WD[d.getDay()]}<i>✓</i></button>`}).join('')}</div></div>`).join('')||'<p class="empty">Nenhum hábito ainda.</p>'}
 function renderWeek(){renderHab();const h=new Date().getDay();
  $('w-dias').innerHTML=WO.map(d=>`<button data-wd="${d}" class="${d===h?'td':''}" aria-pressed="${d===wd}">${WD[d]}</button>`).join('');
- $('w-lista').innerHTML=[...all('rot').map(rotHoje),...[...all('event'),...all('task')].filter(o=>o.rep==='w').map(o=>({id:o.id,t:o.t,ini:o.h||'',fim:o.f||'',dias:diasDe(o),tar:o.k==='task',a:''}))].filter(o=>o.dias.includes(wd)).sort((a,b)=>(a.ini||'99').localeCompare(b.ini||'99')).map(o=>`<button class="srow" data-rot="${esc(o.id)}"><b${o.ini?'':' class="sh"'}>${o.ini?esc(o.ini):o.tar?'tarefa':'dia todo'}</b><span>${o.a?`<i style="background:${WA[o.a]||'#A07F62'}"></i>`:''}${esc(o.t)}${o.fim?`<br><span class="small">até ${esc(o.fim)}</span>`:''}${rotDepois(o).slice(0,1).map(x=>`<br><span class="small">A partir de ${esc(x.desde.slice(8)+'/'+x.desde.slice(5,7))}: ${esc(x.t)}</span>`).join('')}</span></button>`).join('')||'<p class="empty">Nada se repete neste dia.</p>';
+ $('w-lista').innerHTML=[...all('rot').map(rotHoje),...[...all('event'),...all('task')].filter(o=>o.rep==='w').map(o=>({id:o.id,t:o.t,ini:o.h||'',fim:o.f||'',dias:diasDe(o),tar:o.k==='task',a:''}))].filter(o=>o.dias.includes(wd)).sort((a,b)=>(a.ini||'99').localeCompare(b.ini||'99')).map(o=>`<button class="srow" data-rot="${esc(o.id)}"><b${o.ini?'':' class="sh"'}>${o.ini?esc(o.ini):'sem hora'}</b><span>${o.a?`<i style="background:${WA[o.a]||'#A07F62'}"></i>`:''}${esc(o.t)}${o.fim?`<br><span class="small">até ${esc(o.fim)}</span>`:''}${rotDepois(o).slice(0,1).map(x=>`<br><span class="small">A partir de ${esc(x.desde.slice(8)+'/'+x.desde.slice(5,7))}: ${esc(x.t)}</span>`).join('')}</span></button>`).join('')||'<p class="empty">Nada se repete neste dia.</p>';
  $('w-fx').innerHTML=all('fixo').sort((a,b)=>(a.dia||99)-(b.dia||99)||a.at-b.at).map(o=>`<div class="fx"><div class="task" style="display:block;padding:0;border:0"><button class="t tt" data-fx="${esc(o.id)}" aria-label="Mudar ${esc(o.t)}">${esc(o.t)}</button><div class="m">${o.dia?'todo dia '+o.dia:'sem dia: toque no nome para escolher'}</div></div>${/^https:\/\//.test(o.url||'')?`<a href="${esc(o.url)}" target="_blank" rel="noopener">Abrir</a>`:'<span></span>'}<button class="x" data-del="${esc(o.id)}" aria-label="Apagar ${esc(o.t)}">Apagar</button></div>`).join('')||'<p class="empty">Nada por aqui.</p>'}
 
 /* ---------- desenho ---------- */
@@ -1396,7 +1398,7 @@ function render(){renderWeek();
  $('prox-box').classList.toggle('hide',!prox.length);$('prox-sum').textContent='Próximos dias ('+prox.length+')';$('prox').innerHTML=prox.map(o=>taskRow(o,false)).join('');
  if($('aviso').open)desenhaAviso();
  $('fit').textContent=d.e?(cap>1?'cabem '+cap+' tarefas':'cabe 1 tarefa'):'';
- $('today').innerHTML=now.length||done.length?now.map(o=>taskRow(o,true,!o.pri&&later.some(x=>!x.pri))).join('')+done.map(o=>taskRow(o,false)).join(''):'<li class="empty">Nenhuma tarefa ainda. Toque em Adicionar, no começo desta tela.</li>';
+ $('today').innerHTML=now.length||done.length?now.map(o=>taskRow(o,true,!o.pri&&later.some(x=>!x.pri))).join('')+done.map(o=>taskRow(o,false)).join(''):'<li class="empty">Para anotar uma tarefa, toque em Adicionar, no começo desta tela.</li>';
  $('later-box').classList.toggle('hide',!later.length);
  $('later-sum').textContent=(later.length>1?'Não couberam hoje (':'Não coube hoje (')+later.length+')';
  $('later').innerHTML=later.map(o=>taskRow(o,true)).join('');
