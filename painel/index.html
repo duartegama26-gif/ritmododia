@@ -81,7 +81,7 @@ function agora(){const h=hoje(),n=L.length,f1=L.filter(p=>!p.r1).map(p=>p.nome),
  :h<=D.limite?(f2.length?'Falta responder às perguntas finais: '+f2.join(', ')+'.':'Todos responderam. Confira quem ganhou o ano grátis.')
  :'O teste terminou. Confira quem ganhou o ano grátis e baixe a planilha.'}
 function pinta(){const abertos=new Set([...document.querySelectorAll('#lista details[open]')].map(d=>d.dataset.id));
- $('nums').replaceChildren(...[[L.length,'inscritos'],[L.filter(p=>(p.dias||[]).includes(hoje())).length,'usaram hoje'],[L.filter(p=>p.r1).length,'responderam a 1ª rodada'],[L.filter(p=>p.r2).length,'responderam a final']].map(([n,t])=>{const d=el('div');d.append(el('b',null,n),el('span','p',t));return d}));
+ $('nums').replaceChildren(...[[L.length,'inscritos'],[L.filter(p=>(p.dias||[]).length).length,'já entraram no app'],[L.filter(p=>(p.dias||[]).includes(hoje())).length,'usaram hoje'],[L.filter(p=>p.r1).length,'responderam a 1ª rodada'],[L.filter(p=>p.r2).length,'responderam a final']].map(([n,t])=>{const d=el('div');d.append(el('b',null,n),el('span','p',t));return d}));
  $('agora').textContent=agora();
  $('lista').replaceChildren(...(L.length?L.map(p=>{const c=el('div','card'),u=usados(p);
   c.append(el('h3',null,p.nome),el('p','p',p.email+' · '+(p.aparelhos||[]).join(', ')));

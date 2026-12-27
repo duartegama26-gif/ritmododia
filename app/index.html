@@ -653,7 +653,6 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  </div>
 </section>
 <p class="small" id="store" style="margin-top:8px;text-align:center"></p>
-<p class="small" id="visitas" style="margin-top:2px;text-align:center" hidden></p>
 </main>
 
 <style>
@@ -1375,23 +1374,6 @@ setInterval(()=>{if(!tick)render()},60000);
   addEventListener('appinstalled',()=>{guarda();s.hidden=true});
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
-/* ---------- contador de visitas ---------- */
-{
- // conta só números: uma visita por vez que o app é aberto e uma pessoa por aparelho; nada sobre quem abriu
- const API='https://countapi.mileshilliard.com/api/v1/',V='duartegama26-ritmo-visitas',P='duartegama26-ritmo-pessoas';
- const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
- const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
- const num=async(acao,k)=>{try{const r=await fetch(API+acao+'/'+k);if(!r.ok)return null;const j=await r.json();return typeof j.value=='number'?j.value:null}catch(e){return null}};
- (async()=>{
-  const nova=!ss('ritmo-visitou'),pessoa=!ls('ritmo-pessoa');
-  const [v,pe]=await Promise.all([num(nova?'hit':'get',V),num(pessoa?'hit':'get',P)]);
-  if(nova&&v!==null)ss('ritmo-visitou','1');if(pessoa&&pe!==null)ls('ritmo-pessoa','1');
-  if(v===null)return;
-  const f=n=>n.toLocaleString('pt-BR');
-  $('visitas').textContent=f(v)+(v==1?' visita':' visitas')+(pe!==null?' · '+f(pe)+(pe==1?' pessoa':' pessoas'):'')+' no Ritmo do Dia';
-  $('visitas').hidden=false;
- })();
 }
 /* ---------- cópia dos dados ---------- */
 {
