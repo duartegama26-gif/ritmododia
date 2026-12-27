@@ -148,7 +148,7 @@ section.view{padding-top:4px}
 .ghost{background:var(--card2);color:var(--ink);box-shadow:0 3px 8px -4px var(--sh),inset 0 1px 0 var(--hi)}
 ul.list{list-style:none;margin:0;padding:0;display:grid}
 .task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line)}
-.task:last-child{border-bottom:0}
+.task:last-child{border-bottom:0}.task.cc{grid-template-columns:auto auto minmax(0,1fr) auto}
 .task .chk{width:30px;height:30px;min-height:30px;border-radius:50%;border:1.8px solid var(--mute);background:transparent;padding:0;position:relative}
 .task .chk::before{content:"";position:absolute;inset:-8px}
 .task.done .chk{background:var(--olive);border-color:var(--olive)}
@@ -1249,7 +1249,7 @@ async function gApi(rota,q,corpo,metodo){
 async function gConectar(){gTok=await nuvem.agenda();gLigada=true;gGuarda()}
 function gGuarda(){try{localStorage.setItem(GK,JSON.stringify({at:gAt,dias:[...gDays]}))}catch(e){}}
 function gAbre(){try{const g=JSON.parse(localStorage.getItem(GK));if(!g)return;gLigada=true;gAt=g.at;g.dias.forEach(([k,v])=>gDays.set(k,v))}catch(e){}}
-function gLimpa(){gTok=null;gLigada=false;gAt=0;gErr='';gDays.clear();gMonths.clear();try{localStorage.removeItem(GK)}catch(e){}}
+function gLimpa(){gTok=null;gLigada=false;gAt=0;gErr='';gDays.clear();gMonths.clear();gFeito={};try{localStorage.removeItem(LG);localStorage.removeItem(GK)}catch(e){}}
 async function gAtualiza(){gErr='';try{if(!gToken())await gConectar();gMonths.clear();const d=new Date();await Promise.all([loadG(d.getFullYear(),d.getMonth()),loadG(calY,calM)])}catch(e){gErr=gDiz(e)}render()}
 const billsOn=k=>all('bill').filter(b=>dueFor(b,k.slice(0,7))===k).map(b=>({id:'b'+b.id,t:'Vence: '+b.t+' · '+brl(b.v),h:'',bill:1,paid:!!(b.paid||{})[k.slice(0,7)]}));
 // num mês mais curto, o que é do dia 29, 30 ou 31 cai no último dia
@@ -1284,10 +1284,19 @@ async function loadG(y,m){
 gAbre();
 $('g-st').onclick=e=>{if(e.target.id==='g-lig')gAtualiza();if(e.target.id==='g-ent')$('en-google').onclick()};
 // tarefa com data: a mesma linha de Hoje, com o círculo para concluir e o nome que abre a edição
+// compromisso concluído: fica anotado no dia. O que vem do Google é anotado só neste aparelho, porque os compromissos do Google não vão para o banco de dados
+const LG='ritmo-gfeito';let gFeito={};try{gFeito=JSON.parse(localStorage.getItem(LG))||{}}catch(e){}
+const diaDe=k=>items.get('dia-'+k)||{id:'dia-'+k,k:'dia',e:0,sens:false,wins:0};
+const feitoEm=(e,k)=>e.g?(gFeito[k]||[]).includes(e.id):!!(diaDe(k).feitos||{})[e.id];
+function conclui(id,k){const e=evsOn(k).find(x=>x.id===id);if(!e)return;const era=feitoEm(e,k);
+ if(e.g){const l=(gFeito[k]||[]).filter(x=>x!==id);gFeito[k]=era?l:[...l,id];const lim=dayKey(new Date(Date.now()-60*864e5));for(const d of Object.keys(gFeito))if(d<lim||!gFeito[d].length)delete gFeito[d];try{localStorage.setItem(LG,JSON.stringify(gFeito))}catch(x){}render()}
+ else{const d=diaDe(k),f={...(d.feitos||{})};if(era)delete f[id];else f[id]=1;put({...d,feitos:f})}
+ if(!era)addWin()}
 // compromisso anotado aqui: o nome abre a janela para mudar ou apagar
 const evRow=(e,k)=>{if(e.task&&!(e.rep&&k!==dayKey()))return taskRow(tarefaNo(items.get(e.id),k),false);
  const meu=e.k==='event'||e.k==='rot'||e.k==='fixo'||e.task;
- return `<li class="task"><span class="hr">${e.h?esc(e.h):e.task?'tarefa':'dia todo'}</span><div>${meu?`<button class="t tt" data-ev="${esc(e.id)}" aria-label="Mudar ${esc(e.t)}">${esc(e.t)}</button>`:`<div class="t">${esc(e.t)}${e.g?'<span class="gtag">Google</span>':''}${e.bill?'<span class="ctag">'+(e.paid?'paga':'conta a pagar')+'</span>':''}</div>`}${e.f||e.mes||e.rep==='w'?`<div class="m">${[e.f?'até '+esc(e.f):'',e.mes?'todo mês':e.rep==='w'?'toda semana':''].filter(Boolean).join(' · ')}</div>`:''}</div>${e.g&&e.link?`<a class="ga" href="${esc(e.link)}" target="_blank" rel="noopener">abrir</a>`:'<span></span>'}</li>`};
+ const cc=!e.bill&&!e.task&&k<=dayKey(),ok=cc&&feitoEm(e,k);
+ return `<li class="task${cc?' cc':''}${ok?' done':''}">${cc?`<button class="chk" data-cc="${esc(e.id)}" data-ck="${k}" aria-pressed="${ok}" aria-label="Marcar ${esc(e.t)} como concluído"></button>`:''}<span class="hr">${e.h?esc(e.h):e.task?'tarefa':'dia todo'}</span><div>${meu?`<button class="t tt" data-ev="${esc(e.id)}" aria-label="Mudar ${esc(e.t)}">${esc(e.t)}</button>`:`<div class="t">${esc(e.t)}${e.g?'<span class="gtag">Google</span>':''}${e.bill?'<span class="ctag">'+(e.paid?'paga':'conta a pagar')+'</span>':''}</div>`}${e.f||e.mes||e.rep==='w'?`<div class="m">${[e.f?'até '+esc(e.f):'',e.mes?'todo mês':e.rep==='w'?'toda semana':''].filter(Boolean).join(' · ')}</div>`:''}</div>${e.g&&e.link?`<a class="ga" href="${esc(e.link)}" target="_blank" rel="noopener">abrir</a>`:'<span></span>'}</li>`};
 $('cal-prev').onclick=()=>{calM--;if(calM<0){calM=11;calY--}render();loadG(calY,calM)};
 $('cal-next').onclick=()=>{calM++;if(calM>11){calM=0;calY++}render();loadG(calY,calM)};
 $('cal').onclick=e=>{const b=e.target.closest('[data-day]');if(b){sel=b.dataset.day;render()}};
@@ -1303,10 +1312,10 @@ function renderCal(){
   :(gErr?'<p class="small">'+esc(gErr)+'</p>':'')+(gLigada?(gAt?'<p class="small">Google Agenda atualizado '+(dayKey(new Date(gAt))===tk?'hoje':'em '+new Date(gAt).toLocaleDateString('pt-BR',{day:'numeric',month:'numeric'}))+' às '+new Date(gAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.</p>':'')+'<button class="ghost" id="g-lig">Atualizar agenda</button>'
   :'<p class="small">Veja aqui os compromissos do seu Google Agenda.</p><button class="ghost" id="g-lig">Conectar meu Google Agenda</button>');
  $('b-gl').classList.toggle('hide',mode!=='conta'||!gLigada);
- // em Hoje ficam à vista até quatro compromissos que ainda não passaram; o resto abre num toque
- const te=evsOn(tk).filter(e=>!e.task&&!e.bill),ag=pad(new Date().getHours())+':'+pad(new Date().getMinutes()),vir=te.filter(e=>!e.h||(e.f||e.h)>=ag).slice(0,4),resto=te.filter(e=>!vir.includes(e));
- $('today-evs').innerHTML=vir.length?vir.map(e=>evRow(e,tk)).join(''):`<li class="empty">${te.length?'Os compromissos de hoje já passaram.':'Nenhum compromisso hoje.'}</li>`;
- $('evs-box').classList.toggle('hide',!resto.length);$('evs-sum').textContent=resto.length>1?'Mais '+resto.length+' compromissos de hoje':'Mais 1 compromisso de hoje';$('evs-resto').innerHTML=resto.map(e=>evRow(e,tk)).join('');
+ // em Hoje ficam todos os que faltam; os concluídos abrem num toque
+ const te=evsOn(tk).filter(e=>!e.task&&!e.bill),falta=te.filter(e=>!feitoEm(e,tk)),feitos=te.filter(e=>feitoEm(e,tk));
+ $('today-evs').innerHTML=falta.length?falta.map(e=>evRow(e,tk)).join(''):`<li class="empty">${te.length?'Todos os compromissos de hoje foram concluídos.':'Nenhum compromisso hoje.'}</li>`;
+ $('evs-box').classList.toggle('hide',!feitos.length);$('evs-sum').textContent='Concluídos ('+feitos.length+')';$('evs-resto').innerHTML=feitos.map(e=>evRow(e,tk)).join('');
 }
 
 /* ---------- telas ---------- */
@@ -1316,7 +1325,8 @@ function show(v){document.querySelectorAll('section.view').forEach(s=>s.classLis
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)show(g.dataset.goto)});
 
-document.addEventListener('click',e=>{const t=e.target.closest('[data-done],[data-del],[data-focus],[data-step],[data-sdel],[data-mk],[data-min],[data-ed],[data-troca],[data-ev]');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-done],[data-del],[data-focus],[data-step],[data-sdel],[data-mk],[data-min],[data-ed],[data-troca],[data-ev],[data-cc]');if(!t)return;
+ if(t.dataset.cc){conclui(t.dataset.cc,t.dataset.ck);return}
  if(t.dataset.ev){const o=items.get(t.dataset.ev);if(o&&o.k==='rot')rotAbre(o);else if(o&&o.k==='fixo')fAbre(o);else if(o)adAbre(o);return}
  if(t.dataset.troca){trocaTarefa(t.dataset.troca);return}
  if(t.dataset.ed)edita(t.dataset.ed);
