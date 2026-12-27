@@ -1196,7 +1196,7 @@ function gAbre(){try{const g=JSON.parse(localStorage.getItem(GK));if(!g)return;g
 function gLimpa(){gTok=null;gLigada=false;gAt=0;gErr='';gDays.clear();gMonths.clear();try{localStorage.removeItem(GK)}catch(e){}}
 async function gAtualiza(){gErr='';try{if(!gToken())await gConectar();gMonths.clear();const d=new Date();await Promise.all([loadG(d.getFullYear(),d.getMonth()),loadG(calY,calM)])}catch(e){gErr=gDiz(e)}render()}
 const billsOn=k=>all('bill').filter(b=>dueFor(b,k.slice(0,7))===k).map(b=>({id:'b'+b.id,t:'Vence: '+b.t+' · '+brl(b.v),h:'',bill:1,paid:!!(b.paid||{})[k.slice(0,7)]}));
-const tarefasEm=k=>all('task').filter(o=>o.date===k&&!o.done).map(o=>({id:o.id,t:o.t,h:'',task:1}));
+const tarefasEm=k=>all('task').filter(o=>o.date===k).map(o=>({id:o.id,t:o.t,h:'',task:1}));
 const evsOn=k=>[...all('event').filter(e=>occurs(e,k)),...tarefasEm(k),...billsOn(k),...(gDays.get(k)||[])].sort((a,b)=>(a.h||'99').localeCompare(b.h||'99'));
 function addG(ev,mk){
  if(/^(Vence|Ritmo( do Dia)?):/.test(ev.summary||''))return;
@@ -1223,7 +1223,8 @@ async function loadG(y,m){
 }
 gAbre();
 $('g-st').onclick=e=>{if(e.target.id==='g-lig')gAtualiza();if(e.target.id==='g-ent')$('en-google').onclick()};
-const evRow=e=>`<li class="task"><span class="hr">${e.h?esc(e.h):'dia todo'}</span><div><div class="t">${esc(e.t)}${e.g?'<span class="gtag">Google</span>':''}${e.bill?'<span class="ctag">'+(e.paid?'paga':'conta')+'</span>':''}${e.task?'<span class="ctag">tarefa</span>':''}</div>${e.rep==='w'?'<div class="m">toda semana</div>':''}</div>${e.bill||e.task?'<span></span>':e.g?(e.link?`<a class="ga" href="${esc(e.link)}" target="_blank" rel="noopener">abrir</a>`:'<span></span>'):`<button class="x" data-del="${esc(e.id)}" aria-label="Apagar compromisso">✕</button>`}</li>`;
+// tarefa com data: a mesma linha de Hoje, com o círculo para concluir e o nome que abre a edição
+const evRow=e=>e.task?taskRow(items.get(e.id),false):`<li class="task"><span class="hr">${e.h?esc(e.h):'dia todo'}</span><div><div class="t">${esc(e.t)}${e.g?'<span class="gtag">Google</span>':''}${e.bill?'<span class="ctag">'+(e.paid?'paga':'conta')+'</span>':''}</div>${e.rep==='w'?'<div class="m">toda semana</div>':''}</div>${e.bill?'<span></span>':e.g?(e.link?`<a class="ga" href="${esc(e.link)}" target="_blank" rel="noopener">abrir</a>`:'<span></span>'):`<button class="x" data-del="${esc(e.id)}" aria-label="Apagar compromisso">✕</button>`}</li>`;
 $('cal-prev').onclick=()=>{calM--;if(calM<0){calM=11;calY--}render();loadG(calY,calM)};
 $('cal-next').onclick=()=>{calM++;if(calM>11){calM=0;calY++}render();loadG(calY,calM)};
 $('cal').onclick=e=>{const b=e.target.closest('[data-day]');if(b){sel=b.dataset.day;render()}};
@@ -1232,7 +1233,7 @@ function renderCal(){
  const first=new Date(calY,calM,1),n=new Date(calY,calM+1,0).getDate(),tk=dayKey();
  $('cal-m').textContent=first.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
  let h='';for(let i=0;i<first.getDay();i++)h+='<span></span>';
- for(let d=1;d<=n;d++){const k=dayKey(new Date(calY,calM,d));h+=`<button data-day="${k}" class="${k===tk?'td ':''}${k===sel?'sel ':''}${evsOn(k).length?'dot':''}" aria-label="${d}">${d}</button>`}
+ for(let d=1;d<=n;d++){const k=dayKey(new Date(calY,calM,d));h+=`<button data-day="${k}" class="${k===tk?'td ':''}${k===sel?'sel ':''}${evsOn(k).some(e=>!e.task||!items.get(e.id).done)?'dot':''}" aria-label="${d}">${d}</button>`}
  $('cal').innerHTML=h;
  $('cal-d').textContent=new Date(sel+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
  const ev=evsOn(sel);$('evs').innerHTML=ev.length?ev.map(evRow).join(''):'<li class="empty">Nada marcado neste dia.</li>';
