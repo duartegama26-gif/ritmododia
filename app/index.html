@@ -174,6 +174,13 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
 #t-msg{margin:0}#t-msg:not(:empty){margin:0 0 10px}
 .task .tt{background:none;box-shadow:none;border:0;padding:0;min-height:0;text-align:left;font-weight:inherit;color:inherit;width:100%;letter-spacing:inherit;text-transform:none;position:relative}
 .task .tt::before{content:"";position:absolute;inset:-10px 0}
+#f-task{margin-bottom:14px}#f-task .l1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#f-task .primary{width:100%;margin-top:12px}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.op{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--mute);font-size:15px;font-weight:600;cursor:pointer;box-shadow:none;position:relative}
+.op input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.op.on,.op:has(:checked){background:var(--card2);color:var(--ink);border-color:var(--terra)}.op.on::before,.op:has(:checked)::before{content:"✓";margin-right:7px;color:var(--terra)}
+.op:has(:focus-visible){outline:3px solid var(--terra);outline-offset:2px}
+.troca{background:none;box-shadow:none;border:0;padding:0;min-height:0;font-size:14px;font-weight:600;color:var(--mute);text-decoration:underline;text-underline-offset:3px;letter-spacing:0;text-transform:none;position:relative;margin-top:6px}.troca::before{content:"";position:absolute;inset:-8px -10px}
 .pri{color:var(--terra);font-weight:700}
 dialog.jan{border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px 20px;box-shadow:0 20px 50px -10px rgba(0,0,0,.45)}
 dialog.jan::backdrop{background:rgba(59,47,42,.55)}
@@ -203,15 +210,13 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  </div>
  <div class="card">
   <div class="cap"><h2>Hoje</h2><span class="small" id="fit"></span></div>
-  <form class="add" id="f-task">
-   <input id="t-new" placeholder="O que precisa ser feito?" autocomplete="off" aria-label="Nova tarefa">
-   <select id="t-size" aria-label="Tamanho"><option value="5">5 min</option><option value="15" selected>15 min</option><option value="30">30 min</option><option value="60">1 h</option></select>
-   <button class="primary" aria-label="Adicionar">+</button>
-   <details class="later full" id="t-mais"><summary>Escolher dia ou prioridade</summary>
-    <label class="cpo" for="t-d">Dia<input type="date" id="t-d"></label>
-    <label class="sens" for="t-p">Prioridade máxima <input type="checkbox" class="sw" id="t-p"></label>
-    <label class="sens hide" id="t-gl" for="t-g">Avisar pelo Google Agenda às 8h do dia <input type="checkbox" class="sw" id="t-g"></label>
-   </details>
+  <form id="f-task">
+   <div class="l1"><input id="t-new" placeholder="O que precisa ser feito?" autocomplete="off" aria-label="Nova tarefa">
+   <select id="t-size" aria-label="Quanto tempo leva"><option value="5">5 min</option><option value="15" selected>15 min</option><option value="30">30 min</option><option value="60">1 h</option></select></div>
+   <div class="ops"><button type="button" class="op" id="t-db" aria-expanded="false" aria-controls="t-dl">Escolher dia</button><label class="op" for="t-p"><input type="checkbox" id="t-p">Prioridade máxima</label></div>
+   <label class="cpo hide" id="t-dl" for="t-d">Dia<input type="date" id="t-d"></label>
+   <label class="sens hide" id="t-gl" for="t-g">Avisar pelo Google Agenda às 8h do dia <input type="checkbox" class="sw" id="t-g"></label>
+   <button class="primary">Adicionar tarefa</button>
   </form>
   <p class="small" id="t-msg" role="status"></p>
   <ul class="list" id="today"></ul>
@@ -825,9 +830,12 @@ function addWin(){const d=today();put({...d,wins:(d.wins||0)+1})}
 /* ---------- tarefas ---------- */
 $('f-task').onsubmit=e=>{e.preventDefault();const t=$('t-new').value.trim();if(!t)return;
  const o={id:uid(),k:'task',t,min:+$('t-size').value,done:'',steps:[],at:Date.now(),date:$('t-d').value,pri:$('t-p').checked?1:0},g=!$('t-gl').classList.contains('hide')&&$('t-g').checked;put(o);
- $('t-new').value='';$('t-d').value='';$('t-p').checked=$('t-g').checked=false;$('t-gl').classList.add('hide');$('t-mais').open=false;
+ $('t-new').value='';$('t-d').value='';$('t-p').checked=$('t-g').checked=false;$('t-gl').classList.add('hide');$('t-dl').classList.add('hide');diaOp();
  $('t-msg').textContent=o.date>dayKey()?'Guardada para '+diaTxt(o.date)+'.':'';if(g)gTarefas([o],m=>$('t-msg').textContent=m)};
-$('t-d').onchange=()=>$('t-gl').classList.toggle('hide',mode!=='conta'||!noFuturo($('t-d').value));
+$('t-d').onchange=()=>{$('t-gl').classList.toggle('hide',mode!=='conta'||!noFuturo($('t-d').value));diaOp()};
+// o botão mostra o dia escolhido
+function diaOp(){const d=$('t-d').value,b=$('t-db');b.textContent=d?diaTxt(d):'Escolher dia';b.classList.toggle('on',!!d);b.setAttribute('aria-expanded',!$('t-dl').classList.contains('hide'))}
+$('t-db').onclick=()=>{const f=$('t-dl').classList.toggle('hide');diaOp();if(!f){$('t-d').focus();try{$('t-d').showPicker()}catch(e){}}};
 const diaTxt=k=>new Date(k+'T12:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.','');
 const noFuturo=k=>!!k&&new Date(k+'T08:00')>new Date();
 
@@ -888,11 +896,15 @@ $('cr-ok').onclick=async()=>{const velhas=[],novas=crNovas().map(({antes,...o})=
  $('cr-m').textContent='Pronto. As tarefas estão em Hoje, em Próximos dias.';
  if(g)await gTarefas(novas.filter(o=>o.pri),m=>$('cr-m').textContent='Pronto. As tarefas estão em Hoje, em Próximos dias. '+m);velhas.forEach(gTira)};
 function toggle(id){const o=items.get(id);if(!o)return;const was=!!o.done;put({...o,done:was?'':dayKey(),...(!was&&o.ge&&gToken()?{ge:''}:{})});if(!was){addWin();gTira(o)}}
+// "Trocar esta": vale só hoje; a tarefa vai para o fim da fila e a próxima ocupa o lugar
+const trocada=o=>o.troca&&dayKey(new Date(o.troca))===dayKey()?o.troca:0;
+function trocaTarefa(id){const o=items.get(id);if(!o)return;const ids=()=>[...$('today').querySelectorAll('[data-ed]')].map(b=>b.dataset.ed),antes=ids();put({...o,troca:Date.now()});
+ const nova=ids().find(i=>!antes.includes(i));$('t-msg').textContent=nova?'Entrou no lugar: '+items.get(nova).t+'.':'';const b=nova&&$('today').querySelector('[data-ed="'+CSS.escape(nova)+'"]');if(b)b.focus()}
 let focusId=null;
 function capacity(){const d=today();let n=FIT[d.e]||3;if(d.sens)n=Math.max(1,n-1);return n}
-function taskRow(o,withGo){
+function taskRow(o,withGo,troca){
  return `<li class="task${o.done?' done':''}"><button class="chk" data-done="${esc(o.id)}" aria-label="Marcar ${esc(o.t)} como feita"></button>
- <div><button class="t tt" data-ed="${esc(o.id)}" aria-label="Editar ${esc(o.t)}">${esc(o.t)}</button><div class="m">${o.pri?'<span class="pri">Prioridade máxima</span> · ':''}${o.date&&o.date!==dayKey()&&!o.done?(o.date<dayKey()?'era para ':'')+esc(diaTxt(o.date))+' · ':''}${o.min>=60?'1 h':o.min+' min'}${o.steps&&o.steps.length?' · '+o.steps.filter(s=>s.d).length+'/'+o.steps.length+' passos':''}</div></div>
+ <div><button class="t tt" data-ed="${esc(o.id)}" aria-label="Editar ${esc(o.t)}">${esc(o.t)}</button><div class="m">${o.pri?'<span class="pri">Prioridade máxima</span> · ':''}${o.date&&o.date!==dayKey()&&!o.done?(o.date<dayKey()?'era para ':'')+esc(diaTxt(o.date))+' · ':''}${o.min>=60?'1 h':o.min+' min'}${o.steps&&o.steps.length?' · '+o.steps.filter(s=>s.d).length+'/'+o.steps.length+' passos':''}</div>${troca?`<button class="troca" data-troca="${esc(o.id)}" aria-label="Trocar esta: ${esc(o.t)}">Trocar esta</button>`:''}</div>
  ${withGo&&!o.done?`<button class="go" data-focus="${esc(o.id)}">Focar</button>`:`<button class="x" data-del="${esc(o.id)}" aria-label="Apagar">✕</button>`}</li>`}
 
 /* ---------- foco e timer ---------- */
@@ -1250,7 +1262,8 @@ function show(v){document.querySelectorAll('section.view').forEach(s=>s.classLis
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)show(g.dataset.goto)});
 
-document.addEventListener('click',e=>{const t=e.target.closest('[data-done],[data-del],[data-focus],[data-step],[data-sdel],[data-mk],[data-min],[data-ed]');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-done],[data-del],[data-focus],[data-step],[data-sdel],[data-mk],[data-min],[data-ed],[data-troca]');if(!t)return;
+ if(t.dataset.troca){trocaTarefa(t.dataset.troca);return}
  if(t.dataset.ed)edita(t.dataset.ed);
  else if(t.dataset.done)toggle(t.dataset.done);
  else if(t.dataset.del){const o=items.get(t.dataset.del);if(o&&o.g)all('money').filter(x=>x.g===o.g).forEach(x=>del(x.id));else{del(t.dataset.del);if(o&&o.k==='task')gTira(o)}}
@@ -1302,14 +1315,14 @@ function render(){renderWeek();
  document.querySelectorAll('.bat button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.e===d.e));
  $('sens').checked=!!d.sens;
  const [h,p]=MSG[d.e||0];$('hello').textContent=h;$('hint').textContent=d.sens&&d.e?'Com sobrecarga, tirei uma tarefa da lista. Se puder, passe na tela Calma.':p;
- const tasks=all('task').filter(o=>!o.done||o.done===dayKey()).sort((a,b)=>(!!a.done-!!b.done)||((b.pri||0)-(a.pri||0))||(!!b.date-!!a.date)||(a.min-b.min)||(a.at-b.at));
+ const tasks=all('task').filter(o=>!o.done||o.done===dayKey()).sort((a,b)=>(!!a.done-!!b.done)||((b.pri||0)-(a.pri||0))||(trocada(a)-trocada(b))||(!!b.date-!!a.date)||(a.min-b.min)||(a.at-b.at));
  const hj=dayKey(),open=tasks.filter(o=>!o.done&&!(o.date>hj)),done=tasks.filter(o=>o.done),prox=tasks.filter(o=>!o.done&&o.date>hj).sort((a,b)=>a.date.localeCompare(b.date)||a.at-b.at);
  // prioridade máxima nunca fica escondida, mesmo quando passa do que cabe na energia do dia
  const corte=Math.max(cap,open.filter(o=>o.pri).length),now=open.slice(0,corte),later=open.slice(corte);
  $('prox-box').classList.toggle('hide',!prox.length);$('prox-sum').textContent='Próximos dias ('+prox.length+')';$('prox').innerHTML=prox.map(o=>taskRow(o,false)).join('');
  if($('aviso').open)desenhaAviso();
  $('fit').textContent=d.e?(cap>1?'cabem '+cap+' tarefas':'cabe 1 tarefa'):'';
- $('today').innerHTML=now.length||done.length?now.map(o=>taskRow(o,true)).join('')+done.map(o=>taskRow(o,false)).join(''):'<li class="empty">Nada aqui ainda. Escreva acima a primeira coisa que está na sua cabeça.</li>';
+ $('today').innerHTML=now.length||done.length?now.map(o=>taskRow(o,true,!o.pri&&later.some(x=>!x.pri))).join('')+done.map(o=>taskRow(o,false)).join(''):'<li class="empty">Nada aqui ainda. Escreva acima a primeira coisa que está na sua cabeça.</li>';
  $('later-box').classList.toggle('hide',!later.length);
  $('later-sum').textContent=later.length+(later.length>1?' tarefas guardadas':' tarefa guardada')+' para outro dia';
  $('later').innerHTML=later.map(o=>taskRow(o,true)).join('');
