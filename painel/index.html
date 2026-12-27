@@ -41,7 +41,7 @@ dl{margin:10px 0 0}dt{font-weight:700;font-size:15px;margin-top:10px}dd{margin:0
  <div class="card"><h2>Como conheceram o Ritmo do Dia</h2><p class="p" id="ort" role="status"></p><div id="orl"></div></div>
  <h2 style="margin:22px 0 10px">Participantes do teste</h2><div id="lista"></div>
 </div>
-</main><script src="../app/nuvem-9eb64dd0.js"></script><script>
+</main><script src="../app/nuvem-c84bee9f.js"></script><script>
 const D={ini:'2027-01-04',r1:'2027-01-10',r2:'2027-01-17',fim:'2027-01-17',limite:'2027-01-24'};
 const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const $=i=>document.getElementById(i);
@@ -129,7 +129,7 @@ else{
   para3=nuvem.teste.avisos(pintaAvisos,()=>{$('avt').textContent='A lista ainda não está ligada. Falta publicar a regra nova no Firebase.'});
   para2=nuvem.teste.lista(l=>{CV=l.sort();pintaConv()},()=>{});
   para=nuvem.teste.listar(l=>{L=l.sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));$('msg').textContent='Atualiza sozinho. Você entrou como '+p.email+'.';$('dentro').hidden=false;$('csv').hidden=!L.length;pinta();pintaConv()},
-   e=>{$('dentro').hidden=true;$('csv').hidden=true;$('entrar').hidden=false;$('msg').textContent=e.code==='permission-denied'?'A conta '+p.email+' não tem acesso ao painel. Entre com a conta que administra o Ritmo do Dia.':'Não consegui carregar. Confira a internet e recarregue.'})});
+   e=>{$('dentro').hidden=true;$('csv').hidden=true;$('entrar').hidden=false;$('msg').textContent=e.code==='permission-denied'?'A conta '+p.email+' não tem acesso ao painel. Entre com a conta que administra o Ritmo do Dia.':'Não consegui carregar. Confira a internet e recarregue.'})},e=>{if(e.code!=='auth/popup-closed-by-user')$('msg').textContent='Não consegui entrar agora. Tente de novo.'});
  mensagens();
 }
 </script></body></html>

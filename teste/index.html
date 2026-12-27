@@ -63,7 +63,7 @@ textarea{min-height:84px;resize:vertical}
  <div style="margin-top:16px"><button>Enviar respostas</button></div>
 </form>
 <div class="card ok" id="s-rodadas" hidden><h2>Suas rodadas</h2><p id="r1s" style="margin:0 0 4px"></p><p id="r2s" style="margin:0"></p></div>
-</main><script src="../app/nuvem-9eb64dd0.js"></script><script>
+</main><script src="../app/nuvem-c84bee9f.js"></script><script>
 const D={ini:'2027-01-04',r1:'2027-01-10',r2:'2027-01-17',fim:'2027-01-17',limite:'2027-01-24'};
 const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const $=i=>document.getElementById(i);
@@ -89,7 +89,7 @@ else{
   $('s-entrar').hidden=true;$('msg').textContent='Carregando...';
   try{if(!await nuvem.convidado()){$('s-entrar').hidden=false;$('entrar').textContent='Entrar com outra conta';$('msg').textContent='O e-mail '+p.email+' não está na lista de convidados. Entre com o e-mail convidado ou peça a quem te convidou para incluir este.';return}
    ficha=await nuvem.teste.ler();$('msg').textContent='';if(!$('nome').value)$('nome').value=p.nome.split(' ')[0]}catch(e){falha(e);return}
-  tela(p)});
+  tela(p)},e=>{$('msg').textContent=ERRO[e.code]??'Não consegui entrar agora. Tente de novo.'});
  const envia=(f,monta)=>{f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;$('msg').textContent='';
   try{const o=monta(new FormData(f));if(o){await nuvem.teste.gravar(o);ficha={...ficha,...o};tela(pessoa);scrollTo(0,0);$('msg').textContent='Pronto, recebemos.'}}catch(x){falha(x);$('msg').scrollIntoView({block:'center'})}b.disabled=false}};
  envia($('s-ficha'),d=>{const ap=d.getAll('ap');if(!ap.length){$('msg').textContent='Marque pelo menos um aparelho.';$('msg').scrollIntoView({block:'center'});return null}return{nome:$('nome').value.trim()||'Sem nome',aparelhos:ap,entrou:hoje()}});

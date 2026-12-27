@@ -28,7 +28,7 @@ input,select,textarea{min-height:46px;border:1.5px solid var(--line);border-radi
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #convite[hidden],#pesq[hidden],#instalar[hidden],#instalar [hidden],#conta[hidden],#conta [hidden],#copia [hidden]{display:none!important}
 </style>
-<script defer src="nuvem-9eb64dd0.js"></script>
+<script defer src="nuvem-c84bee9f.js"></script>
 </head>
 <body>
 <style>
@@ -881,14 +881,14 @@ function ligarConta(){
    s.saiu.forEach(id=>{daConta.delete(id);items.delete(id)});
    estado=s.semRede?'Sem conexão. O que você anotar aparece nos outros aparelhos quando a internet voltar.':s.pendente?'Salvando...':'Salvo em todos os seus aparelhos.';
    if(s.mudou.length||s.saiu.length)render();else $('store').textContent=estado;
-   const primeira=!servidor&&!s.semRede;if(!s.semRede)servidor=true;senhaSinc();if(primeira){mandaOrigem();if(avPronto)primeiraVez()}// internet lenta: a pergunta aparece quando a conta responde
+   const primeira=!servidor&&!s.semRede;if(!s.semRede)servidor=true;senhaSinc();if(primeira&&nuvem.confirmou())senhaNova();if(primeira){mandaOrigem();if(avPronto)primeiraVez()}// internet lenta: a pergunta aparece quando a conta responde
    if(!avPronto)preparaAviso(s.semRede?3000:400);
    // só depois da resposta do servidor: sobe o que falta e então apaga a cópia sem dono do aparelho
    if(!s.semRede&&!subindo){subindo=true;
     const l=[...levar.values()].map(o=>({...o,...daConta.get(o.id)})).filter(o=>!daConta.has(o.id)||Object.keys(o).length>Object.keys(daConta.get(o.id)).length);
     nuvem.gravarVarios(l).then(()=>{levar.clear();try{localStorage.removeItem(LS)}catch(e){}if(l.length)$('ct-msg').textContent='O que estava neste aparelho já aparece nos outros.'},e=>{subindo=false;falhou(e)})}
   },falhou);
- });
+ },(e,para)=>{if(para==='confirmar')naoConfirmou(e);else $('en-msg').textContent=ERRO[e.code]??'Não consegui entrar agora. Tente de novo.'});
 }
 addEventListener('DOMContentLoaded',()=>{ligarConta();if(!nuvem||escolhida()==='sem')preparaAviso(600)});
 
@@ -915,9 +915,10 @@ async function confereSenha(){const n=$('tr-n').value,t=lerT();if(conf||!/^\d{4}
  const erros=(t.erros||0)+1,esp=erros%5?0:30*2**Math.min(erros/5-1,5);gravaT({...t,erros,ate:esp?Date.now()+esp*1e3:0});
  $('tr-m').textContent=esp?'Foram '+erros+' senhas erradas. Espere '+esp+' segundos e digite de novo.':'Essa não é a sua senha. Digite de novo.';$('tr-n').focus()}
 $('tr-n').oninput=()=>{$('tr-n').value=$('tr-n').value.replace(/\D/g,'');confereSenha()};$('f-tr').onsubmit=e=>{e.preventDefault();confereSenha()};
-$('tr-esq').onclick=async()=>{if(!nuvem||mode!=='conta'){$('tr-m').textContent='Sem internet agora. Para criar uma senha nova, conecte à internet.';return}$('tr-m').textContent='Confirme sua conta Google na janela que vai abrir.';
- try{await nuvem.confirmar();if(items.has(CSen))del(CSen);gravaT(null);destranca();if(!document.querySelector('dialog[open]'))abreSenha('Criar senha nova')}
- catch(e){$('tr-m').textContent=e.code==='auth/user-mismatch'?'Escolha a mesma conta Google que você usa no Ritmo do Dia.':ERRO[e.code]||'Não consegui confirmar agora. Tente de novo.'}};
+$('tr-esq').onclick=async()=>{if(!nuvem||mode!=='conta'){$('tr-m').textContent='Sem internet agora. Para criar uma senha nova, conecte à internet.';return}$('tr-m').textContent='Confirme sua conta Google na página que vai abrir.';
+ try{await nuvem.confirmar();senhaNova()}catch(e){naoConfirmou(e)}};
+function senhaNova(){if(items.has(CSen))del(CSen);gravaT(null);destranca();if(!document.querySelector('dialog[open]'))abreSenha('Criar senha nova')}
+function naoConfirmou(e){$('tr-m').textContent=e.code==='auth/user-mismatch'?'Escolha a mesma conta Google que você usa no Ritmo do Dia.':ERRO[e.code]||'Não consegui confirmar agora. Tente de novo.'}
 let depoisSenha=null;
 function abreSenha(t,fn){depoisSenha=fn||null;$('f-se').reset();$('se-m').textContent='';$('se-h').textContent=t||'Criar senha';$('senha').showModal();$('se-1').focus()}
 ['se-1','se-2'].forEach(i=>$(i).oninput=()=>{$('se-m').textContent='';$(i).value=$(i).value.replace(/\D/g,'')});
