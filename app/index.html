@@ -873,19 +873,21 @@ let crL=null;
 function abreCronograma(){if(!location.hash.startsWith('#cronograma=')||$('cron').open||!$('entrada').hidden)return;
  try{const b=location.hash.slice(12).replace(/-/g,'+').replace(/_/g,'/');
   crL=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0)))).slice(0,100).filter(x=>Array.isArray(x)&&/^\d{4}-\d{2}-\d{2}$/.test(x[0])&&typeof x[1]==='string'&&x[1].trim())
-   .map(([date,t,min,pri])=>({id:'cr'+date.replace(/-/g,'')+[...t].reduce((h,c)=>(h*31+c.codePointAt(0))>>>0,7).toString(36),k:'task',t:t.slice(0,200),min:[5,15,30,60].includes(min)?min:15,done:'',steps:[],at:Date.now(),date,pri:pri?1:0}));
+   .map(([date,t,min,pri,antes])=>({antes:typeof antes==='string'?antes:'',id:'cr'+date.replace(/-/g,'')+[...(typeof antes==='string'?antes:t)].reduce((h,c)=>(h*31+c.codePointAt(0))>>>0,7).toString(36),k:'task',t:t.slice(0,200),min:[5,15,30,60].includes(min)?min:15,done:'',steps:[],at:Date.now(),date,pri:pri?1:0}));
   if(!crL.length)throw 0}
  catch(e){crL=null;limpaHash();$('t-msg').textContent='O link do cronograma veio incompleto.';return}
- const n=crL.filter(o=>!items.has(o.id)).length;
- $('cr-t').textContent=n?'São '+n+(n===1?' tarefa':' tarefas')+' com data, de '+diaTxt(crL[0].date)+' a '+diaTxt(crL[crL.length-1].date)+'. Só aparecem para você.':'Este cronograma já está no seu Ritmo do Dia.';
+ const n=crNovas().length;
+ $('cr-t').textContent=n&&n<crL.length?'Há '+n+(n===1?' tarefa nova ou corrigida':' tarefas novas ou corrigidas')+'. As outras já estão no seu Ritmo do Dia.':n?'São '+n+(n===1?' tarefa':' tarefas')+' com data, de '+diaTxt(crL[0].date)+' a '+diaTxt(crL[crL.length-1].date)+'. Só aparecem para você.':'Este cronograma já está no seu Ritmo do Dia.';
  $('cr-ok').classList.toggle('hide',!n);$('cr-no').textContent=n?'Agora não':'Fechar';$('cr-m').textContent='';$('cr-gl').classList.toggle('hide',mode!=='conta'||!n);$('cron').showModal()}
+// o quinto campo traz o nome anterior da tarefa: quem já a tem recebe o nome novo, sem repetir
+const crNovas=()=>crL.filter(o=>{const v=items.get(o.id);return !v||(o.antes&&v.t===o.antes&&!v.done)});
 const limpaHash=()=>history.replaceState(null,'',location.pathname+location.search);
 addEventListener('hashchange',()=>{if(avPronto)abreCronograma()});
 $('cr-no').onclick=()=>$('cron').close();$('cron').onclose=()=>{limpaHash();mostraAviso()};
-$('cr-ok').onclick=async()=>{const novas=crL.filter(o=>!items.has(o.id)),g=mode==='conta'&&$('cr-g').checked;$('cr-ok').classList.add('hide');$('cr-gl').classList.add('hide');$('cr-no').textContent='Fechar';
+$('cr-ok').onclick=async()=>{const velhas=[],novas=crNovas().map(({antes,...o})=>{const v=items.get(o.id);if(!v)return o;velhas.push(v);return{...v,t:o.t,ge:''}}),g=mode==='conta'&&$('cr-g').checked;$('cr-ok').classList.add('hide');$('cr-gl').classList.add('hide');$('cr-no').textContent='Fechar';
  novas.forEach(o=>items.set(o.id,o));saveLocal();render();if(mode==='conta')nuvem.gravarVarios(novas).catch(falhou);
  $('cr-m').textContent='Pronto. As tarefas estão em Hoje, em Próximos dias.';
- if(g)await gTarefas(novas.filter(o=>o.pri),m=>$('cr-m').textContent='Pronto. As tarefas estão em Hoje, em Próximos dias. '+m)};
+ if(g)await gTarefas(novas.filter(o=>o.pri),m=>$('cr-m').textContent='Pronto. As tarefas estão em Hoje, em Próximos dias. '+m);velhas.forEach(gTira)};
 function toggle(id){const o=items.get(id);if(!o)return;const was=!!o.done;put({...o,done:was?'':dayKey(),...(!was&&o.ge&&gToken()?{ge:''}:{})});if(!was){addWin();gTira(o)}}
 let focusId=null;
 function capacity(){const d=today();let n=FIT[d.e]||3;if(d.sens)n=Math.max(1,n-1);return n}

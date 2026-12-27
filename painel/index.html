@@ -44,7 +44,7 @@ const $=i=>document.getElementById(i);
 const S='https://ritmododia.com.br/';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const MS=[
- ['pedir','Antes do convite: pedir o e-mail','2026-12-26',`Oi! Vou abrir o teste do Ritmo do Dia, um organizador diário que eu criei, para poucas pessoas, de 4 a 17 de janeiro. É grátis, e queria você no grupo. Se topar, me mande o seu e-mail do Google (Gmail), porque a entrada é só para quem está na lista.`],
+ ['pedir','Antes do convite: pedir o e-mail','2026-12-28',`Oi! Vou abrir o teste do Ritmo do Dia, um organizador diário que eu criei, para poucas pessoas, de 4 a 17 de janeiro. É grátis, e queria você no grupo. Se topar, me mande o seu e-mail do Google (Gmail), porque a entrada é só para quem está na lista.`],
  ['convite','Convite',D.ini,`Oi! Estou testando o Ritmo do Dia, um organizador diário que eu criei, e queria a sua ajuda por duas semanas, de 4 a 17 de janeiro. É grátis.
 
 Faça a inscrição neste link, no Chrome (Android ou computador) ou no Safari (iPhone). Leva um minuto, e a página explica o resto. Entre com o mesmo e-mail que você me passou, porque só ele está liberado:
@@ -73,7 +73,7 @@ const zap=t=>{const a=el('a','bt','Enviar pelo WhatsApp');a.href='https://wa.me/
 function acoes(t){const l=el('div','l'),b=el('button','g','Copiar');b.onclick=()=>copia(t,b);l.append(zap(t),b);return l}
 let L=[];
 function mensagens(){const h=hoje();const vez=[...MS].reverse().find(m=>m[2]<=h)||MS[0];
- $('msgs').replaceChildren(...MS.map(m=>{const d=el('details','m'),s=el('summary',null,m[1]+' ('+m[2].slice(8)+'/01)');if(m===vez)d.open=true;d.append(s,el('pre',null,m[3]),acoes(m[3]));return d}))}
+ $('msgs').replaceChildren(...MS.map(m=>{const d=el('details','m'),s=el('summary',null,m[1]+' ('+m[2].slice(8)+'/'+m[2].slice(5,7)+')');if(m===vez)d.open=true;d.append(s,el('pre',null,m[3]),acoes(m[3]));return d}))}
 function agora(){const h=hoje(),n=L.length,f1=L.filter(p=>!p.r1).map(p=>p.nome),f2=L.filter(p=>!p.r2).map(p=>p.nome);
  return h<D.ini?'O teste começa na segunda, 4 de janeiro. Inclua os e-mails na lista de convidados e envie o convite. '+(n?'Já há '+n+(n>1?' pessoas inscritas.':' pessoa inscrita.'):'Ninguém se inscreveu ainda.')
  :h<D.r1?'Primeira semana em andamento. As perguntas abrem no domingo, 10.'
