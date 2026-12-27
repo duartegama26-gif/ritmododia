@@ -48,7 +48,7 @@ input,select,textarea{min-height:46px;border:1.5px solid var(--line);border-radi
  <h1 id="en-t">RITMO DO DIA</h1>
  <p>Seu dia, no seu passo.</p>
  <button class="primary" id="en-google">Entrar com Google</button>
- <button class="ghost" id="en-sem" hidden>Continuar sem conta</button>
+ <button class="ghost" id="en-sem" hidden>Continuar sem conta Google</button>
  <p class="legal">Ao continuar, você aceita os <a href="../termos/">termos de uso</a> e a <a href="../privacidade/">política de privacidade</a>.</p>
  <p class="small" style="margin:18px 0 0">O Ritmo do Dia está em teste, só para convidados. Entre com o e-mail do Google que você passou para quem te convidou.</p>
  <p class="small" id="en-msg" role="status"></p>
@@ -157,7 +157,7 @@ ul.list{list-style:none;margin:0;padding:0;display:grid}
 .task .t{overflow-wrap:anywhere}
 .task .m{font-size:14px;color:var(--mute)}
 .task .go{background:var(--card2);color:var(--olive);border:1.5px solid var(--olive);min-height:40px;border-radius:20px;padding:0 14px}
-.x{background:transparent;color:var(--mute);padding:0 10px}
+.x{background:transparent;color:var(--mute);padding:0 6px;font-size:14px}
 .empty{border:0;padding:18px 6px;color:var(--mute);text-align:center;font-family:Mulish,Arial,sans-serif}
 details.later{margin-top:6px}
 details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mute);font-family:Mulish,Arial,sans-serif}
@@ -184,7 +184,7 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
 .pri{color:var(--terra);font-weight:700}
 dialog.jan{border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px 20px;box-shadow:0 20px 50px -10px rgba(0,0,0,.45)}
 dialog.jan::backdrop{background:rgba(59,47,42,.55)}
-dialog.jan h2{font-size:26px;margin-bottom:12px}
+#ap-h{overflow-wrap:anywhere}dialog.jan h2{font-size:26px;margin-bottom:12px}
 dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
 #aviso .bts{position:sticky;bottom:-24px;margin:0 -20px -24px;padding:14px 20px 20px;background:var(--card);border-top:1px solid var(--line)}
 </style>
@@ -197,6 +197,8 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  <label class="sens" for="ed-p">Prioridade máxima <input type="checkbox" class="sw" id="ed-p"></label>
  <label class="sens hide" id="ed-gl" for="ed-g">Avisar pelo Google Agenda às 8h do dia <input type="checkbox" class="sw" id="ed-g"></label>
  <div class="bts"><button class="primary">Salvar</button><button type="button" class="ghost" id="ed-can">Cancelar</button><button type="button" class="ghost" id="ed-del">Apagar tarefa</button></div></form></dialog>
+<dialog class="jan" id="apg" aria-labelledby="ap-h"><h2 id="ap-h"></h2><p id="ap-t"></p>
+ <div class="bts"><button class="primary" id="ap-sim">Apagar</button><button class="ghost" id="ap-nao">Não apagar</button></div></dialog>
 <dialog class="jan" id="cron" aria-labelledby="cr-h"><h2 id="cr-h">Colocar cronograma no Ritmo do Dia?</h2><p id="cr-t"></p>
  <label class="sens hide" id="cr-gl" for="cr-g">Avisar as de prioridade máxima pelo Google Agenda <input type="checkbox" class="sw" id="cr-g" checked></label>
  <p class="small" id="cr-m" role="status"></p>
@@ -216,16 +218,16 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
    <div class="ops"><button type="button" class="op" id="t-db" aria-expanded="false" aria-controls="t-dl">Escolher dia</button><label class="op" for="t-p"><input type="checkbox" id="t-p">Prioridade máxima</label></div>
    <label class="cpo hide" id="t-dl" for="t-d">Dia<input type="date" id="t-d"></label>
    <label class="sens hide" id="t-gl" for="t-g">Avisar pelo Google Agenda às 8h do dia <input type="checkbox" class="sw" id="t-g"></label>
-   <button class="primary">Adicionar tarefa</button>
+   <button class="primary">Adicionar</button>
   </form>
   <p class="small" id="t-msg" role="status"></p>
   <ul class="list" id="today"></ul>
-  <details class="later" id="later-box"><summary id="later-sum">Guardadas para outro dia</summary><ul class="list" id="later"></ul></details>
+  <details class="later" id="later-box"><summary id="later-sum">Não couberam hoje</summary><ul class="list" id="later"></ul></details>
   <details class="later" id="prox-box"><summary id="prox-sum">Próximos dias</summary><ul class="list" id="prox"></ul></details>
  </div>
  <div class="duo">
-  <div class="card wins"><b id="wins">0</b><span>vitórias hoje. Tarefa pequena conta.</span></div>
-  <div class="card tile"><h3>Cabeça cheia?</h3><button class="ghost" data-goto="despejo">Despejar ideias</button><button class="ghost" data-goto="calma">Respirar</button></div>
+  <div class="card wins"><b id="wins">0</b><span>vitórias hoje. Tarefa pequena vale.</span></div>
+  <div class="card tile"><h3>Cabeça cheia?</h3><button class="ghost" data-goto="despejo">Anotar ideias</button><button class="ghost" data-goto="calma">Respirar</button></div>
  </div>
 </section>
 
@@ -261,7 +263,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  <div class="card">
   <div class="cap"><h2 style="font-size:27px">Matérias</h2></div>
   <div id="mats"></div>
-  <details class="later" id="e-add"><summary>Nova matéria ou curso</summary>
+  <details class="later" id="e-add"><summary>Adicionar matéria ou curso</summary>
    <form class="money" id="f-mat" style="margin-top:8px">
     <input class="full" id="e-name" placeholder="Nome (ex.: Teologia Sistemática, Inglês, Canva)" autocomplete="off" aria-label="Nome da matéria">
     <input id="e-tot" inputmode="numeric" placeholder="Total (ex.: 12)" aria-label="Total de partes">
@@ -284,17 +286,17 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  <div class="card">
   <div class="cap"><h2>Compras</h2><span class="small" id="s-sum"></span></div>
   <div class="lists" id="s-lists" role="group" aria-label="Listas"></div>
-  <form class="add" id="f-item" style="grid-template-columns:minmax(0,1fr) 84px auto">
+  <form class="add" id="f-item" style="grid-template-columns:minmax(0,1fr) 84px">
    <input id="s-t" placeholder="O que comprar?" autocomplete="off" aria-label="Item">
    <input id="s-q" placeholder="Qtd." autocomplete="off" aria-label="Quantidade">
-   <button class="primary" aria-label="Adicionar item">+</button>
+   <button class="primary full">Adicionar</button>
   </form>
   <ul class="list" id="s-items"></ul>
-  <div class="row" style="margin-top:14px;justify-content:flex-start"><button class="ghost" id="s-clear">Tirar os comprados</button><button class="ghost" id="s-reset">Desmarcar tudo</button></div>
+  <div class="row" style="margin-top:14px;justify-content:flex-start"><button class="ghost" id="s-clear">Apagar os comprados</button><button class="ghost" id="s-reset">Desmarcar tudo</button></div>
  </div>
  <div class="card">
-  <details class="later" id="s-new"><summary>Nova lista</summary>
-   <form class="add" id="f-list" style="grid-template-columns:minmax(0,1fr) auto;margin-top:8px"><input id="s-ln" placeholder="Nome (ex.: Mercado, Farmácia, Feira)" autocomplete="off" aria-label="Nome da lista"><button class="primary">Criar</button></form>
+  <details class="later" id="s-new"><summary>Adicionar lista</summary>
+   <form class="add" id="f-list" style="grid-template-columns:minmax(0,1fr);margin-top:8px"><input id="s-ln" placeholder="Nome (ex.: Mercado, Farmácia, Feira)" autocomplete="off" aria-label="Nome da lista"><button class="primary full">Adicionar</button></form>
    <div class="chips" id="s-quick"></div>
   </details>
   <button class="x" id="s-del" style="margin-top:6px">Apagar esta lista</button>
@@ -314,7 +316,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  <div class="tiles">
   <button data-goto="foco"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg></i><b>Foco</b><span>Timer e uma tarefa por vez</span></button>
   <button data-goto="compras"><i><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></i><b>Compras</b><span>Listas para o comércio</span></button>
-  <button data-goto="despejo"><i><svg viewBox="0 0 24 24"><path d="M5 4h14v12H9l-4 4z"/></svg></i><b>Despejo</b><span>Tire as ideias da cabeça</span></button>
+  <button data-goto="despejo"><i><svg viewBox="0 0 24 24"><path d="M5 4h14v12H9l-4 4z"/></svg></i><b>Anotar ideias</b><span>Tire as ideias da cabeça</span></button>
   <button data-goto="calma"><i><svg viewBox="0 0 24 24"><path d="M3 15c3-3 6 3 9 0s6 3 9 0M3 10c3-3 6 3 9 0s6 3 9 0"/></svg></i><b>Calma</b><span>Respirar e o mínimo do dia</span></button>
  </div>
  <div class="card" id="instalar" hidden style="margin-top:16px">
@@ -332,7 +334,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
   <p class="small" id="ct-msg" role="status" style="margin:8px 0 0;overflow-wrap:anywhere"></p>
  </div>
  <div class="card" id="copia" style="margin-top:16px">
-  <h2 style="font-size:26px" id="cop-t">Trocar de aparelho sem conta</h2>
+  <h2 style="font-size:26px" id="cop-t">Trocar de aparelho sem conta Google</h2>
   <p class="small" id="cop-txt" style="margin:6px 0 0"></p>
   <div class="row" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start"><button class="primary" id="copiar">Copiar meus dados</button><button class="ghost" id="trazer" aria-expanded="false" aria-controls="colar">Já copiei, quero colar aqui</button></div>
   <div id="colar" hidden style="margin-top:14px">
@@ -369,9 +371,9 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  <div class="card" id="steps-card">
   <div class="cap"><h2 style="font-size:24px">Passos</h2><button class="ghost hide" id="split">Quebrar em passos</button></div>
   <p class="small" id="split-msg" style="margin-top:0">Tarefa grande trava. Escreva o primeiro passo bem pequeno: qual é a primeira coisa que suas mãos fazem?</p>
-  <form class="add" id="f-step" style="grid-template-columns:minmax(0,1fr) auto">
+  <form class="add" id="f-step" style="grid-template-columns:minmax(0,1fr)">
    <input id="s-new" placeholder="Próximo passo pequeno" autocomplete="off" aria-label="Novo passo">
-   <button class="primary" aria-label="Adicionar passo">+</button>
+   <button class="primary full">Adicionar</button>
   </form>
   <ul class="list" id="steps"></ul>
   <div class="row" style="margin-top:14px"><button class="primary" id="finish">Terminei a tarefa</button></div>
@@ -409,7 +411,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
    <input class="full" id="e-t" placeholder="Compromisso (ex.: dentista, aula, culto)" autocomplete="off" aria-label="Compromisso">
    <select id="e-r" aria-label="Repetir"><option value="">Só neste dia</option><option value="w">Toda semana</option></select>
    <input type="time" id="e-h" aria-label="Horário">
-   <button class="primary full">Agendar</button>
+   <button class="primary full">Adicionar</button>
   </form>
  </div>
 </section>
@@ -432,7 +434,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
   <div id="w-lista"></div>
  </div>
  <div class="card">
-  <details class="later" id="w-det"><summary id="w-sum">Novo horário</summary>
+  <details class="later" id="w-det"><summary id="w-sum">Adicionar horário</summary>
    <form class="sform" id="f-rot">
     <input class="full" id="w-t" placeholder="Atividade (ex.: corrida, aula, café)" autocomplete="off" aria-label="Atividade">
     <label>Começa<input type="time" id="w-i" value="09:00"></label><label>Termina<input type="time" id="w-f" value="10:00"></label>
@@ -447,12 +449,12 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
   <div class="cap"><h2 style="font-size:27px">Hábitos</h2><div class="mnav"><button class="ghost" id="h-prev" aria-label="Semana anterior">‹</button><button class="ghost" id="h-next" aria-label="Próxima semana">›</button></div></div>
   <p class="small" id="h-sem" style="margin:0"></p>
   <div id="h-lista"></div>
-  <details class="later" id="h-det"><summary id="h-sum">Novo hábito</summary><form class="sform" id="f-hab"><input class="full" id="h-t" placeholder="Ex.: caminhar, ler, beber água" autocomplete="off" aria-label="Hábito"><label class="full">Vezes por semana<select id="h-n"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label><button class="primary full" id="h-ok">Adicionar</button><button type="button" class="ghost hide" id="h-can">Cancelar</button><button type="button" class="ghost hide" id="h-del">Apagar</button></form></details>
+  <details class="later" id="h-det"><summary id="h-sum">Adicionar hábito</summary><form class="sform" id="f-hab"><input class="full" id="h-t" placeholder="Ex.: caminhar, ler, beber água" autocomplete="off" aria-label="Hábito"><label class="full">Vezes por semana<select id="h-n"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label><button class="primary full" id="h-ok">Adicionar</button><button type="button" class="ghost hide" id="h-can">Cancelar</button><button type="button" class="ghost hide" id="h-del">Apagar</button></form></details>
  </div>
  <div class="card">
   <div class="cap"><h2 style="font-size:27px">Fixo todo mês</h2></div>
   <div id="w-fx"></div>
-  <details class="later"><summary>Nova atividade do mês</summary><form class="sform" id="f-fx"><input class="full" id="w-ft" placeholder="Ex.: feira, consulta, pagar contas" autocomplete="off" aria-label="Atividade do mês"><button class="primary full">Adicionar</button></form></details>
+  <details class="later" id="w-fdet"><summary id="w-fsum">Adicionar atividade do mês</summary><form class="sform" id="f-fx"><label class="full">O que é?<input id="w-ft" placeholder="Ex.: feira, consulta" autocomplete="off" required></label><label class="full">Que dia do mês?<input id="w-fd" type="number" inputmode="numeric" min="1" max="31" placeholder="De 1 a 31" required></label><button class="primary full" id="w-fok">Adicionar</button><button type="button" class="ghost full hide" id="w-fcan">Cancelar</button></form></details>
  </div>
 </section>
 
@@ -462,10 +464,10 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
 </style>
 <section class="view hide" id="v-despejo">
  <div class="card">
-  <div class="cap"><h2>Despejo</h2><span class="small">tire da cabeça, organize depois</span></div>
+  <div class="cap"><h2>Anotar ideias</h2><span class="small">anote agora, organize depois</span></div>
   <form class="dump" id="f-dump">
-   <textarea id="d-new" placeholder="Ideia, lembrete, preocupação, coisa para comprar..." aria-label="Despejo"></textarea>
-   <button class="primary">Guardar</button>
+   <textarea id="d-new" placeholder="Ideia, lembrete, preocupação, coisa para comprar..." aria-label="Ideia"></textarea>
+   <button class="primary">Adicionar</button>
   </form>
   <ul class="list" id="dumps"></ul>
  </div>
@@ -509,19 +511,19 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
   <button type="button" data-sub="mes" aria-pressed="true">Mês</button>
   <button type="button" data-sub="graf" aria-pressed="false">Gráficos</button>
   <button type="button" data-sub="orc" aria-pressed="false">Orçamento</button>
-  <button type="button" data-sub="contas" aria-pressed="false">Contas</button>
+  <button type="button" data-sub="contas" aria-pressed="false">Bancos e cartões</button>
   <button type="button" data-sub="dividas" aria-pressed="false">Dívidas</button>
  </div>
  <div id="m-alert"></div>
  <div id="sub-mes">
  <div class="card" id="saldo-card">
-  <div class="cap"><h2 style="font-size:27px">Saldo nas contas</h2><span class="small" id="saldo-tot"></span></div>
+  <div class="cap"><h2 style="font-size:27px">Saldo nos bancos</h2><span class="small" id="saldo-tot"></span></div>
   <div id="saldos"></div>
   <form class="money hide" id="f-qacct" style="margin-top:4px">
-   <p class="small full" style="margin:0">Cadastre a conta onde fica seu dinheiro. Cada Pix, débito ou dinheiro que você anotar vai sendo descontado daqui.</p>
-   <input id="q-name" placeholder="Banco (ex.: Caixa, Nubank)" autocomplete="off" aria-label="Nome da conta">
+   <p class="small full" style="margin:0">Escreva o banco onde fica seu dinheiro. Cada Pix, débito ou dinheiro que você anotar vai sendo descontado daqui.</p>
+   <input id="q-name" placeholder="Banco (ex.: Caixa, Nubank)" autocomplete="off" aria-label="Nome do banco">
    <input id="q-ini" inputmode="decimal" placeholder="Saldo de hoje (R$)" aria-label="Saldo de hoje">
-   <button class="primary full">Salvar saldo</button>
+   <button class="primary full">Adicionar</button>
   </form>
  </div>
  <div class="card">
@@ -534,26 +536,26 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
    <select id="m-pay" aria-label="Forma de pagamento"></select>
    <select id="m-parc" class="hide" aria-label="Parcelas"><option value="1">À vista (1x)</option></select>
    <p class="small full hide" id="m-parc-msg" style="margin:0"></p>
-   <input id="m-acc" list="l-acc" placeholder="Saiu de qual conta?" autocomplete="off" aria-label="Conta de onde saiu">
+   <input id="m-acc" list="l-acc" placeholder="Qual banco ou cartão?" autocomplete="off" aria-label="Banco ou cartão">
    <input id="m-src" class="hide" list="l-src" placeholder="Fonte (ex.: salário)" autocomplete="off" aria-label="Fonte da receita">
    <datalist id="l-acc"></datalist><datalist id="l-src"></datalist>
    <p class="small full hide" id="m-prev" style="margin:0"></p>
-   <button class="primary full">Anotar</button>
+   <button class="primary full">Adicionar</button>
    <p class="small full" id="m-ok" style="margin:0" aria-live="polite"></p>
   </form>
  </div>
 <div class="card" id="bills-card">
   <div class="cap"><h2 style="font-size:24px">Contas a pagar</h2><span class="small" id="bills-sum"></span></div>
   <ul class="list" id="bills"></ul>
-  <details class="later" id="b-add"><summary>Adicionar conta</summary>
+  <details class="later" id="b-add"><summary>Adicionar conta a pagar</summary>
   <form class="money" id="f-bill" style="margin-top:8px">
-   <input class="full" id="b-t" placeholder="Conta (ex.: luz, internet, cartão)" autocomplete="off" aria-label="Nome da conta">
-   <input id="b-v" inputmode="decimal" placeholder="Valor (R$)" aria-label="Valor da conta">
+   <input class="full" id="b-t" placeholder="O que pagar (ex.: luz, internet)" autocomplete="off" aria-label="O que pagar">
+   <input id="b-v" inputmode="decimal" placeholder="Valor (R$)" aria-label="Valor a pagar">
    <input id="b-d" type="date" aria-label="Vencimento">
    <select id="b-r" aria-label="Repetir"><option value="m">Todo mês</option><option value="">Só uma vez</option></select>
-   <input id="b-acc" list="l-acc" placeholder="Pagar com" autocomplete="off" aria-label="Conta para pagar">
+   <input id="b-acc" list="l-acc" placeholder="Qual banco ou cartão?" autocomplete="off" aria-label="Banco ou cartão para pagar">
    <label class="sens full hide" id="b-gl" for="b-g" style="margin-top:4px">Lembrar no Google Agenda <input type="checkbox" class="sw" id="b-g"></label>
-   <button class="primary full">Salvar conta</button>
+   <button class="primary full">Adicionar</button>
   </form></details>
   <p class="small" id="b-msg" style="margin:8px 0 0"></p>
  </div>
@@ -594,12 +596,12 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
    <div class="cap"><h2 style="font-size:24px">Categorias</h2><span class="small" id="o-sum"></span></div>
    <p class="small" style="margin:0 0 6px">Digite o limite do mês ao lado de cada categoria. Deixe vazio para não ter limite.</p>
    <ul class="list" id="cats"></ul>
-   <details class="later" id="c-add"><summary>Nova categoria</summary>
+   <details class="later" id="c-add"><summary>Adicionar categoria</summary>
     <form id="f-cat" style="display:grid;gap:10px;margin-top:8px">
      <input id="c-name" placeholder="Nome (ex.: mercado, farmácia, lazer)" autocomplete="off" aria-label="Nome da categoria">
      <span class="small">Cor</span><div class="pick" id="c-colors" role="group" aria-label="Cor"></div>
      <span class="small">Ícone</span><div class="pick" id="c-icons" role="group" aria-label="Ícone"></div>
-     <button class="primary">Criar categoria</button>
+     <button class="primary">Adicionar</button>
     </form>
    </details>
   </div>
@@ -608,15 +610,15 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  <div id="sub-contas" class="hide">
   <div id="accts"></div>
   <div class="card">
-   <details class="later" id="a-add"><summary>Adicionar conta ou cartão</summary>
+   <details class="later" id="a-add"><summary>Adicionar banco ou cartão</summary>
     <form class="money" id="f-acct" style="margin-top:8px">
-     <input class="full" id="a-name" placeholder="Nome (ex.: Nubank, Caixa, carteira)" autocomplete="off" aria-label="Nome da conta">
-     <div class="seg full" role="group" aria-label="Tipo de conta"><button type="button" data-at="conta" aria-pressed="true">Conta</button><button type="button" data-at="cartao" aria-pressed="false">Cartão de crédito</button></div>
+     <input class="full" id="a-name" placeholder="Nome (ex.: Nubank, Caixa, carteira)" autocomplete="off" aria-label="Nome do banco ou do cartão">
+     <div class="seg full" role="group" aria-label="Banco ou cartão"><button type="button" data-at="conta" aria-pressed="true">Banco</button><button type="button" data-at="cartao" aria-pressed="false">Cartão de crédito</button></div>
      <input class="full" id="a-ini" inputmode="decimal" placeholder="Saldo de hoje (R$)" aria-label="Saldo de hoje">
      <input class="full hide" id="a-lim" inputmode="decimal" placeholder="Limite do cartão (R$)" aria-label="Limite do cartão">
      <input class="hide" id="a-fecha" inputmode="numeric" placeholder="Dia que fecha" aria-label="Dia de fechamento da fatura">
      <input class="hide" id="a-vence" inputmode="numeric" placeholder="Dia que vence" aria-label="Dia de vencimento da fatura">
-     <button class="primary full">Salvar</button>
+     <button class="primary full">Adicionar</button>
     </form>
    </details>
    <p class="small" style="margin:8px 0 0">Use só o nome do banco ou do cartão. O Ritmo do Dia não precisa de número de conta nem de cartão.</p>
@@ -632,8 +634,8 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
      <input id="dv-n" inputmode="numeric" placeholder="Nº de parcelas" aria-label="Número de parcelas">
      <input id="dv-p" inputmode="numeric" placeholder="Já pagas (0)" aria-label="Parcelas já pagas">
      <input id="dv-d" inputmode="numeric" placeholder="Dia que vence" aria-label="Dia de vencimento">
-     <input class="full" id="dv-acc" list="l-acc" placeholder="Paga com qual conta? (opcional)" autocomplete="off" aria-label="Conta usada">
-     <button class="primary full">Salvar dívida</button>
+     <input class="full" id="dv-acc" list="l-acc" placeholder="Qual banco ou cartão? (opcional)" autocomplete="off" aria-label="Banco ou cartão usado">
+     <button class="primary full">Adicionar</button>
     </form>
    </details>
   </div>
@@ -759,16 +761,20 @@ function loadLocal(){try{const a=JSON.parse(localStorage.getItem(LS)||'[]');a.fo
 function saveLocal(){if(mode==='local')try{localStorage.setItem(LS,JSON.stringify([...items.values()]))}catch(e){}}
 function put(o){items.set(o.id,o);saveLocal();render();if(mode==='conta'){levar.delete(o.id);nuvem.gravar(o).catch(falhou)}}
 function del(id){items.delete(id);saveLocal();render();if(mode==='conta'){levar.delete(id);nuvem.apagar(id).catch(falhou)}}
+// todo apagar pergunta antes
+let apFn=null;
+function apaga(nome,fn,nota){$('ap-h').textContent='Apagar '+nome+'?';$('ap-t').textContent=(nota?nota+' ':'')+'Depois de apagar, não dá para voltar atrás.';apFn=fn;$('apg').showModal();$('ap-nao').focus()}
+$('ap-nao').onclick=()=>$('apg').close();$('ap-sim').onclick=()=>{const f=apFn;$('apg').close();if(f)f()};$('apg').onclose=()=>{apFn=null};
 const all=k=>[...items.values()].filter(o=>o.k===k);
 let nuvem=null,parar=null,levar=new Map();// levar: o que estava no aparelho e ainda precisa subir para a conta
-function falhou(e){estado=e&&e.code==='resource-exhausted'?'O limite de hoje acabou. O que você anotar sobe sozinho depois.':'Não consegui salvar na sua conta. Em Mais, toque em Copiar meus dados, guarde e abra o Ritmo do Dia de novo.';$('store').textContent=estado}
+function falhou(e){estado=e&&e.code==='resource-exhausted'?'O limite de hoje acabou. O que você anotar sobe sozinho depois.':'Não consegui salvar nos outros aparelhos. Em Mais, toque em Copiar meus dados, guarde e abra o Ritmo do Dia de novo.';$('store').textContent=estado}
 const ERRO={'auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/popup-blocked':'O navegador bloqueou a janela do Google. Libere as janelas para este site e toque de novo.','auth/network-request-failed':'Sem internet agora. Tente de novo quando voltar.'};
 function telaConta(p){
  $('conta').hidden=false;$('ct-entrar').hidden=!!p;$('ct-sair').hidden=!p;
- $('ct-txt').textContent=p?'Você entrou como '+(p.email||p.nome)+'. O que você anota aparece em qualquer aparelho em que você entrar com essa conta.':'Entre com sua conta Google para ver as mesmas anotações no celular, no tablet e no computador. O que já está neste aparelho vai junto. Sem entrar, tudo continua só aqui.';
- $('cop-t').textContent=p?'Cópia de segurança (opcional)':'Trocar de aparelho sem conta';
+ $('ct-txt').textContent=p?'Você entrou como '+(p.email||p.nome)+'. O que você anota aparece em qualquer aparelho em que você entrar com essa conta Google.':'Entre com sua conta Google para ver as mesmas anotações no celular, no tablet e no computador. O que já está neste aparelho vai junto. Sem entrar, tudo continua só aqui.';
+ $('cop-t').textContent=p?'Cópia de segurança (opcional)':'Trocar de aparelho sem conta Google';
  textoCopia(p)}
-function textoCopia(p){$('cop-txt').textContent=p?'Suas anotações já estão na sua conta e aparecem em todos os seus aparelhos. Você não precisa fazer nada. Se quiser uma cópia extra, toque em Copiar meus dados e cole numa mensagem para você.':'O jeito mais fácil é entrar com o Google, no cartão acima: tudo aparece sozinho no outro aparelho. Se preferir sem conta, copie seus dados neste aparelho e cole no outro.'}
+function textoCopia(p){$('cop-txt').textContent=p?'Suas anotações já aparecem em todos os aparelhos em que você entrar com a sua conta Google. Você não precisa fazer nada. Se quiser uma cópia extra, toque em Copiar meus dados e cole numa mensagem para você.':'O jeito mais fácil é entrar com o Google, no cartão acima: tudo aparece sozinho no outro aparelho. Se preferir sem conta Google, copie seus dados neste aparelho e cole no outro.'}
 // durante o teste, só entra quem está na lista de convidados; o aparelho lembra a liberação para abrir sem internet
 const LC='ritmo-convite';
 async function podeEntrar(p){let ok=false;const lembra=v=>{try{v?localStorage.setItem(LC,v):localStorage.removeItem(LC)}catch(e){}};
@@ -793,7 +799,7 @@ function ligarConta(){
  $('en-google').onclick=async()=>{if(!nuvem){$('en-msg').textContent=ERRO['auth/network-request-failed'];return}$('en-msg').textContent='';try{await nuvem.entrar()}catch(e){$('en-msg').textContent=ERRO[e.code]??'Não consegui entrar agora. Tente de novo.'}};
  nuvem=window.nuvem;if(!nuvem)return;
  $('ct-entrar').onclick=async()=>{$('ct-msg').textContent='';try{await nuvem.entrar()}catch(e){$('ct-msg').textContent=ERRO[e.code]??'Não consegui entrar agora. Tente de novo.'}};
- $('ct-sair').onclick=async()=>{$('ct-msg').textContent='Saindo...';try{if(levar.size)throw 0;await nuvem.sair();gLimpa();location.reload()}catch(e){$('ct-msg').textContent='Ainda há anotações que não subiram para a sua conta. Conecte à internet e tente sair de novo.'}};
+ $('ct-sair').onclick=async()=>{$('ct-msg').textContent='Saindo...';try{if(levar.size)throw 0;await nuvem.sair();gLimpa();location.reload()}catch(e){$('ct-msg').textContent='Ainda há anotações que não foram para os outros aparelhos. Conecte à internet e tente sair de novo.'}};
  nuvem.aoMudarPessoa(async p=>{
   if(!await podeEntrar(p))return;
   convidado(p);
@@ -801,18 +807,18 @@ function ligarConta(){
   if(p){escolha('conta');entrada(false)}else{escolha('');entrada(true)}
   if(!p)gLimpa();
   if(!p){if(mode==='conta'){mode='local';items.clear();loadLocal();render()}return}
-  mode='conta';levar=new Map(items);estado='Carregando sua conta...';render();
+  mode='conta';levar=new Map(items);estado='Carregando suas anotações...';render();
   const daConta=new Map();let subindo=false;
   parar=nuvem.observar(s=>{
    s.mudou.forEach(o=>{daConta.set(o.id,o);items.set(o.id,levar.has(o.id)?{...levar.get(o.id),...o}:o)});
    s.saiu.forEach(id=>{daConta.delete(id);items.delete(id)});
-   estado=s.semRede?'Sem conexão. O que você anotar sobe para a sua conta quando a internet voltar.':s.pendente?'Salvando...':'Salvo na sua conta.';
+   estado=s.semRede?'Sem conexão. O que você anotar aparece nos outros aparelhos quando a internet voltar.':s.pendente?'Salvando...':'Salvo em todos os seus aparelhos.';
    if(s.mudou.length||s.saiu.length)render();else $('store').textContent=estado;
    if(!avPronto)preparaAviso(s.semRede?3000:400);
    // só depois da resposta do servidor: sobe o que falta e então apaga a cópia sem dono do aparelho
    if(!s.semRede&&!subindo){subindo=true;
     const l=[...levar.values()].map(o=>({...o,...daConta.get(o.id)})).filter(o=>!daConta.has(o.id)||Object.keys(o).length>Object.keys(daConta.get(o.id)).length);
-    nuvem.gravarVarios(l).then(()=>{levar.clear();try{localStorage.removeItem(LS)}catch(e){}if(l.length)$('ct-msg').textContent='O que estava neste aparelho já está na sua conta.'},e=>{subindo=false;falhou(e)})}
+    nuvem.gravarVarios(l).then(()=>{levar.clear();try{localStorage.removeItem(LS)}catch(e){}if(l.length)$('ct-msg').textContent='O que estava neste aparelho já aparece nos outros.'},e=>{subindo=false;falhou(e)})}
   },falhou);
  });
 }
@@ -859,7 +865,7 @@ let edId=null;
 function edita(id){const o=items.get(id);if(!o)return;edId=id;$('ed-t').value=o.t;$('ed-m').value=[5,15,30,60].includes(o.min)?o.min:15;$('ed-d').value=o.date||'';$('ed-p').checked=!!o.pri;$('ed-g').checked=!!o.ge;edG();$('edt').showModal()}
 const edG=()=>$('ed-gl').classList.toggle('hide',mode!=='conta'||!noFuturo($('ed-d').value));
 $('ed-d').onchange=edG;$('ed-can').onclick=()=>$('edt').close();
-$('ed-del').onclick=()=>{const o=items.get(edId);$('edt').close();if(o){del(o.id);gTira(o)}};
+$('ed-del').onclick=()=>{const o=items.get(edId);if(o)apaga('"'+o.t+'"',()=>{$('edt').close();del(o.id);gTira(o)})};
 $('f-ed').onsubmit=e=>{e.preventDefault();const o=items.get(edId),t=$('ed-t').value.trim();if(!o||!t)return;$('edt').close();
  const n={...o,t,min:+$('ed-m').value,date:$('ed-d').value,pri:$('ed-p').checked?1:0},quer=!$('ed-gl').classList.contains('hide')&&$('ed-g').checked,muda=o.ge&&(!quer||n.t!==o.t||n.date!==o.date);
  if(muda)n.ge='';put(n);$('t-msg').textContent='';
@@ -905,7 +911,7 @@ function capacity(){const d=today();let n=FIT[d.e]||3;if(d.sens)n=Math.max(1,n-1
 function taskRow(o,withGo,troca){
  return `<li class="task${o.done?' done':''}"><button class="chk" data-done="${esc(o.id)}" aria-label="Marcar ${esc(o.t)} como feita"></button>
  <div><button class="t tt" data-ed="${esc(o.id)}" aria-label="Editar ${esc(o.t)}">${esc(o.t)}</button><div class="m">${o.pri?'<span class="pri">Prioridade máxima</span> · ':''}${o.date&&o.date!==dayKey()&&!o.done?(o.date<dayKey()?'era para ':'')+esc(diaTxt(o.date))+' · ':''}${o.min>=60?'1 h':o.min+' min'}${o.steps&&o.steps.length?' · '+o.steps.filter(s=>s.d).length+'/'+o.steps.length+' passos':''}</div>${troca?`<button class="troca" data-troca="${esc(o.id)}" aria-label="Trocar esta: ${esc(o.t)}">Trocar esta</button>`:''}</div>
- ${withGo&&!o.done?`<button class="go" data-focus="${esc(o.id)}">Focar</button>`:`<button class="x" data-del="${esc(o.id)}" aria-label="Apagar">✕</button>`}</li>`}
+ ${withGo&&!o.done?`<button class="go" data-focus="${esc(o.id)}">Focar</button>`:`<button class="x" data-del="${esc(o.id)}" aria-label="Apagar">Apagar</button>`}</li>`}
 
 /* ---------- foco e timer ---------- */
 let end=0,total=0,tick=null,warned=false;
@@ -964,7 +970,7 @@ function parcMode(){const on=mk==='out'&&$('m-pay').value==='Crédito',n=+$('m-p
 $('m-pay').addEventListener('change',parcMode);$('m-parc').addEventListener('change',parcMode);$('m-val').addEventListener('input',parcMode);
 function moneyMode(){const keep=$('m-pay').value;$('m-pay').innerHTML=PAY[mk].map(p=>`<option>${p}</option>`).join('');if(PAY[mk].includes(keep))$('m-pay').value=keep;
  $('m-pay').setAttribute('aria-label',mk==='in'?'Forma de recebimento':'Forma de pagamento');
- $('m-acc').placeholder=mk==='in'?'Entrou em qual conta?':'Saiu de qual conta?';setTimeout(autoAcc);$('m-src').classList.toggle('hide',mk!=='in');parcMode()}
+ $('m-acc').placeholder=mk==='in'?'Entrou em qual banco?':'Qual banco ou cartão?';setTimeout(autoAcc);$('m-src').classList.toggle('hide',mk!=='in');parcMode()}
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mk=b.dataset.k;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));moneyMode()});
 moneyMode();
 $('f-money').onsubmit=e=>{e.preventDefault();const v=parseFloat($('m-val').value.replace(/\./g,'').replace(',','.'));if(!(v>0))return;
@@ -1034,11 +1040,11 @@ function prevBal(){const a=all('acct').find(x=>x.name===$('m-acc').value.trim()&
 $('m-val').addEventListener('input',prevBal);$('m-pay').addEventListener('change',autoAcc);
 function acctCard(a){const ms=all('money'),cm=monthKey(),nm=addMon(cm,1);
  if(a.type==='cartao'){const cr=ms.filter(o=>o.acc===a.name&&o.pay==='Crédito'&&o.dir==='out'),now=cr.filter(o=>o.mon===cm).reduce((t,o)=>t+o.v,0),nx=cr.filter(o=>o.mon===nm).reduce((t,o)=>t+o.v,0),used=cr.filter(o=>o.mon>=cm).reduce((t,o)=>t+o.v,0);
-  return`<div class="card acct"><div class="cap" style="margin:0"><h2 style="font-size:22px">${esc(a.name)}</h2><button class="x" data-del="${esc(a.id)}" aria-label="Apagar ${esc(a.name)}">✕</button></div><span class="small">Cartão de crédito${a.fecha?' · fecha dia '+a.fecha:''}${a.vence?' · vence dia '+a.vence:''}</span>
+  return`<div class="card acct"><div class="cap" style="margin:0"><h2 style="font-size:22px">${esc(a.name)}</h2><button class="x" data-del="${esc(a.id)}" aria-label="Apagar ${esc(a.name)}">Apagar</button></div><span class="small">Cartão de crédito${a.fecha?' · fecha dia '+a.fecha:''}${a.vence?' · vence dia '+a.vence:''}</span>
    <div class="kv"><span>Fatura deste mês</span><b>${brl(now)}</b></div><div class="kv"><span>Próxima fatura</span><b>${brl(nx)}</b></div>
    ${a.lim?`<div class="meter"><i style="width:${Math.min(100,used/a.lim*100)}%;background:${used>a.lim?'var(--terra)':'var(--olive)'}"></i></div><div class="kv small"><span>Usado ${brl(used)}</span><span>Disponível ${brl(Math.max(0,a.lim-used))}</span></div>`:''}</div>`}
  const bal=balOf(a).bal;
- return`<div class="card acct"><div class="cap" style="margin:0"><h2 style="font-size:22px">${esc(a.name)}</h2><button class="x" data-del="${esc(a.id)}" aria-label="Apagar ${esc(a.name)}">✕</button></div><span class="small">Conta</span><span class="big ${bal<0?'neg':''}">${brl(bal)}</span><span class="small">o saldo de quando cadastrou, mais o que entrou, menos o que saiu no Pix, débito ou dinheiro</span><div class="row" style="justify-content:flex-start;flex-wrap:nowrap;margin-top:6px"><input class="lim" style="width:150px!important" data-adj="${esc(a.id)}" inputmode="decimal" placeholder="Saldo certo" aria-label="Saldo certo de ${esc(a.name)} hoje"><button class="ghost" data-adjb="${esc(a.id)}">Corrigir saldo</button></div></div>`}
+ return`<div class="card acct"><div class="cap" style="margin:0"><h2 style="font-size:22px">${esc(a.name)}</h2><button class="x" data-del="${esc(a.id)}" aria-label="Apagar ${esc(a.name)}">Apagar</button></div><span class="small">Banco</span><span class="big ${bal<0?'neg':''}">${brl(bal)}</span><span class="small">o saldo de quando cadastrou, mais o que entrou, menos o que saiu no Pix, débito ou dinheiro</span><div class="row" style="justify-content:flex-start;flex-wrap:nowrap;margin-top:6px"><input class="lim" style="width:150px!important" data-adj="${esc(a.id)}" inputmode="decimal" placeholder="Saldo certo" aria-label="Saldo certo de ${esc(a.name)} hoje"><button class="ghost" data-adjb="${esc(a.id)}">Corrigir saldo</button></div></div>`}
 $('f-debt').onsubmit=e=>{e.preventDefault();const t=$('dv-t').value.trim(),v=num($('dv-v').value),n=parseInt($('dv-n').value,10),p=parseInt($('dv-p').value||'0',10)||0,d=dayN($('dv-d').value);
  if(!t||!(v>0)||!(n>0))return;put({id:uid(),k:'debt',t,v,n,paid:Math.min(p,n),dia:d,acc:$('dv-acc').value.trim(),logs:[],at:Date.now()});['dv-t','dv-v','dv-n','dv-p','dv-d','dv-acc'].forEach(i=>$(i).value='')};
 const nextDay=d=>{if(!d)return'';const n=new Date();let x=new Date(n.getFullYear(),n.getMonth(),Math.min(d,lastDay(n.getFullYear(),n.getMonth()+1)));if(dayKey(x)<dayKey(n))x=new Date(n.getFullYear(),n.getMonth()+1,Math.min(d,lastDay(n.getFullYear(),n.getMonth()+2)));return dayKey(x)};
@@ -1059,15 +1065,15 @@ function renderFin(){
  const focused=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.lim;
  if(!focused)$('cats').innerHTML=cats().map(k=>{const lim=+L[k.name]||0,sp=spentIn(k.name,mon),p=lim?sp/lim:0;
   return`<li class="task crow"><span class="chip" style="background:${k.color}">${svgI(k.icon)}</span><div><div class="t">${esc(k.name)}</div><div class="m">${lim?brl(sp)+' de '+brl(lim)+' · '+Math.floor(p*100)+'%':'gasto '+brl(sp)}</div>${lim?`<div class="meter"><i style="width:${Math.min(100,p*100)}%;background:${p>=1?'var(--terra)':p>=c.pct/100?'var(--car)':'var(--olive)'}"></i></div>`:''}</div>
-  <div class="row" style="flex-wrap:nowrap;gap:4px"><input class="lim" data-lim="${esc(k.name)}" inputmode="decimal" placeholder="Limite" value="${lim?String(lim).replace('.',','):''}" aria-label="Limite de ${esc(k.name)}">${k.builtin?'':`<button class="x" data-del="${esc(k.id)}" aria-label="Apagar categoria ${esc(k.name)}">✕</button>`}</div></li>`}).join('');
+  <div class="row" style="flex-wrap:nowrap;gap:4px"><input class="lim" data-lim="${esc(k.name)}" inputmode="decimal" placeholder="Limite" value="${lim?String(lim).replace('.',','):''}" aria-label="Limite de ${esc(k.name)}">${k.builtin?'':`<button class="x" data-del="${esc(k.id)}" aria-label="Apagar categoria ${esc(k.name)}">Apagar</button>`}</div></li>`}).join('');
  // saldo no Mês
  const cs=all('acct').filter(a=>a.type==='conta').sort((a,b)=>a.at-b.at);
  $('f-qacct').classList.toggle('hide',!!cs.length);
- $('saldos').innerHTML=cs.map(a=>{const b=balOf(a).bal;return`<div class="kv" style="padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline"><span>${esc(a.name)}</span><b class="${b<0?'neg':''}" style="font:600 26px/1 'Cormorant Garamond',Georgia,serif">${brl(b)}</b></div>`}).join('')+(cs.length?'<button class="ghost" data-sub-go="contas" style="margin-top:10px">Corrigir saldo ou adicionar conta</button>':'');
+ $('saldos').innerHTML=cs.map(a=>{const b=balOf(a).bal;return`<div class="kv" style="padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline"><span>${esc(a.name)}</span><b class="${b<0?'neg':''}" style="font:600 26px/1 'Cormorant Garamond',Georgia,serif">${brl(b)}</b></div>`}).join('')+(cs.length?'<button class="ghost" data-sub-go="contas" style="margin-top:10px">Corrigir saldo ou adicionar banco</button>':'');
  $('saldo-tot').textContent=cs.length>1?'total '+brl(cs.reduce((t,a)=>t+balOf(a).bal,0)):'';
  if($('m-acc').dataset.auto!==''&&!$('m-acc').value)autoAcc();else prevBal();
  // contas
- const ac=all('acct').sort((a,b)=>a.at-b.at);$('accts').innerHTML=ac.length?ac.map(acctCard).join(''):'<div class="card"><p class="empty">Cadastre suas contas e cartões para ver saldo e faturas.</p></div>';
+ const ac=all('acct').sort((a,b)=>a.at-b.at);$('accts').innerHTML=ac.length?ac.map(acctCard).join(''):'<div class="card"><p class="empty">Adicione seus bancos e cartões para ver saldo e faturas.</p></div>';
  $('a-add').open=!ac.length||$('a-add').open;
  // dívidas
  const ds=all('debt').sort((a,b)=>(a.paid>=a.n)-(b.paid>=b.n)||a.at-b.at),left=ds.reduce((t,d)=>t+(d.n-d.paid)*d.v,0);
@@ -1102,7 +1108,7 @@ function renderStudy(){
  const ms=all('mat').sort((a,b)=>a.at-b.at),wk=new Set(days);
  $('e-week').textContent=ms.length?ms.length+(ms.length>1?' matérias':' matéria'):'';
  $('mats').innerHTML=ms.length?ms.map(m=>{const p=m.tot?Math.min(1,(m.done||0)/m.tot):0,wm=ss.filter(x=>x.mat===m.id&&wk.has(x.day)).reduce((t,x)=>t+x.min,0);
-  return`<div class="mat"><div class="kv" style="align-items:baseline"><h3>${esc(m.name)}</h3><button class="x" data-del="${esc(m.id)}" aria-label="Apagar ${esc(m.name)}">✕</button></div>
+  return`<div class="mat"><div class="kv" style="align-items:baseline"><h3>${esc(m.name)}</h3><button class="x" data-del="${esc(m.id)}" aria-label="Apagar ${esc(m.name)}">Apagar</button></div>
   ${m.tot?`<div class="kv small"><span>${m.done||0} de ${m.tot} ${esc(m.unit)}</span><span>${Math.round(p*100)}%</span></div><div class="meter"><i style="width:${p*100}%;background:var(--car)"></i></div>`:''}
   <div class="kv small"><span>${wm} min nesta semana${m.goal?' de '+m.goal:''}</span>${m.goal&&wm>=m.goal?'<span class="pos">meta da semana feita</span>':''}</div>
   ${m.goal?`<div class="meter"><i style="width:${Math.min(100,wm/m.goal*100)}%;background:var(--olive)"></i></div>`:''}
@@ -1119,9 +1125,9 @@ $('s-quick').onclick=e=>{const b=e.target.closest('[data-q]');if(b)mkList(b.data
 $('s-lists').onclick=e=>{const b=e.target.closest('[data-l]');if(b){curList=b.dataset.l;render()}};
 $('f-item').onsubmit=e=>{e.preventDefault();const t=$('s-t').value.trim();if(!t)return;if(!curList||!items.get(curList))mkList('Mercado');put({id:uid(),k:'citem',list:curList,t,q:$('s-q').value.trim(),done:false,at:Date.now()});$('s-t').value='';$('s-q').value='';$('s-t').focus()};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-ci2]');if(!t)return;const it=items.get(t.dataset.ci2);if(it)put({...it,done:!it.done})});
-$('s-clear').onclick=()=>all('citem').filter(i=>i.list===curList&&i.done).forEach(i=>del(i.id));
+$('s-clear').onclick=()=>{const l=all('citem').filter(i=>i.list===curList&&i.done);if(l.length)apaga(l.length>1?'os '+l.length+' itens comprados':'o item comprado',()=>l.forEach(i=>del(i.id)))};
 $('s-reset').onclick=()=>all('citem').filter(i=>i.list===curList&&i.done).forEach(i=>put({...i,done:false}));
-$('s-del').onclick=()=>{if(!curList)return;all('citem').filter(i=>i.list===curList).forEach(i=>del(i.id));del(curList);curList=null};
+$('s-del').onclick=()=>{const id=curList,o=items.get(id);if(!o)return;apaga('a lista "'+o.name+'"',()=>{all('citem').filter(i=>i.list===id).forEach(i=>del(i.id));del(id);curList=null;render()},'Os itens dela saem junto.')};
 function renderShop(){
  const ls=all('clist').sort((a,b)=>a.at-b.at);if(!curList||!items.get(curList))curList=ls[0]?.id||null;
  $('s-lists').innerHTML=ls.map(l=>`<button data-l="${esc(l.id)}" aria-pressed="${l.id===curList}">${esc(l.name)} · ${all('citem').filter(i=>i.list===l.id&&!i.done).length}</button>`).join('');
@@ -1129,7 +1135,7 @@ function renderShop(){
  $('s-new').open=!ls.length||$('s-new').open;$('s-del').classList.toggle('hide',!curList);
  const its=all('citem').filter(i=>i.list===curList).sort((a,b)=>(a.done-b.done)||a.at-b.at),left=its.filter(i=>!i.done).length;
  $('s-sum').textContent=its.length?left+(left===1?' item falta':' itens faltam'):'';
- $('s-items').innerHTML=its.length?its.map(i=>`<li class="item${i.done?' done':''} task" style="grid-template-columns:auto minmax(0,1fr) auto"><button class="chk" data-ci2="${esc(i.id)}" aria-label="${i.done?'Comprado':'Falta comprar'}: ${esc(i.t)}"></button><div><div class="t">${esc(i.t)}</div>${i.q?`<div class="m">${esc(i.q)}</div>`:''}</div><button class="x" data-del="${esc(i.id)}" aria-label="Apagar ${esc(i.t)}">✕</button></li>`).join(''):`<li class="empty">${ls.length?'Lista vazia. Escreva acima o que vai comprar.':'Escreva acima o primeiro item. Ele entra numa lista Mercado.'}</li>`;
+ $('s-items').innerHTML=its.length?its.map(i=>`<li class="item${i.done?' done':''} task" style="grid-template-columns:auto minmax(0,1fr) auto"><button class="chk" data-ci2="${esc(i.id)}" aria-label="${i.done?'Comprado':'Falta comprar'}: ${esc(i.t)}"></button><div><div class="t">${esc(i.t)}</div>${i.q?`<div class="m">${esc(i.q)}</div>`:''}</div><button class="x" data-del="${esc(i.id)}" aria-label="Apagar ${esc(i.t)}">Apagar</button></li>`).join(''):`<li class="empty">${ls.length?'Lista vazia. Escreva acima o que vai comprar.':'Escreva acima o primeiro item. Ele entra numa lista Mercado.'}</li>`;
 }
 
 /* ---------- gráficos ---------- */
@@ -1167,24 +1173,24 @@ function billState(b){ // próxima parcela em aberto
 const whenTxt=k=>{const n=daysTo(k);return n<0?'atrasada desde '+k.slice(8)+'/'+k.slice(5,7):n===0?'vence hoje':n===1?'vence amanhã':n<=7?'vence em '+n+' dias':'vence '+k.slice(8)+'/'+k.slice(5,7)};
 const billRow=b=>{const st=billState(b),late=!st.paid&&daysTo(st.due)<0;
  return `<li class="task bill${st.paid?' done':''}"><div style="grid-column:1/3"><div class="t">${esc(b.t)} · ${brl(b.v)}</div><div class="m ${late?'late':''}">${st.paid?'paga este mês'+(st.next?' · próxima '+st.next.slice(8)+'/'+st.next.slice(5,7):''):whenTxt(st.due)}${b.acc?' · '+esc(b.acc):''}${b.rep?' · todo mês':''}</div></div>
- <div class="row" style="flex-wrap:nowrap;gap:4px"><button class="pay" data-pay="${esc(b.id)}" data-mon="${st.mon}">${st.paid?'Desfazer':'Paguei'}</button><button class="x" data-del="${esc(b.id)}" aria-label="Apagar conta ${esc(b.t)}">✕</button></div></li>`};
+ <div class="row" style="flex-wrap:nowrap;gap:4px"><button class="pay" data-pay="${esc(b.id)}" data-mon="${st.mon}">${st.paid?'Desfazer':'Paguei'}</button><button class="x" data-del="${esc(b.id)}" aria-label="Apagar conta ${esc(b.t)}">Apagar</button></div></li>`};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-pay]');if(!t)return;
  const b=items.get(t.dataset.pay);if(!b)return;const mon=t.dataset.mon,paid={...(b.paid||{})};
  if(paid[mon]){const mid=paid[mon];delete paid[mon];put({...b,paid});if(typeof mid==='string'&&items.get(mid))del(mid);return}
- const mid=uid();put({id:mid,k:'money',dir:'out',v:b.v,area:'Casa',t:'Conta: '+b.t,pay:'',acc:b.acc||'',day:dayKey(),mon:monthKey(),at:Date.now()});
+ const mid=uid();put({id:mid,k:'money',dir:'out',v:b.v,area:'Casa',t:'Conta a pagar: '+b.t,pay:'',acc:b.acc||'',day:dayKey(),mon:monthKey(),at:Date.now()});
  paid[mon]=mid;put({...b,paid});addWin()});
 $('b-d').value=dayKey();
 $('f-bill').onsubmit=async e=>{e.preventDefault();const t=$('b-t').value.trim(),v=parseFloat($('b-v').value.replace(/\./g,'').replace(',','.')),date=$('b-d').value,rp=$('b-r').value;
  if(!t||!(v>0)||!/^\d{4}-\d{2}-\d{2}$/.test(date)){$('b-msg').textContent='Preencha o nome, o valor e o vencimento.';return}
  const b={id:uid(),k:'bill',t,v,date,rep:rp,acc:$('b-acc').value.trim(),paid:{},at:Date.now()};put(b);
- $('b-t').value='';$('b-v').value='';$('b-msg').textContent='Conta salva.';
+ $('b-t').value='';$('b-v').value='';$('b-msg').textContent='Conta a pagar adicionada.';
  if($('b-g').checked){
   const nd=new Date(date+'T12:00');nd.setDate(nd.getDate()+1);const d=+date.slice(8);
   const inp={summary:'Vence: '+t+' · '+brl(v),start:{date},end:{date:dayKey(nd)},reminders:{useDefault:false,overrides:[{method:'popup',minutes:900}]}};
   if(rp)inp.recurrence=[d>28?'RRULE:FREQ=MONTHLY;BYMONTHDAY=-1':'RRULE:FREQ=MONTHLY'];
-  $('b-msg').textContent='Conta salva. Marcando no Google Agenda...';
-  try{if(!gToken())await gConectar();await gApi('calendars/primary/events',{},inp);put({...items.get(b.id)||b,g:true});$('b-msg').textContent='Conta salva e marcada no Google Agenda, com lembrete na véspera.'}
-  catch(x){$('b-msg').textContent='Conta salva no Ritmo do Dia, mas não consegui marcar no Google Agenda agora.'}
+  $('b-msg').textContent='Conta a pagar adicionada. Marcando no Google Agenda...';
+  try{if(!gToken())await gConectar();await gApi('calendars/primary/events',{},inp);put({...items.get(b.id)||b,g:true});$('b-msg').textContent='Conta a pagar adicionada e marcada no Google Agenda, com lembrete na véspera.'}
+  catch(x){$('b-msg').textContent='Conta a pagar adicionada no Ritmo do Dia, mas não consegui marcar no Google Agenda agora.'}
  }};
 
 /* ---------- agenda ---------- */
@@ -1207,8 +1213,10 @@ function gAbre(){try{const g=JSON.parse(localStorage.getItem(GK));if(!g)return;g
 function gLimpa(){gTok=null;gLigada=false;gAt=0;gErr='';gDays.clear();gMonths.clear();try{localStorage.removeItem(GK)}catch(e){}}
 async function gAtualiza(){gErr='';try{if(!gToken())await gConectar();gMonths.clear();const d=new Date();await Promise.all([loadG(d.getFullYear(),d.getMonth()),loadG(calY,calM)])}catch(e){gErr=gDiz(e)}render()}
 const billsOn=k=>all('bill').filter(b=>dueFor(b,k.slice(0,7))===k).map(b=>({id:'b'+b.id,t:'Vence: '+b.t+' · '+brl(b.v),h:'',bill:1,paid:!!(b.paid||{})[k.slice(0,7)]}));
+// num mês mais curto, o que é do dia 29, 30 ou 31 cai no último dia
+const fixosEm=k=>{const [y,m,d]=k.split('-').map(Number),u=lastDay(y,m);return all('fixo').filter(o=>o.dia&&Math.min(o.dia,u)===d).map(o=>({id:o.id,k:'fixo',t:o.t,h:'',mes:1}))};
 const tarefasEm=k=>all('task').filter(o=>o.date===k).map(o=>({id:o.id,t:o.t,h:'',task:1}));
-const evsOn=k=>[...all('event').filter(e=>occurs(e,k)),...tarefasEm(k),...billsOn(k),...(gDays.get(k)||[])].sort((a,b)=>(a.h||'99').localeCompare(b.h||'99'));
+const evsOn=k=>[...all('event').filter(e=>occurs(e,k)),...fixosEm(k),...tarefasEm(k),...billsOn(k),...(gDays.get(k)||[])].sort((a,b)=>(a.h||'99').localeCompare(b.h||'99'));
 function addG(ev,mk){
  if(/^(Vence|Ritmo( do Dia)?):/.test(ev.summary||''))return;
  const t=ev.summary||'(sem título)',link=/^https:\/\//.test(ev.htmlLink||'')?ev.htmlLink:'';
@@ -1235,7 +1243,7 @@ async function loadG(y,m){
 gAbre();
 $('g-st').onclick=e=>{if(e.target.id==='g-lig')gAtualiza();if(e.target.id==='g-ent')$('en-google').onclick()};
 // tarefa com data: a mesma linha de Hoje, com o círculo para concluir e o nome que abre a edição
-const evRow=e=>e.task?taskRow(items.get(e.id),false):`<li class="task"><span class="hr">${e.h?esc(e.h):'dia todo'}</span><div><div class="t">${esc(e.t)}${e.g?'<span class="gtag">Google</span>':''}${e.bill?'<span class="ctag">'+(e.paid?'paga':'conta')+'</span>':''}</div>${e.rep==='w'?'<div class="m">toda semana</div>':''}</div>${e.bill?'<span></span>':e.g?(e.link?`<a class="ga" href="${esc(e.link)}" target="_blank" rel="noopener">abrir</a>`:'<span></span>'):`<button class="x" data-del="${esc(e.id)}" aria-label="Apagar compromisso">✕</button>`}</li>`;
+const evRow=e=>e.task?taskRow(items.get(e.id),false):`<li class="task"><span class="hr">${e.h?esc(e.h):'dia todo'}</span><div><div class="t">${esc(e.t)}${e.g?'<span class="gtag">Google</span>':''}${e.bill?'<span class="ctag">'+(e.paid?'paga':'conta a pagar')+'</span>':''}</div>${e.rep==='w'||e.mes?`<div class="m">${e.mes?'todo mês':'toda semana'}</div>`:''}</div>${e.bill||e.mes?'<span></span>':e.g?(e.link?`<a class="ga" href="${esc(e.link)}" target="_blank" rel="noopener">abrir</a>`:'<span></span>'):`<button class="x" data-del="${esc(e.id)}" aria-label="Apagar compromisso">Apagar</button>`}</li>`;
 $('cal-prev').onclick=()=>{calM--;if(calM<0){calM=11;calY--}render();loadG(calY,calM)};
 $('cal-next').onclick=()=>{calM++;if(calM>11){calM=0;calY++}render();loadG(calY,calM)};
 $('cal').onclick=e=>{const b=e.target.closest('[data-day]');if(b){sel=b.dataset.day;render()}};
@@ -1266,10 +1274,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-done],[dat
  if(t.dataset.troca){trocaTarefa(t.dataset.troca);return}
  if(t.dataset.ed)edita(t.dataset.ed);
  else if(t.dataset.done)toggle(t.dataset.done);
- else if(t.dataset.del){const o=items.get(t.dataset.del);if(o&&o.g)all('money').filter(x=>x.g===o.g).forEach(x=>del(x.id));else{del(t.dataset.del);if(o&&o.k==='task')gTira(o)}}
+ else if(t.dataset.del){const o=items.get(t.dataset.del);if(!o)return;const n=o.t||o.name||(o.k==='money'?brl(o.total||o.v):''),ps=o.k==='money'&&o.g?all('money').filter(x=>x.g===o.g):[];
+  apaga(n?'"'+n+'"':'este item',()=>{if(ps.length)ps.forEach(x=>del(x.id));else{del(o.id);if(o.k==='task')gTira(o)}},ps.length>1?'As '+ps.length+' parcelas desta compra saem juntas.':o.rep==='w'?'Sai de todas as semanas.':o.k==='bill'&&o.rep?'Sai de todos os meses.':'')}
  else if(t.dataset.focus){focusId=t.dataset.focus;stopTimer();show('foco');render()}
  else if(t.dataset.step!=null){const o=items.get(focusId);const st=[...o.steps];const was=st[+t.dataset.step].d;st[+t.dataset.step]={...st[+t.dataset.step],d:!was};put({...o,steps:st});if(!was)addWin()}
- else if(t.dataset.sdel!=null){const o=items.get(focusId);put({...o,steps:o.steps.filter((_,i)=>i!==+t.dataset.sdel)})}
+ else if(t.dataset.sdel!=null){const o=items.get(focusId);apaga('"'+o.steps[+t.dataset.sdel].t+'"',()=>{const v=items.get(o.id);if(v)put({...v,steps:v.steps.filter((_,i)=>i!==+t.dataset.sdel)})})}
  else if(t.dataset.mk){const o=items.get(t.dataset.mk);if(o){del(o.id);put({id:uid(),k:'task',t:o.t,min:15,done:'',steps:[],at:Date.now()})}}
  else if(t.dataset.min!=null){const d=today();const m={...(d.min||{})};const was=m[t.dataset.min];m[t.dataset.min]=!was;put({...d,min:m});if(!was)addWin()}
 });
@@ -1283,30 +1292,35 @@ const rotHoje=o=>{const c=(o.trocas||[]).filter(x=>x.desde<=dayKey()).pop();retu
 $('w-dd').innerHTML=WO.map(d=>`<label><input type="checkbox" id="w-d${d}">${WD[d]}</label>`).join('');
 $('w-a').innerHTML=Object.keys(WA).map(a=>`<option>${a}</option>`).join('');
 function wForm(o){wEd=o?o.id:null;$('w-t').value=o?o.t:'';$('w-i').value=o?o.ini:'09:00';$('w-f').value=o?o.fim:'10:00';$('w-a').value=o&&WA[o.a]?o.a:'Família';WO.forEach(d=>{$('w-d'+d).checked=o?o.dias.includes(d):false});
- $('w-sum').textContent=o?'Editar horário':'Novo horário';$('w-ok').textContent=o?'Salvar':'Adicionar';$('w-msg').textContent='';$('w-del').textContent='Apagar';$('w-can').classList.toggle('hide',!o);$('w-del').classList.toggle('hide',!o)}
+ $('w-sum').textContent=o?'Mudar horário':'Adicionar horário';$('w-ok').textContent=o?'Salvar':'Adicionar';$('w-msg').textContent='';$('w-del').textContent='Apagar';$('w-can').classList.toggle('hide',!o);$('w-del').classList.toggle('hide',!o)}
 $('w-dias').onclick=e=>{const b=e.target.closest('[data-wd]');if(b){wd=+b.dataset.wd;renderWeek()}};
 $('w-lista').onclick=e=>{const b=e.target.closest('[data-rot]'),o=b&&items.get(b.dataset.rot);if(o){wForm(rotHoje(o));$('w-det').open=true;$('w-det').scrollIntoView({block:'start'})}};
 $('f-rot').onsubmit=e=>{e.preventDefault();const t=$('w-t').value.trim(),dias=WO.filter(d=>$('w-d'+d).checked),ini=$('w-i').value,fim=$('w-f').value;
  if(!t||!ini||!dias.length){$('w-msg').textContent='Escreva a atividade, o horário e marque pelo menos um dia.';return}
  const old=wEd&&items.get(wEd);put({...(old||{id:'rot-'+uid(),k:'rot',at:Date.now()}),t,dias,ini,fim,a:$('w-a').value,trocas:old?rotDepois(old):[]});if(!dias.includes(wd)){wd=dias[0];renderWeek()}wForm();$('w-det').open=false};
 $('w-can').onclick=()=>{wForm();$('w-det').open=false};
-$('w-del').onclick=()=>{if($('w-del').textContent==='Apagar'){$('w-del').textContent='Apagar de todos os dias?';return}const id=wEd;wForm();$('w-det').open=false;if(id)del(id)};
-$('f-fx').onsubmit=e=>{e.preventDefault();const t=$('w-ft').value.trim();if(!t)return;put({id:'fixo-'+uid(),k:'fixo',t,at:Date.now()});$('w-ft').value=''};
+$('w-del').onclick=()=>{const o=items.get(wEd);if(o)apaga('"'+rotHoje(o).t+'"',()=>{wForm();$('w-det').open=false;del(o.id)},'Sai de todos os dias e de todas as semanas.')};
+let fEd=null;
+function fForm(o){fEd=o?o.id:null;$('w-ft').value=o?o.t:'';$('w-fd').value=o&&o.dia||'';$('w-fsum').textContent=o?'Mudar atividade do mês':'Adicionar atividade do mês';$('w-fok').textContent=o?'Salvar':'Adicionar';$('w-fcan').classList.toggle('hide',!o)}
+function fAbre(o){show('semana');fForm(o);$('w-fdet').open=true;$('w-fdet').scrollIntoView({block:'center'})}
+$('w-fcan').onclick=()=>{fForm();$('w-fdet').open=false};
+$('w-fx').onclick=e=>{const b=e.target.closest('[data-fx]'),o=b&&items.get(b.dataset.fx);if(o)fAbre(o)};
+$('f-fx').onsubmit=e=>{e.preventDefault();const t=$('w-ft').value.trim(),dia=+$('w-fd').value;if(!t||!(dia>=1&&dia<=31))return;put({...(fEd&&items.get(fEd)||{id:'fixo-'+uid(),k:'fixo',at:Date.now()}),t,dia});fForm();$('w-fdet').open=false};
 let hs=0,hEd=null;
-function hForm(o){hEd=o?o.id:null;$('h-t').value=o?o.t:'';$('h-n').value=o?o.n:3;$('h-sum').textContent=o?'Editar hábito':'Novo hábito';$('h-ok').textContent=o?'Salvar':'Adicionar';$('h-del').textContent='Apagar';$('h-can').classList.toggle('hide',!o);$('h-del').classList.toggle('hide',!o)}
+function hForm(o){hEd=o?o.id:null;$('h-t').value=o?o.t:'';$('h-n').value=o?o.n:3;$('h-sum').textContent=o?'Mudar hábito':'Adicionar hábito';$('h-ok').textContent=o?'Salvar':'Adicionar';$('h-del').textContent='Apagar';$('h-can').classList.toggle('hide',!o);$('h-del').classList.toggle('hide',!o)}
 $('h-prev').onclick=()=>{hs--;renderHab()};$('h-next').onclick=()=>{hs++;renderHab()};
 $('h-lista').onclick=e=>{const b=e.target.closest('[data-hd],[data-hed]');if(!b)return;if(b.dataset.hed){const o=items.get(b.dataset.hed);if(o){hForm(o);$('h-det').open=true}return}
  const [id,k]=b.dataset.hd.split('|'),o=items.get(id);if(!o)return;const f={...(o.f||{})};if(f[k])delete f[k];else f[k]=1;put({...o,f})};
 $('f-hab').onsubmit=e=>{e.preventDefault();const t=$('h-t').value.trim();if(!t)return;const old=hEd&&items.get(hEd);put({...(old||{id:'hab-'+uid(),k:'hab',f:{},at:Date.now()}),t,n:+$('h-n').value});hForm();$('h-det').open=false};
 $('h-can').onclick=()=>{hForm();$('h-det').open=false};
-$('h-del').onclick=()=>{if($('h-del').textContent==='Apagar'){$('h-del').textContent='Apagar mesmo?';return}const id=hEd;hForm();$('h-det').open=false;if(id)del(id)};
+$('h-del').onclick=()=>{const o=items.get(hEd);if(o)apaga('"'+o.t+'"',()=>{hForm();$('h-det').open=false;del(o.id)},'Os dias marcados saem junto.')};
 function renderHab(){const n=new Date(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()-(n.getDay()+6)%7+hs*7),ds=[0,1,2,3,4,5,6].map(i=>new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i)),f=d=>d.getDate()+'/'+pad(d.getMonth()+1);
  $('h-sem').textContent=(hs===0?'Esta semana, ':'Semana de ')+f(ds[0])+' a '+f(ds[6]);
  $('h-lista').innerHTML=all('hab').sort((a,b)=>a.at-b.at).map(o=>`<div class="hbt"><div class="cap" style="margin:0"><h3>${esc(o.t)}</h3><button class="x" data-hed="${esc(o.id)}">Editar</button></div><p class="small" style="margin:0">${ds.filter(d=>o.f&&o.f[dayKey(d)]).length} de ${+o.n}</p><div class="hdd">${ds.map(d=>{const k=dayKey(d);return`<button data-hd="${esc(o.id)}|${k}" class="${k===dayKey()?'td':''}" aria-pressed="${!!(o.f&&o.f[k])}" aria-label="${esc(o.t)}, ${WD[d.getDay()]}">${WD[d.getDay()]}<i>✓</i></button>`}).join('')}</div></div>`).join('')||'<p class="empty">Nenhum hábito ainda.</p>'}
 function renderWeek(){renderHab();const h=new Date().getDay();
  $('w-dias').innerHTML=WO.map(d=>`<button data-wd="${d}" class="${d===h?'td':''}" aria-pressed="${d===wd}">${WD[d]}</button>`).join('');
  $('w-lista').innerHTML=all('rot').map(rotHoje).filter(o=>o.dias.includes(wd)).sort((a,b)=>a.ini<b.ini?-1:1).map(o=>`<button class="srow" data-rot="${esc(o.id)}"><b>${esc(o.ini)}</b><span><i style="background:${WA[o.a]||'#A07F62'}"></i>${esc(o.t)}${o.fim?`<br><span class="small">até ${esc(o.fim)}</span>`:''}${rotDepois(o).slice(0,1).map(x=>`<br><span class="small">A partir de ${esc(x.desde.slice(8)+'/'+x.desde.slice(5,7))}: ${esc(x.t)}</span>`).join('')}</span></button>`).join('')||'<p class="empty">Dia livre.</p>';
- $('w-fx').innerHTML=all('fixo').sort((a,b)=>a.at-b.at).map(o=>`<div class="fx"><span>${esc(o.t)}</span>${/^https:\/\//.test(o.url||'')?`<a href="${esc(o.url)}" target="_blank" rel="noopener">Abrir</a>`:'<span></span>'}<button class="x" data-del="${esc(o.id)}" aria-label="Apagar ${esc(o.t)}">✕</button></div>`).join('')||'<p class="empty">Nada por aqui.</p>'}
+ $('w-fx').innerHTML=all('fixo').sort((a,b)=>(a.dia||99)-(b.dia||99)||a.at-b.at).map(o=>`<div class="fx"><div class="task" style="display:block;padding:0;border:0"><button class="t tt" data-fx="${esc(o.id)}" aria-label="Mudar ${esc(o.t)}">${esc(o.t)}</button><div class="m">${o.dia?'todo dia '+o.dia:'sem dia: toque no nome para escolher'}</div></div>${/^https:\/\//.test(o.url||'')?`<a href="${esc(o.url)}" target="_blank" rel="noopener">Abrir</a>`:'<span></span>'}<button class="x" data-del="${esc(o.id)}" aria-label="Apagar ${esc(o.t)}">Apagar</button></div>`).join('')||'<p class="empty">Nada por aqui.</p>'}
 
 /* ---------- desenho ---------- */
 const MSG={0:['Como está sua energia hoje?','Escolha uma. O app mostra só o que cabe nela.'],1:['Energia baixa','Só uma tarefa importa hoje. O resto espera, sem culpa.'],2:['Energia média','Até três tarefas. Comece pela menor.'],3:['Energia alta','Até cinco tarefas. Lembre de parar para comer.']};
@@ -1324,17 +1338,17 @@ function render(){renderWeek();
  $('fit').textContent=d.e?(cap>1?'cabem '+cap+' tarefas':'cabe 1 tarefa'):'';
  $('today').innerHTML=now.length||done.length?now.map(o=>taskRow(o,true,!o.pri&&later.some(x=>!x.pri))).join('')+done.map(o=>taskRow(o,false)).join(''):'<li class="empty">Nada aqui ainda. Escreva acima a primeira coisa que está na sua cabeça.</li>';
  $('later-box').classList.toggle('hide',!later.length);
- $('later-sum').textContent=later.length+(later.length>1?' tarefas guardadas':' tarefa guardada')+' para outro dia';
+ $('later-sum').textContent=(later.length>1?'Não couberam hoje (':'Não coube hoje (')+later.length+')';
  $('later').innerHTML=later.map(o=>taskRow(o,true)).join('');
  $('wins').textContent=d.wins||0;
  // foco
  const f=items.get(focusId);
  $('foco-empty').classList.toggle('hide',!!f);$('foco-on').classList.toggle('hide',!f);$('steps-card').classList.toggle('hide',!f);
  if(f){$('foco-title').textContent=f.t;
-  $('steps').innerHTML=(f.steps||[]).map((s,i)=>`<li class="task${s.d?' done':''}"><button class="chk" data-step="${i}" aria-label="Marcar passo"></button><div class="t">${esc(s.t)}</div><button class="x" data-sdel="${i}" aria-label="Apagar passo">✕</button></li>`).join('')}
+  $('steps').innerHTML=(f.steps||[]).map((s,i)=>`<li class="task${s.d?' done':''}"><button class="chk" data-step="${i}" aria-label="Marcar passo"></button><div class="t">${esc(s.t)}</div><button class="x" data-sdel="${i}" aria-label="Apagar passo">Apagar</button></li>`).join('')}
  // despejo
  const ds=all('dump').sort((a,b)=>b.at-a.at);
- $('dumps').innerHTML=ds.length?ds.map(o=>`<li class="task" style="grid-template-columns:minmax(0,1fr) auto auto"><div class="t" style="font-weight:400">${esc(o.t)}</div><button class="ghost" data-mk="${esc(o.id)}">Virar tarefa</button><button class="x" data-del="${esc(o.id)}" aria-label="Apagar">✕</button></li>`).join(''):'<li class="empty">Cabeça cheia? Escreva tudo aqui, do jeito que vier.</li>';
+ $('dumps').innerHTML=ds.length?ds.map(o=>`<li class="task" style="grid-template-columns:minmax(0,1fr) auto auto"><div class="t" style="font-weight:400">${esc(o.t)}</div><button class="ghost" data-mk="${esc(o.id)}">Virar tarefa</button><button class="x" data-del="${esc(o.id)}" aria-label="Apagar">Apagar</button></li>`).join(''):'<li class="empty">Cabeça cheia? Escreva tudo aqui, do jeito que vier.</li>';
  // dinheiro
  const mon=monthKey(),ms=all('money').filter(o=>o.mon===mon).sort((a,b)=>b.at-a.at);
  $('mes').textContent=new Date().toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
@@ -1345,20 +1359,20 @@ function render(){renderWeek();
  const group=(list,key)=>{const m=new Map();list.forEach(o=>{const n=o[key]||'Sem informação';m.set(n,(m.get(n)||0)+o.v)});return [...m].sort((a,b)=>b[1]-a[1])};
  const brk=(title,rows,color)=>{if(!rows.length)return'';const mx=rows[0][1];return`<div class="brk"><h4>${title}</h4>${rows.map(([n,v])=>`<div><span>${esc(n)}</span><b>${brl(v)}</b><i style="background:var(--card2)"><i style="width:${v/mx*100}%;height:6px;background:${color}"></i></i></div>`).join('')}</div>`};
  const outs=ms.filter(o=>o.dir==='out'),ins=ms.filter(o=>o.dir==='in');
- $('tot').innerHTML+=brk('Saídas por conta',group(outs,'acc'),'var(--terra)')+brk('Saídas por forma de pagamento',group(outs,'pay'),'var(--terra)')+brk('Entradas por fonte',group(ins,'src'),'var(--olive)')+brk('Entradas por forma de recebimento',group(ins,'pay'),'var(--olive)');
+ $('tot').innerHTML+=brk('Saídas por banco ou cartão',group(outs,'acc'),'var(--terra)')+brk('Saídas por forma de pagamento',group(outs,'pay'),'var(--terra)')+brk('Entradas por fonte',group(ins,'src'),'var(--olive)')+brk('Entradas por forma de recebimento',group(ins,'pay'),'var(--olive)');
  const fut=all('money').filter(o=>o.g&&o.mon>mon),futV=fut.reduce((t,o)=>t+o.v,0);
- if(fut.length)$('tot').innerHTML+=(()=>{const SN='Cartão sem nome',cn=o=>o.acc||SN,cards=[...new Set(fut.map(cn))].sort((a,b)=>(a===SN)-(b===SN)||a.localeCompare(b,'pt-BR')),mesN=m=>new Date(m+'-15T12:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});return cards.map(c=>{const fc=fut.filter(o=>cn(o)===c),tv=fc.reduce((t,o)=>t+o.v,0);return`<div class="brk"><h4>${esc(c)}: crédito nos próximos meses</h4>${[...new Set(fc.map(o=>o.mon))].sort().slice(0,6).map(m=>`<div><span>${mesN(m)}</span><b>${brl(fc.filter(o=>o.mon===m).reduce((t,o)=>t+o.v,0))}</b></div>`).join('')}<div><span>Total deste cartão</span><b class="neg">${brl(tv)}</b></div></div>`}).join('')+(cards.length>1?`<div class="brk"><div><span>Total de todos os cartões</span><b class="neg">${brl(futV)}</b></div></div>`:'')})()+`<div class="brk"><h4>Compras no crédito</h4><ul class="list">${[...new Map(fut.map(o=>[o.g,o])).values()].map(o=>{const ps=all('money').filter(x=>x.g===o.g),left=ps.filter(x=>x.mon>mon).length;return`<li class="task" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="t">${esc(o.t||'Compra')} · ${brl(o.total||o.v)}</div><div class="m">${ps.length>1?ps.length+'x · faltam '+left:'à vista'}${o.acc?' · '+esc(o.acc):''}</div></div><button class="ghost" style="min-height:40px;padding:0 12px" data-del="${esc(o.id)}">Cancelar compra</button></li>`}).join('')}</ul></div>`;
+ if(fut.length)$('tot').innerHTML+=(()=>{const SN='Cartão sem nome',cn=o=>o.acc||SN,cards=[...new Set(fut.map(cn))].sort((a,b)=>(a===SN)-(b===SN)||a.localeCompare(b,'pt-BR')),mesN=m=>new Date(m+'-15T12:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});return cards.map(c=>{const fc=fut.filter(o=>cn(o)===c),tv=fc.reduce((t,o)=>t+o.v,0);return`<div class="brk"><h4>${esc(c)}: crédito nos próximos meses</h4>${[...new Set(fc.map(o=>o.mon))].sort().slice(0,6).map(m=>`<div><span>${mesN(m)}</span><b>${brl(fc.filter(o=>o.mon===m).reduce((t,o)=>t+o.v,0))}</b></div>`).join('')}<div><span>Total deste cartão</span><b class="neg">${brl(tv)}</b></div></div>`}).join('')+(cards.length>1?`<div class="brk"><div><span>Total de todos os cartões</span><b class="neg">${brl(futV)}</b></div></div>`:'')})()+`<div class="brk"><h4>Compras no crédito</h4><ul class="list">${[...new Map(fut.map(o=>[o.g,o])).values()].map(o=>{const ps=all('money').filter(x=>x.g===o.g),left=ps.filter(x=>x.mon>mon).length;return`<li class="task" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="t">${esc(o.t||'Compra')} · ${brl(o.total||o.v)}</div><div class="m">${ps.length>1?ps.length+'x · faltam '+left:'à vista'}${o.acc?' · '+esc(o.acc):''}</div></div><button class="ghost" style="min-height:40px;padding:0 12px" data-del="${esc(o.id)}">Apagar</button></li>`}).join('')}</ul></div>`;
  $('tot').classList.toggle('hide',!ms.length&&!fut.length);
  const uniq=k=>[...new Set(all('money').map(o=>o[k]).filter(Boolean))];
  $('l-acc').innerHTML=[...new Set([...all('acct').map(a=>a.name),...uniq('acc')])].map(v=>`<option value="${esc(v)}"></option>`).join('');
  $('l-src').innerHTML=['Salário','Vendas','Freelance',...uniq('src')].filter((v,i,a)=>a.indexOf(v)===i).map(v=>`<option value="${esc(v)}"></option>`).join('');
  const bl=all('bill').map(b=>[b,billState(b)]).sort((a,b)=>(a[1].paid-b[1].paid)||a[1].due.localeCompare(b[1].due));
- $('bills').innerHTML=bl.length?bl.map(([b])=>billRow(b)).join(''):'<li class="empty">Nenhuma conta ainda. Toque em Adicionar conta.</li>';
+ $('bills').innerHTML=bl.length?bl.map(([b])=>billRow(b)).join(''):'<li class="empty">Nenhuma conta a pagar. Toque em Adicionar conta a pagar.</li>';
  const opn=bl.filter(([,s])=>!s.paid);$('bills-sum').textContent=opn.length?brl(opn.reduce((t,[b])=>t+b.v,0))+' em aberto':'';
  $('b-add').open=!bl.length||$('b-add').open;
  const soon=opn.filter(([,s])=>daysTo(s.due)<=3);
- $('today-bills').innerHTML=soon.map(([b,s])=>`<li class="task"><span class="hr" style="color:var(--terra)">conta</span><div><div class="t">${esc(b.t)} · ${brl(b.v)}</div><div class="m ${daysTo(s.due)<0?'late':''}">${whenTxt(s.due)}</div></div><button class="ghost" data-goto="dinheiro">Ver</button></li>`).join('');
- $('moves').innerHTML=ms.length?ms.map(o=>`<li class="task" style="grid-template-columns:minmax(0,1fr) auto auto"><div><div class="t ${o.dir==='in'?'pos':'neg'}">${o.dir==='in'?'+':'−'} ${brl(o.v)}</div><div class="m">${esc(o.area)}${o.t?' · '+esc(o.t):''}${o.pay?' · '+esc(o.pay):''}${o.parc?' '+esc(o.parc)+' (total '+brl(o.total)+')':''}${o.pay==='Crédito'&&o.g?' · fatura de '+new Date(o.mon+'-15T12:00').toLocaleDateString('pt-BR',{month:'long'}):''}${o.acc?(o.dir==='in'?' · na conta ':' · da conta ')+esc(o.acc):''}${o.src?' · fonte: '+esc(o.src):''} · ${o.day.slice(8)}/${o.day.slice(5,7)}</div></div><button class="ghost" style="min-height:40px;padding:0 12px" data-del="${esc(o.id)}" aria-label="Apagar lançamento de ${brl(o.v)}">${o.g?'Cancelar compra':'Apagar'}</button></li>`).join(''):'<li class="empty">Anote cada gasto na hora, com dois toques. No fim do mês, as contas já estão feitas.</li>';
+ $('today-bills').innerHTML=soon.map(([b,s])=>`<li class="task"><span class="hr" style="color:var(--terra);font:14px/1.3 Mulish,Arial,sans-serif!important">conta a<br>pagar</span><div><div class="t">${esc(b.t)} · ${brl(b.v)}</div><div class="m ${daysTo(s.due)<0?'late':''}">${whenTxt(s.due)}</div></div><button class="ghost" data-goto="dinheiro">Ver</button></li>`).join('');
+ $('moves').innerHTML=ms.length?ms.map(o=>`<li class="task" style="grid-template-columns:minmax(0,1fr) auto auto"><div><div class="t ${o.dir==='in'?'pos':'neg'}">${o.dir==='in'?'+':'−'} ${brl(o.v)}</div><div class="m">${esc(o.area)}${o.t?' · '+esc(o.t):''}${o.pay?' · '+esc(o.pay):''}${o.parc?' '+esc(o.parc)+' (total '+brl(o.total)+')':''}${o.pay==='Crédito'&&o.g?' · fatura de '+new Date(o.mon+'-15T12:00').toLocaleDateString('pt-BR',{month:'long'}):''}${o.acc?(o.dir==='in'?' · entrou em ':' · saiu de ')+esc(o.acc):''}${o.src?' · fonte: '+esc(o.src):''} · ${o.day.slice(8)}/${o.day.slice(5,7)}</div></div><button class="ghost" style="min-height:40px;padding:0 12px" data-del="${esc(o.id)}" aria-label="Apagar lançamento de ${brl(o.v)}">Apagar</button></li>`).join(''):'<li class="empty">Anote cada gasto na hora, com dois toques. No fim do mês, o total já está pronto.</li>';
  // calma
  const m=d.min||{};
  $('min').innerHTML=MIN.map((t,i)=>`<li class="task${m[i]?' done':''}" style="grid-template-columns:auto minmax(0,1fr)"><button class="chk" data-min="${i}" aria-label="Marcar"></button><div class="t">${t}</div></li>`).join('');
@@ -1404,7 +1418,7 @@ setInterval(()=>{if(!tick)render()},60000);
  $('rest').onclick=()=>{
   const t=$('cod').value.trim();if(!t){cm('A caixa está vazia. Primeiro copie os dados no outro aparelho e cole aqui.');return}
   let a;try{a=JSON.parse(decodeURIComponent(escape(atob(t))));if(!Array.isArray(a))throw 0}catch(e){cm('Faltou um pedaço dos seus dados. Copie a mensagem inteira e cole de novo.');return}
-  if(mode==='conta'){const n=a.filter(o=>o&&typeof o.id==='string'&&o.id&&!o.id.includes('/')&&typeof o.k==='string').map(o=>({...o,...items.get(o.id)})).filter(o=>!items.has(o.id)||Object.keys(o).length>Object.keys(items.get(o.id)).length);cm('Juntando à sua conta...');nuvem.gravarVarios(n).then(()=>{$('cod').value='';abrir(false);cm(n.length?'Pronto. '+n.length+(n.length==1?' anotação entrou':' anotações entraram')+' na sua conta.':'Tudo isso já estava na sua conta.')},()=>cm('Não consegui agora. Confira a internet e tente de novo.'));return}
+  if(mode==='conta'){const n=a.filter(o=>o&&typeof o.id==='string'&&o.id&&!o.id.includes('/')&&typeof o.k==='string').map(o=>({...o,...items.get(o.id)})).filter(o=>!items.has(o.id)||Object.keys(o).length>Object.keys(items.get(o.id)).length);cm('Juntando às suas anotações...');nuvem.gravarVarios(n).then(()=>{$('cod').value='';abrir(false);cm(n.length?'Pronto. '+n.length+(n.length==1?' anotação entrou':' anotações entraram')+'.':'Tudo isso já estava aqui.')},()=>cm('Não consegui agora. Confira a internet e tente de novo.'));return}
   if(items.size&&!confirm('Trocar o que está neste aparelho pelos dados que você colou?'))return;
   items.clear();a.forEach(o=>{if(o&&o.id)items.set(o.id,o)});saveLocal();render();$('cod').value='';abrir(false);cm('Pronto. Seus dados estão neste aparelho.');
  };
