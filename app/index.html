@@ -28,7 +28,7 @@ input,select,textarea{min-height:46px;border:1.5px solid var(--line);border-radi
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #convite[hidden],#pesq[hidden],#instalar[hidden],#instalar [hidden],#conta[hidden],#conta [hidden],#copia [hidden]{display:none!important}
 </style>
-<script defer src="nuvem-ec6e890c.js"></script>
+<script defer src="nuvem-f1805d06.js"></script>
 </head>
 <body>
 <style>
@@ -881,14 +881,14 @@ function ligarConta(){
    s.saiu.forEach(id=>{daConta.delete(id);items.delete(id)});
    estado=s.semRede?'Sem conexão. O que você anotar aparece nos outros aparelhos quando a internet voltar.':s.pendente?'Salvando...':'Salvo em todos os seus aparelhos.';
    if(s.mudou.length||s.saiu.length)render();else $('store').textContent=estado;
-   const primeira=!servidor&&!s.semRede;if(!s.semRede)servidor=true;senhaSinc();if(primeira&&nuvem.confirmou())senhaNova();if(primeira){mandaOrigem();if(avPronto)primeiraVez()}// internet lenta: a pergunta aparece quando a conta responde
+   const primeira=!servidor&&!s.semRede;if(!s.semRede)servidor=true;senhaSinc();if(primeira){if(nuvem.confirmou())senhaNova();gVoltou()}if(primeira){mandaOrigem();if(avPronto)primeiraVez()}// internet lenta: a pergunta aparece quando a conta responde
    if(!avPronto)preparaAviso(s.semRede?3000:400);
    // só depois da resposta do servidor: sobe o que falta e então apaga a cópia sem dono do aparelho
    if(!s.semRede&&!subindo){subindo=true;
     const l=[...levar.values()].map(o=>({...o,...daConta.get(o.id)})).filter(o=>!daConta.has(o.id)||Object.keys(o).length>Object.keys(daConta.get(o.id)).length);
     nuvem.gravarVarios(l).then(()=>{levar.clear();try{localStorage.removeItem(LS)}catch(e){}if(l.length)$('ct-msg').textContent='O que estava neste aparelho já aparece nos outros.'},e=>{subindo=false;falhou(e)})}
   },falhou);
- },(e,para)=>{if(para==='confirmar')naoConfirmou(e);else $('en-msg').textContent=ERRO[e.code]??'Não consegui entrar agora. Tente de novo.'});
+ },(e,para)=>{if(para==='confirmar')naoConfirmou(e);else if(para==='agenda'){gFalta();gErr=gDiz(e);show('agenda');render()}else $('en-msg').textContent=ERRO[e.code]??'Não consegui entrar agora. Tente de novo.'});
 }
 addEventListener('DOMContentLoaded',()=>{ligarConta();if(!nuvem||escolhida()==='sem')preparaAviso(600)});
 
@@ -1027,10 +1027,10 @@ $('ed-del').onclick=()=>{const o=items.get(edId);if(o)apaga('"'+o.t+'"',()=>{$('
 $('f-ed').onsubmit=e=>{e.preventDefault();const o=items.get(edId),t=$('ed-t').value.trim();if(!o||!t)return;$('edt').close();
  const n={...o,t,min:+$('ed-m').value,date:$('ed-d').value,pri:$('ed-p').checked?1:0},quer=!$('ed-gl').classList.contains('hide')&&$('ed-g').checked,muda=o.ge&&(!quer||n.t!==o.t||n.date!==o.date);
  if(muda)n.ge='';put(n);$('t-msg').textContent='';
- (async()=>{if(quer&&!n.ge)await gTarefas([n],m=>$('t-msg').textContent=m);if(muda)gTira(o)})()};
+ (async()=>{if(quer&&!n.ge)await gTarefas([n],m=>$('t-msg').textContent=m,muda?[o]:[]);if(muda)gTira(o)})()};
 // cria no Google Agenda um lembrete às 8h do dia; o Ritmo do Dia não mostra esses eventos para a tarefa não aparecer duas vezes
-async function gTarefas(l,diz){let n=0;l=l.filter(o=>noFuturo(o.date)&&!o.ge);if(!l.length)return;diz('Marcando no Google Agenda...');
- try{if(!gToken())await gConectar();
+async function gTarefas(l,diz,velhas=[]){let n=0;l=l.filter(o=>noFuturo(o.date)&&!o.ge);if(!l.length)return;diz('Marcando no Google Agenda...');
+ try{if(!gToken())await gConectar({k:'tarefas',ids:l.map(o=>o.id),tira:velhas.map(o=>o.ge).filter(Boolean)});
   for(const o of l){const timeZone=Intl.DateTimeFormat().resolvedOptions().timeZone;
    const ev=await gApi('calendars/primary/events',{},{summary:'Ritmo do Dia: '+o.t,start:{dateTime:o.date+'T08:00:00',timeZone},end:{dateTime:o.date+'T08:15:00',timeZone},transparency:'transparent',reminders:{useDefault:false,overrides:[{method:'popup',minutes:0}]}});
    if(items.has(o.id))put({...items.get(o.id),ge:ev.id});n++}
@@ -1058,7 +1058,7 @@ $('cr-no').onclick=()=>$('cron').close();$('cron').onclose=()=>{limpaHash();most
 $('cr-ok').onclick=async()=>{const velhas=[],novas=crNovas().map(({antes,...o})=>{const v=items.get(o.id);if(!v)return o;velhas.push(v);return{...v,t:o.t,ge:''}}),g=mode==='conta'&&$('cr-g').checked;$('cr-ok').classList.add('hide');$('cr-gl').classList.add('hide');$('cr-no').textContent='Fechar';
  novas.forEach(o=>items.set(o.id,o));saveLocal();render();if(mode==='conta')nuvem.gravarVarios(novas).catch(falhou);
  $('cr-m').textContent='Pronto. As tarefas estão em Hoje, em Próximos dias.';
- if(g)await gTarefas(novas.filter(o=>o.pri),m=>$('cr-m').textContent='Pronto. As tarefas estão em Hoje, em Próximos dias. '+m);velhas.forEach(gTira)};
+ if(g)await gTarefas(novas.filter(o=>o.pri),m=>$('cr-m').textContent='Pronto. As tarefas estão em Hoje, em Próximos dias. '+m,velhas);velhas.forEach(gTira)};
 function toggle(id){const o=items.get(id);if(!o)return;const was=o.rep==='w'?o.done===dayKey():!!o.done;put({...o,done:was?'':dayKey(),...(!was&&o.ge&&gToken()?{ge:''}:{})});addWin(was?-1:1);if(!was)gTira(o)}
 // "Trocar esta": vale só hoje; a tarefa vai para o fim da fila e a próxima ocupa o lugar
 const trocada=o=>o.troca&&dayKey(new Date(o.troca))===dayKey()?o.troca:0;
@@ -1347,8 +1347,7 @@ $('f-bill').onsubmit=async e=>{e.preventDefault();const t=$('b-t').value.trim(),
   const inp={summary:'Vence: '+t+' · '+brl(v),start:{date},end:{date:dayKey(nd)},reminders:{useDefault:false,overrides:[{method:'popup',minutes:900}]}};
   if(rp)inp.recurrence=[d>28?'RRULE:FREQ=MONTHLY;BYMONTHDAY=-1':'RRULE:FREQ=MONTHLY'];
   $('b-msg').textContent='Conta a pagar adicionada. Marcando no Google Agenda...';
-  try{if(!gToken())await gConectar();await gApi('calendars/primary/events',{},inp);put({...items.get(b.id)||b,g:true});$('b-msg').textContent='Conta a pagar adicionada e marcada no Google Agenda, com lembrete na véspera.'}
-  catch(x){$('b-msg').textContent='Conta a pagar adicionada no Ritmo do Dia, mas não consegui marcar no Google Agenda agora.'}
+  gConta(b.id,inp);
  }};
 
 /* ---------- agenda ---------- */
@@ -1357,7 +1356,7 @@ const occurs=(e,k)=>e.rep==='w'?k>=e.date&&diasDe(e).includes(diaSem(k)):e.date=
 // Google Agenda: a autorização dura cerca de uma hora; o que já foi lido fica guardado neste aparelho
 const GK='ritmo-gcal',gDays=new Map(),gMonths=new Map();let gErr='',gAt=0,gLigada=false,gTok=null;
 const gToken=()=>gTok&&gTok.ate>Date.now()?gTok.t:null;
-const gErroTxt={sair:'A autorização venceu. Toque em Atualizar agenda.',permissao:'Faltou permissão. Toque de novo e deixe marcadas as opções da agenda.',desligada:'O Google Agenda ainda não está liberado no Ritmo do Dia.',limite:'Muitas consultas seguidas. Tente daqui a pouco.','auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/user-mismatch':'Escolha a mesma conta Google com que você entrou no Ritmo do Dia.'};
+const gErroTxt={'ritmo/volta':'Não consegui conectar o Google Agenda agora. Toque de novo.',sair:'A autorização venceu. Toque em Atualizar agenda.',permissao:'Faltou permissão. Toque de novo e deixe marcadas as opções da agenda.',desligada:'O Google Agenda ainda não está liberado no Ritmo do Dia.',limite:'Muitas consultas seguidas. Tente daqui a pouco.','auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/user-mismatch':'Escolha a mesma conta Google com que você entrou no Ritmo do Dia.'};
 const gDiz=e=>gErroTxt[e&&e.code]??ERRO[e&&e.code]??'Não consegui abrir o Google Agenda agora. Recarregue a página e tente de novo.'+(e&&(e.code||e.message)?' ('+String(e.code||e.message).slice(0,80)+')':'');
 async function gApi(rota,q,corpo,metodo){
  const r=await fetch('https://www.googleapis.com/calendar/v3/'+rota+'?'+new URLSearchParams(q),{method:metodo||(corpo?'POST':'GET'),headers:{Authorization:'Bearer '+gToken(),...(corpo?{'Content-Type':'application/json'}:{})},body:corpo?JSON.stringify(corpo):undefined});
@@ -1365,11 +1364,21 @@ async function gApi(rota,q,corpo,metodo){
  let m='';try{m=JSON.stringify(await r.json())}catch(e){}
  if(r.status===401)gTok=null;
  throw{code:r.status===401?'sair':r.status===429||/rateLimit/i.test(m)?'limite':/accessNotConfigured|SERVICE_DISABLED/.test(m)?'desligada':r.status===403?'permissao':'falhou'}}
-async function gConectar(){gTok=await nuvem.agenda();gLigada=true;gGuarda()}
+// no iPhone a página vai ao Google e volta: o que faltava fazer fica anotado e continua na volta
+const GF='ritmo-gfazer';
+async function gConectar(fazer){try{localStorage.setItem(GF,JSON.stringify(fazer))}catch(e){}
+ try{gTok=await nuvem.agenda();gLigada=true;gGuarda()}finally{gFalta()}}
+function gFalta(){let f=null;try{f=JSON.parse(localStorage.getItem(GF));localStorage.removeItem(GF)}catch(e){}return f}
+function gVoltou(){const t=nuvem.agendaPronta();if(!t)return;gTok=t;gLigada=true;gGuarda();const f=gFalta()||{k:'ler'};
+ if(f.k==='tarefas'){show('hoje');gTarefas(f.ids.map(i=>items.get(i)).filter(Boolean),m=>$('t-msg').textContent=m).then(()=>(f.tira||[]).forEach(ge=>gTira({ge})))}
+ else if(f.k==='conta'){show('dinheiro');gConta(f.id,f.inp)}
+ else{show('agenda');gAtualiza()}}
+async function gConta(id,inp){try{if(!gToken())await gConectar({k:'conta',id,inp});await gApi('calendars/primary/events',{},inp);if(items.has(id))put({...items.get(id),g:true});$('b-msg').textContent='Conta a pagar adicionada e marcada no Google Agenda, com lembrete na véspera.'}
+ catch(x){$('b-msg').textContent='Conta a pagar adicionada no Ritmo do Dia, mas não consegui marcar no Google Agenda agora.'}}
 function gGuarda(){try{localStorage.setItem(GK,JSON.stringify({at:gAt,dias:[...gDays]}))}catch(e){}}
 function gAbre(){try{const g=JSON.parse(localStorage.getItem(GK));if(!g)return;gLigada=true;gAt=g.at;g.dias.forEach(([k,v])=>gDays.set(k,v))}catch(e){}}
 function gLimpa(){gTok=null;gLigada=false;gAt=0;gErr='';gDays.clear();gMonths.clear();gFeito={};try{localStorage.removeItem(LG);localStorage.removeItem(GK)}catch(e){}}
-async function gAtualiza(){gErr='';try{if(!gToken())await gConectar();gMonths.clear();const d=new Date();await Promise.all([loadG(d.getFullYear(),d.getMonth()),loadG(calY,calM)])}catch(e){gErr=gDiz(e)}render()}
+async function gAtualiza(){gErr='';try{if(!gToken())await gConectar({k:'ler'});gMonths.clear();const d=new Date();await Promise.all([loadG(d.getFullYear(),d.getMonth()),loadG(calY,calM)])}catch(e){gErr=gDiz(e)}render()}
 const billsOn=k=>all('bill').filter(b=>dueFor(b,k.slice(0,7))===k).map(b=>({id:'b'+b.id,t:'Vence: '+b.t+' · '+brl(b.v),h:'',bill:1,paid:!!(b.paid||{})[k.slice(0,7)]}));
 // num mês mais curto, o que é do dia 29, 30 ou 31 cai no último dia
 const fixosEm=k=>{const [y,m,d]=k.split('-').map(Number),u=lastDay(y,m);return all('fixo').filter(o=>o.dia&&Math.min(o.dia,u)===d).map(o=>({id:o.id,k:'fixo',t:o.t,h:'',mes:1}))};
