@@ -181,6 +181,9 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
 .dds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.dds button{padding:0;min-height:44px;font-size:14px;border-radius:2px;background:var(--card2);color:var(--ink);box-shadow:none}.dds button[aria-pressed=true]{background:var(--olive);color:var(--on)}
 #add .hide{display:none}
 .troca{background:none;box-shadow:none;border:0;padding:0;min-height:0;font-size:14px;font-weight:600;color:var(--mute);text-decoration:underline;text-underline-offset:3px;letter-spacing:0;text-transform:none;position:relative;margin-top:6px}.troca::before{content:"";position:absolute;inset:-8px -10px}
+.num4{font-size:30px!important;letter-spacing:.5em;text-align:center;width:100%}
+html.trancado main,html.trancado nav,html.trancado #entrada{visibility:hidden!important}html.trancado dialog:not(#tranca){visibility:hidden}html.trancado #tranca::backdrop{background:var(--bg)}
+#tr-m:not(:empty),#se-m:not(:empty){margin:12px 0 0;color:var(--ink)}
 .pri{color:var(--terra);font-weight:700}
 dialog.jan{border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px 20px;box-shadow:0 20px 50px -10px rgba(0,0,0,.45)}
 dialog.jan::backdrop{background:rgba(59,47,42,.55)}
@@ -214,6 +217,19 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  <label class="sens" for="ed-p">Prioridade máxima <input type="checkbox" class="sw" id="ed-p"></label>
  <label class="sens hide" id="ed-gl" for="ed-g">Avisar pelo Google Agenda às 8h do dia <input type="checkbox" class="sw" id="ed-g"></label>
  <div class="bts"><button class="primary">Salvar</button><button type="button" class="ghost" id="ed-can">Cancelar</button><button type="button" class="ghost" id="ed-del">Apagar</button></div></form></dialog>
+<dialog class="jan" id="tranca" aria-labelledby="tr-h"><form id="f-tr" autocomplete="off"><h2 id="tr-h">Digite sua senha</h2>
+ <p class="small" id="tr-x">São os 4 números que você criou para abrir o Ritmo do Dia.</p>
+ <input class="num4" id="tr-n" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Senha de 4 números" aria-describedby="tr-m">
+ <p class="small" id="tr-m" role="status"></p>
+ <div class="bts"><button type="button" class="ghost" id="tr-esq">Esqueci a senha</button></div></form></dialog>
+<dialog class="jan" id="senha" aria-labelledby="se-h"><form id="f-se" autocomplete="off"><h2 id="se-h">Criar senha</h2>
+ <p class="small" id="se-x">Escolha 4 números. O Ritmo do Dia vai pedir essa senha sempre que for aberto. Se você esquecer a senha, confirme sua conta Google e crie outra.</p>
+ <label class="cpo" for="se-1">Senha de 4 números<input class="num4" id="se-1" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required></label>
+ <label class="cpo" for="se-2">Digite a mesma senha de novo<input class="num4" id="se-2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required></label>
+ <p class="small" id="se-m" role="status"></p>
+ <div class="bts"><button class="primary">Salvar</button><button type="button" class="ghost" id="se-nao">Agora não</button></div></form></dialog>
+<dialog class="jan" id="origem" aria-labelledby="or-h"><h2 id="or-h" tabindex="-1" autofocus style="outline:none">Como você conheceu o Ritmo do Dia?</h2>
+ <div class="bts" id="or-l"></div><p class="small" style="margin:14px 0 0">Só usamos a resposta para saber onde divulgar.</p></dialog>
 <dialog class="jan" id="apg" aria-labelledby="ap-h"><h2 id="ap-h"></h2><p id="ap-t"></p>
  <div class="bts"><button class="primary" id="ap-sim">Apagar</button><button class="ghost" id="ap-nao">Não apagar</button></div></dialog>
 <dialog class="jan" id="cron" aria-labelledby="cr-h"><h2 id="cr-h">Colocar cronograma no Ritmo do Dia?</h2><p id="cr-t"></p>
@@ -344,6 +360,12 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
   <p class="small" id="ct-txt" style="margin:6px 0 0"></p>
   <div class="row" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start"><button class="primary" id="ct-entrar">Entrar com Google</button><button class="ghost" id="ct-sair" hidden>Sair</button></div>
   <p class="small" id="ct-msg" role="status" style="margin:8px 0 0;overflow-wrap:anywhere"></p>
+ </div>
+ <div class="card" id="cs" hidden style="margin-top:16px">
+  <h2 style="font-size:26px">Senha para abrir</h2>
+  <p class="small" id="cs-x" style="margin:6px 0 0"></p>
+  <label class="cpo hide" id="cs-tl" for="cs-t">Pedir a senha de novo depois de quanto tempo parado?<select id="cs-t"><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="30">30 minutos</option><option value="60">1 hora</option></select></label>
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="primary" id="cs-cria">Criar senha</button><button class="ghost" id="cs-tira" hidden>Apagar senha</button></div>
  </div>
  <div class="card" id="copia" style="margin-top:16px">
   <h2 style="font-size:26px" id="cop-t">Trocar de aparelho sem conta Google</h2>
@@ -810,7 +832,7 @@ function ligarConta(){
   convidado(p);
   telaConta(p);if(parar){parar();parar=null}
   if(p){escolha('conta');entrada(false)}else{escolha('');entrada(true)}
-  if(!p)gLimpa();
+  if(!p){gLimpa();gravaT(null);destranca()}
   if(!p){if(mode==='conta'){mode='local';items.clear();loadLocal();render()}return}
   mode='conta';levar=new Map(items);estado='Carregando suas anotações...';render();
   const daConta=new Map();let subindo=false;
@@ -819,6 +841,7 @@ function ligarConta(){
    s.saiu.forEach(id=>{daConta.delete(id);items.delete(id)});
    estado=s.semRede?'Sem conexão. O que você anotar aparece nos outros aparelhos quando a internet voltar.':s.pendente?'Salvando...':'Salvo em todos os seus aparelhos.';
    if(s.mudou.length||s.saiu.length)render();else $('store').textContent=estado;
+   const primeira=!servidor&&!s.semRede;if(!s.semRede)servidor=true;senhaSinc();if(primeira)mandaOrigem();
    if(!avPronto)preparaAviso(s.semRede?3000:400);
    // só depois da resposta do servidor: sobe o que falta e então apaga a cópia sem dono do aparelho
    if(!s.semRede&&!subindo){subindo=true;
@@ -830,6 +853,58 @@ function ligarConta(){
 addEventListener('DOMContentLoaded',()=>{ligarConta();if(!nuvem||escolhida()==='sem')preparaAviso(600)});
 
 loadLocal();
+
+/* ---------- senha para abrir ----------
+ Protege a tela de quem pega o aparelho com o app já ligado à conta. Guarda só um resumo da senha, na conta e neste aparelho. */
+const LT='ritmo-tranca',CSen='cfg-senha';let trancado=false,ultimo=Date.now(),servidor=false;
+const lerT=()=>{try{return JSON.parse(localStorage.getItem(LT))}catch(e){return null}};
+const gravaT=v=>{try{v?localStorage.setItem(LT,JSON.stringify(v)):localStorage.removeItem(LT)}catch(e){}};
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function resumo(n,sal){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(n),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(sal),iterations:210000},k,256))}
+function tranca(){if(trancado||!lerT())return;trancado=true;document.documentElement.classList.add('trancado');$('tr-n').value='';$('tr-m').textContent='';if(!$('tranca').open)$('tranca').showModal();$('tr-n').focus()}
+function destranca(){if(!trancado)return;trancado=false;ultimo=Date.now();document.documentElement.classList.remove('trancado');$('tranca').close();if(avPronto)abertura()}
+$('tranca').addEventListener('cancel',e=>e.preventDefault());$('tranca').onclose=()=>{if(trancado)$('tranca').showModal()};
+const marca=()=>{if(!trancado)ultimo=Date.now()};['pointerdown','keydown','input','scroll'].forEach(t=>addEventListener(t,marca,{capture:true,passive:true}));
+// com o timer de Foco ligado, a pessoa está usando o app mesmo sem tocar na tela
+function parado(){const t=lerT();if(!t||trancado)return;if(tick&&!document.hidden){ultimo=Date.now();return}if(Date.now()-ultimo>=(t.min||5)*6e4)tranca()}
+let conf=false;
+async function confereSenha(){const n=$('tr-n').value,t=lerT();if(conf||!/^\d{4}$/.test(n)||!t)return;
+ if(t.ate>Date.now()){$('tr-n').value='';$('tr-m').textContent='Espere '+Math.ceil((t.ate-Date.now())/1000)+' segundos e digite de novo.';return}
+ conf=true;const ok=await resumo(n,t.sal)===t.hash;conf=false;$('tr-n').value='';
+ if(ok){gravaT({...t,erros:0,ate:0});destranca();return}
+ const erros=(t.erros||0)+1,esp=erros%5?0:30*2**Math.min(erros/5-1,5);gravaT({...t,erros,ate:esp?Date.now()+esp*1e3:0});
+ $('tr-m').textContent=esp?'Foram '+erros+' senhas erradas. Espere '+esp+' segundos e digite de novo.':'Essa não é a sua senha. Digite de novo.';$('tr-n').focus()}
+$('tr-n').oninput=()=>{$('tr-n').value=$('tr-n').value.replace(/\D/g,'');confereSenha()};$('f-tr').onsubmit=e=>{e.preventDefault();confereSenha()};
+$('tr-esq').onclick=async()=>{if(!nuvem||mode!=='conta'){$('tr-m').textContent='Sem internet agora. Para criar uma senha nova, conecte à internet.';return}$('tr-m').textContent='Confirme sua conta Google na janela que vai abrir.';
+ try{await nuvem.confirmar();if(items.has(CSen))del(CSen);gravaT(null);destranca();if(!document.querySelector('dialog[open]'))abreSenha('Criar senha nova')}
+ catch(e){$('tr-m').textContent=e.code==='auth/user-mismatch'?'Escolha a mesma conta Google que você usa no Ritmo do Dia.':ERRO[e.code]||'Não consegui confirmar agora. Tente de novo.'}};
+let depoisSenha=null;
+function abreSenha(t,fn){depoisSenha=fn||null;$('f-se').reset();$('se-m').textContent='';$('se-h').textContent=t||'Criar senha';$('senha').showModal();$('se-1').focus()}
+['se-1','se-2'].forEach(i=>$(i).oninput=()=>{$('se-m').textContent='';$(i).value=$(i).value.replace(/\D/g,'')});
+$('senha').onclose=()=>{const f=depoisSenha;depoisSenha=null;if(f)f()};$('se-nao').onclick=()=>$('senha').close();
+$('f-se').onsubmit=async e=>{e.preventDefault();const a=$('se-1').value,b=$('se-2').value;
+ if(!/^\d{4}$/.test(a)){$('se-m').textContent='A senha precisa ter 4 números.';return}if(a!==b){$('se-m').textContent='As duas senhas estão diferentes. Digite a segunda de novo.';$('se-2').value='';$('se-2').focus();return}
+ const sal=hex(crypto.getRandomValues(new Uint8Array(16))),v={sal,hash:await resumo(a,sal),min:(items.get(CSen)||{}).min||5};put({id:CSen,k:'senha',...v});gravaT(v);$('senha').close()};
+$('cs-cria').onclick=()=>abreSenha(items.has(CSen)?'Mudar senha':'Criar senha');
+$('cs-tira').onclick=()=>apaga('a senha',()=>{del(CSen);gravaT(null)},'O app vai abrir sem pedir senha.');
+$('cs-t').onchange=()=>{const o=items.get(CSen);if(!o)return;const min=+$('cs-t').value;put({...o,min});gravaT({...lerT(),min})};
+function senhaTela(){const o=items.get(CSen);$('cs').hidden=mode!=='conta';$('cs-x').textContent=o?'A senha está ligada. O app pede a senha sempre que é aberto e depois de ficar parado.':'Crie uma senha de 4 números para outra pessoa não ver suas anotações se pegar seu aparelho.';
+ $('cs-cria').textContent=o?'Mudar senha':'Criar senha';$('cs-tira').hidden=!o;$('cs-tl').classList.toggle('hide',!o);if(o)$('cs-t').value=o.min||5}
+// a senha criada num aparelho passa a valer nos outros
+function senhaSinc(){const o=items.get(CSen),t=lerT();if(o){if(!t||t.hash!==o.hash||t.min!==o.min)gravaT({sal:o.sal,hash:o.hash,min:o.min})}else if(servidor&&t){gravaT(null);destranca()}}
+
+/* ---------- primeira vez: como conheceu e senha ---------- */
+const ORI=['TikTok','Instagram','WhatsApp','Uma pessoa me indicou','Pesquisa no Google','De outro jeito'];
+$('or-l').innerHTML=ORI.map(t=>`<button type="button" class="ghost" data-or="${t}">${t}</button>`).join('')+'<button type="button" class="ghost" data-or="">Prefiro não responder</button>';
+$('or-l').onclick=e=>{const b=e.target.closest('[data-or]');if(!b)return;put({id:'cfg-origem',k:'cfg',v:b.dataset.or,env:b.dataset.or?0:1,sen:0});mandaOrigem();$('origem').close()};
+$('origem').addEventListener('cancel',e=>e.preventDefault());$('origem').onclose=()=>abertura();
+function mandaOrigem(){const o=items.get('cfg-origem');if(o&&o.v&&!o.env&&nuvem)nuvem.origem(o.v).then(()=>{const n=items.get('cfg-origem');if(n)put({...n,env:1})},()=>{})}
+// devolve verdadeiro quando abriu uma janela; o aviso das tarefas vem depois
+function primeiraVez(){if(trancado||mode!=='conta'||!servidor||!$('entrada').hidden||document.querySelector('dialog[open]'))return false;
+ const o=items.get('cfg-origem');if(!o){$('origem').showModal();return true}
+ if(!o.sen){put({...o,sen:1});if(!items.has(CSen)){abreSenha('Quer criar uma senha?',abertura);return true}}
+ return false}
+function abertura(){if(!primeiraVez()){mostraAviso();abreCronograma()}}
 
 /* ---------- energia ---------- */
 const FIT={1:1,2:3,3:5};
@@ -890,16 +965,17 @@ const noFuturo=k=>!!k&&new Date(k+'T08:00')>new Date();
 const LV='ritmo-aviso';let avT=null,avPronto=false;
 const urgentes=()=>tarefas().filter(o=>o.pri&&!o.done&&(!o.date||o.date<=dayKey())).sort((a,b)=>(b.date||'9').localeCompare(a.date||'9')||a.at-b.at);
 function guardaAviso(ate){try{localStorage.setItem(LV,JSON.stringify({dia:dayKey(),ate}))}catch(e){}}
-function mostraAviso(){if(!avPronto||document.hidden||!$('entrada').hidden||document.querySelector('dialog[open]')||location.hash.startsWith('#cronograma=')||!urgentes().length)return;
+function mostraAviso(){if(trancado||!avPronto||document.hidden||!$('entrada').hidden||document.querySelector('dialog[open]')||location.hash.startsWith('#cronograma=')||!urgentes().length)return;
  let v={};try{v=JSON.parse(localStorage.getItem(LV))||{}}catch(e){}
  if(v.dia===dayKey()&&!(v.ate&&Date.now()>=v.ate))return;
  desenhaAviso();$('aviso').showModal();guardaAviso(0)}
 function desenhaAviso(){const l=urgentes();if(!l.length){$('aviso').close();return}
  $('av-l').innerHTML=l.map(o=>`<li class="task"><button class="chk" data-done="${esc(o.id)}" aria-label="Marcar ${esc(o.t)} como feita"></button><div><div class="t">${esc(o.t)}</div>${o.date&&o.date<dayKey()?`<div class="m">era para ${esc(diaTxt(o.date))}</div>`:''}</div></li>`).join('')}
-function preparaAviso(ms){clearTimeout(avT);avT=setTimeout(()=>{avPronto=true;mostraAviso();abreCronograma()},ms)}
+function preparaAviso(ms){clearTimeout(avT);avT=setTimeout(()=>{avPronto=true;abertura()},ms)}
 $('av-ok').onclick=()=>{$('aviso').close();show('hoje');$('today').scrollIntoView({block:'center'})};
 $('av-dep').onclick=()=>{guardaAviso(Date.now()+72e5);$('aviso').close()};
-setInterval(mostraAviso,60000);document.addEventListener('visibilitychange',mostraAviso);
+setInterval(()=>{parado();mostraAviso()},15000);document.addEventListener('visibilitychange',()=>{parado();mostraAviso()});
+if(escolhida()==='conta')tranca();
 
 /* ---------- editar tarefa ---------- */
 let edId=null;
@@ -1438,7 +1514,7 @@ function render(){renderWeek();
  // calma
  const m=d.min||{};
  $('min').innerHTML=MIN.map((t,i)=>`<li class="task${m[i]?' done':''}" style="grid-template-columns:auto minmax(0,1fr)"><button class="chk" data-min="${i}" aria-label="Marcar"></button><div class="t">${t}</div></li>`).join('');
- renderCal();
+ senhaTela();renderCal();
  renderFin();renderVerse();renderStudy();renderShop();renderCharts();
  $('store').textContent=mode==='conta'?estado:'Salvo só neste aparelho. Para ver em outros, entre com Google em Mais.';
 }
@@ -1466,7 +1542,7 @@ setInterval(()=>{if(!tick)render()},60000);
 }
 /* ---------- cópia dos dados ---------- */
 {
- const enc=()=>btoa(unescape(encodeURIComponent(JSON.stringify([...items.values()]))));
+ const enc=()=>btoa(unescape(encodeURIComponent(JSON.stringify([...items.values()].filter(o=>o.k!=='senha'&&o.k!=='cfg')))));
  const cm=t=>$('cmsg').textContent=t;
  const abrir=v=>{$('colar').hidden=!v;$('trazer').setAttribute('aria-expanded',v)};
  textoCopia(false);
