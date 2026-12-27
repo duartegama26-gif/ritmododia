@@ -77,6 +77,7 @@ document.addEventListener('DOMContentLoaded',()=>{if(!escolhida())entrada(true)}
  </defs>
 </svg>
 <main class="wrap">
+<button class="euv" id="eu" data-goto="conta"><span class="av" id="eu-av"></span>Minha conta</button>
 
 <style>
 .hero{text-align:center;padding:22px 8px 26px}
@@ -184,6 +185,12 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
 .num4{font-size:30px!important;letter-spacing:.5em;text-align:center;width:100%}
 html.trancado main,html.trancado nav,html.trancado #entrada{visibility:hidden!important}html.trancado dialog:not(#tranca){visibility:hidden}html.trancado #tranca::backdrop{background:var(--bg)}
 #tr-m:not(:empty),#se-m:not(:empty){margin:12px 0 0;color:var(--ink)}
+.wrap{position:relative}.euv{position:absolute;z-index:2;top:12px;right:max(14px,env(safe-area-inset-right,0px));min-height:0;padding:2px;background:none!important;border:0!important;box-shadow:none!important;color:var(--ink);font-size:12px;font-weight:400;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:4px}
+.av{width:44px;height:44px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--olive);color:var(--on);font:600 20px/1 Mulish,Arial,sans-serif}.av img{width:100%;height:100%;object-fit:cover;display:block}.av svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+.euv[aria-current] .av{outline:2px solid var(--car);outline-offset:2px}
+.eu{display:flex;align-items:center;gap:14px}.eu .av{width:84px;height:84px;font-size:36px}.eu b{display:block;font-size:20px}.eu div{min-width:0}.eu div span{color:var(--mute);font-size:15px;overflow-wrap:anywhere}
+#ct-foto[hidden],.eu[hidden]{display:none!important}.pol a{display:flex;align-items:center;min-height:48px;color:var(--ink);text-underline-offset:4px}.pol a+a{border-top:1px solid var(--line)}.pol{margin:6px 0 0}
+#v-mais>.cap,#v-conta>.cap{padding-right:92px!important;min-height:66px;align-items:center}
 .pri{color:var(--terra);font-weight:700}
 dialog.jan{border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px 20px;box-shadow:0 20px 50px -10px rgba(0,0,0,.45)}
 dialog.jan::backdrop{background:rgba(59,47,42,.55)}
@@ -346,6 +353,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
   <button data-goto="compras"><i><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></i><b>Compras</b><span>Listas para o comércio</span></button>
   <button data-goto="despejo"><i><svg viewBox="0 0 24 24"><path d="M5 4h14v12H9l-4 4z"/></svg></i><b>Anotar ideias</b><span>Tire as ideias da cabeça</span></button>
   <button data-goto="calma"><i><svg viewBox="0 0 24 24"><path d="M3 15c3-3 6 3 9 0s6 3 9 0M3 10c3-3 6 3 9 0s6 3 9 0"/></svg></i><b>Calma</b><span>Respirar e o mínimo do dia</span></button>
+  <button id="ajuda" style="grid-column:1/-1"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></i><b>Como usar</b><span>Vídeos curtos, um para cada assunto</span></button>
  </div>
  <div class="card" id="instalar" hidden style="margin-top:16px">
   <h2 style="font-size:26px">Ícone na tela do aparelho</h2>
@@ -354,18 +362,6 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
   <p class="small" id="icios" hidden style="margin:8px 0 0">No iPhone ou iPad, abra esta página no Safari, toque em Compartilhar e escolha "Adicionar à Tela de Início". Depois, abra pelo ícone e entre com a mesma conta Google para ver suas anotações.</p>
   <p class="small" id="icpc" hidden style="margin:8px 0 0">No computador, abra esta página no Chrome ou no Edge e clique em "Instalar", no fim da barra de endereço.</p>
   <button class="primary" id="icsim" hidden style="margin-top:12px">Adicionar ícone</button>
- </div>
- <div class="card" id="conta" hidden style="margin-top:16px">
-  <h2 style="font-size:26px">Usar em todos os aparelhos</h2>
-  <p class="small" id="ct-txt" style="margin:6px 0 0"></p>
-  <div class="row" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start"><button class="primary" id="ct-entrar">Entrar com Google</button><button class="ghost" id="ct-sair" hidden>Sair</button></div>
-  <p class="small" id="ct-msg" role="status" style="margin:8px 0 0;overflow-wrap:anywhere"></p>
- </div>
- <div class="card" id="cs" hidden style="margin-top:16px">
-  <h2 style="font-size:26px">Senha para abrir</h2>
-  <p class="small" id="cs-x" style="margin:6px 0 0"></p>
-  <label class="cpo hide" id="cs-tl" for="cs-t">Pedir a senha de novo depois de quanto tempo parado?<select id="cs-t"><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="30">30 minutos</option><option value="60">1 hora</option></select></label>
-  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="primary" id="cs-cria">Criar senha</button><button class="ghost" id="cs-tira" hidden>Apagar senha</button></div>
  </div>
  <div class="card" id="copia" style="margin-top:16px">
   <h2 style="font-size:26px" id="cop-t">Trocar de aparelho sem conta Google</h2>
@@ -378,7 +374,32 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
   </div>
   <p class="small" id="cmsg" role="status" style="margin-top:8px"></p>
  </div>
- <p class="legal"><a href="../">Sobre</a> · <a href="../privacidade/">Privacidade</a> · <a href="../termos/">Termos de uso</a></p>
+</section>
+
+<section class="view hide" id="v-conta">
+ <div class="cap" style="padding:4px 4px 0"><h2>Minha conta</h2></div>
+ <div class="card" id="conta" hidden>
+  <div class="eu" id="ct-eu" hidden><span class="av" id="ct-av"></span><div><b id="ct-nome"></b><span id="ct-mail"></span></div></div>
+  <div id="ct-foto" hidden style="margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="ft-pede">Colocar foto</button><button class="ghost" id="ft-tira" hidden>Apagar foto</button><input type="file" id="ft-arq" accept="image/*" hidden></div>
+  <p class="small" id="ct-txt" style="margin:14px 0 0"></p>
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="primary" id="ct-entrar">Entrar com Google</button><button class="ghost" id="ct-sair" hidden>Sair</button></div>
+  <p class="small" id="ct-msg" role="status" style="margin:8px 0 0;overflow-wrap:anywhere"></p>
+ </div>
+ <div class="card" id="plano" hidden style="margin-top:16px">
+  <h2 style="font-size:26px">Seu plano</h2>
+  <p id="pl-n" style="margin:8px 0 0;font-weight:600"></p>
+  <p class="small" id="pl-x" style="margin:6px 0 0"></p>
+ </div>
+ <div class="card" id="cs" hidden style="margin-top:16px">
+  <h2 style="font-size:26px">Senha para abrir</h2>
+  <p class="small" id="cs-x" style="margin:6px 0 0"></p>
+  <label class="cpo hide" id="cs-tl" for="cs-t">Pedir a senha de novo depois de quanto tempo parado?<select id="cs-t"><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="30">30 minutos</option><option value="60">1 hora</option></select></label>
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="primary" id="cs-cria">Criar senha</button><button class="ghost" id="cs-tira" hidden>Apagar senha</button></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h2 style="font-size:26px">Políticas e informações</h2>
+  <p class="pol"><a href="../privacidade/">Política de privacidade</a><a href="../termos/">Termos de uso</a><a href="../">Sobre o Ritmo do Dia</a></p>
+ </div>
 </section>
 
 <section class="view hide" id="v-foco">
@@ -797,11 +818,30 @@ let nuvem=null,parar=null,levar=new Map();// levar: o que estava no aparelho e a
 function falhou(e){estado=e&&e.code==='resource-exhausted'?'O limite de hoje acabou. O que você anotar sobe sozinho depois.':'Não consegui salvar nos outros aparelhos. Em Mais, toque em Copiar meus dados, guarde e abra o Ritmo do Dia de novo.';$('store').textContent=estado}
 const ERRO={'auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/popup-blocked':'O navegador bloqueou a janela do Google. Libere as janelas para este site e toque de novo.','auth/network-request-failed':'Sem internet agora. Tente de novo quando voltar.'};
 function telaConta(p){
- $('conta').hidden=false;$('ct-entrar').hidden=!!p;$('ct-sair').hidden=!p;
- $('ct-txt').textContent=p?'Você entrou como '+(p.email||p.nome)+'. O que você anota aparece em qualquer aparelho em que você entrar com essa conta Google.':'Entre com sua conta Google para ver as mesmas anotações no celular, no tablet e no computador. O que já está neste aparelho vai junto. Sem entrar, tudo continua só aqui.';
+ pessoa=p;$('conta').hidden=false;$('ct-entrar').hidden=!!p;$('ct-sair').hidden=!p;$('ct-eu').hidden=!p;$('ct-foto').hidden=!p;$('plano').hidden=!p;
+ if(p){$('ct-nome').textContent=p.nome||'Sua conta';$('ct-mail').textContent=p.email}
+ $('ct-txt').textContent=p?'O que você anota aparece em qualquer aparelho em que você entrar com esta conta Google.':'Entre com sua conta Google para ver as mesmas anotações no celular, no tablet e no computador. O que já está neste aparelho vai junto. Sem entrar, tudo continua só aqui.';
  $('cop-t').textContent=p?'Cópia de segurança (opcional)':'Trocar de aparelho sem conta Google';
- textoCopia(p)}
-function textoCopia(p){$('cop-txt').textContent=p?'Suas anotações já aparecem em todos os aparelhos em que você entrar com a sua conta Google. Você não precisa fazer nada. Se quiser uma cópia extra, toque em Copiar meus dados e cole numa mensagem para você.':'O jeito mais fácil é entrar com o Google, no cartão acima: tudo aparece sozinho no outro aparelho. Se preferir sem conta Google, copie seus dados neste aparelho e cole no outro.'}
+ textoCopia(p);fotoTela();if(p)telaPlano()}
+/* ---------- minha conta: foto e plano ---------- */
+let pessoa=null;const CFoto='cfg-foto';
+function fotoTela(){const o=items.get(CFoto),v=o&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(o.v)?o.v:'',n=pessoa&&(pessoa.nome||pessoa.email).trim();
+ ['eu-av','ct-av'].forEach(i=>{const e=$(i);if(e.dataset.v===(v||n||''))return;e.dataset.v=v||n||'';e.replaceChildren();
+  if(v){const m=new Image();m.alt='';m.src=v;e.append(m)}else if(n)e.textContent=[...n][0].toUpperCase();
+  else e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>'});
+ $('ft-pede').textContent=v?'Trocar foto':'Colocar foto';$('ft-tira').hidden=!v}
+$('ft-pede').onclick=()=>$('ft-arq').click();
+$('ft-tira').onclick=()=>apaga('a foto',()=>del(CFoto),'No lugar aparece a primeira letra do seu nome.');
+// a foto vira um quadrado pequeno antes de ser guardada; local e data da foto original não vão junto
+$('ft-arq').onchange=async()=>{const f=$('ft-arq').files[0];$('ft-arq').value='';if(!f)return;$('ct-msg').textContent='';const u=URL.createObjectURL(f);
+ try{const m=new Image();m.src=u;await m.decode();const l=Math.min(m.naturalWidth,m.naturalHeight),c=document.createElement('canvas');c.width=c.height=256;
+  c.getContext('2d').drawImage(m,(m.naturalWidth-l)/2,(m.naturalHeight-l)/2,l,l,0,0,256,256);put({id:CFoto,k:'cfg',v:c.toDataURL('image/jpeg',.82)})}
+ catch(e){$('ct-msg').textContent='Não consegui abrir esse arquivo. Escolha uma foto.'}finally{URL.revokeObjectURL(u)}};
+// até as vendas abrirem, o plano é o teste; depois vem de assinaturas/<uid>
+async function telaPlano(){const t=(n,x)=>{$('pl-n').textContent=n;$('pl-x').textContent=x};
+ if(!$('pl-n').textContent)t('Teste com convidados','Você não paga nada durante o teste. As vendas abrem em 16 de fevereiro de 2027. Quando você escolher um plano, ele aparece aqui.');
+ try{const f=await nuvem.teste.ler();if(f&&f.presente)t('1 ano grátis','Você ganhou 1 ano grátis por participar do teste. O ano começa a contar em 16 de fevereiro de 2027.')}catch(e){}}
+function textoCopia(p){$('cop-txt').textContent=p?'Suas anotações já aparecem em todos os aparelhos em que você entrar com a sua conta Google. Você não precisa fazer nada. Se quiser uma cópia extra, toque em Copiar meus dados e cole numa mensagem para você.':'O jeito mais fácil é entrar com o Google, em Minha conta: tudo aparece sozinho no outro aparelho. Se preferir sem conta Google, copie seus dados neste aparelho e cole no outro.'}
 // durante o teste, só entra quem está na lista de convidados; o aparelho lembra a liberação para abrir sem internet
 const LC='ritmo-convite';
 async function podeEntrar(p){let ok=false;const lembra=v=>{try{v?localStorage.setItem(LC,v):localStorage.removeItem(LC)}catch(e){}};
@@ -841,7 +881,7 @@ function ligarConta(){
    s.saiu.forEach(id=>{daConta.delete(id);items.delete(id)});
    estado=s.semRede?'Sem conexão. O que você anotar aparece nos outros aparelhos quando a internet voltar.':s.pendente?'Salvando...':'Salvo em todos os seus aparelhos.';
    if(s.mudou.length||s.saiu.length)render();else $('store').textContent=estado;
-   const primeira=!servidor&&!s.semRede;if(!s.semRede)servidor=true;senhaSinc();if(primeira)mandaOrigem();
+   const primeira=!servidor&&!s.semRede;if(!s.semRede)servidor=true;senhaSinc();if(primeira){mandaOrigem();if(avPronto)primeiraVez()}// internet lenta: a pergunta aparece quando a conta responde
    if(!avPronto)preparaAviso(s.semRede?3000:400);
    // só depois da resposta do servidor: sobe o que falta e então apaga a cópia sem dono do aparelho
    if(!s.semRede&&!subindo){subindo=true;
@@ -1399,8 +1439,10 @@ function renderCal(){
 /* ---------- telas ---------- */
 function show(v){document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
  const nv=['foco','despejo','calma','compras'].includes(v)?'mais':v;document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.v===nv)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ $('eu').classList.toggle('hide',!['hoje','mais','conta'].includes(v));v==='conta'?$('eu').setAttribute('aria-current','page'):$('eu').removeAttribute('aria-current');
  document.getElementById('hero').classList.toggle('hide',v!=='hoje');document.querySelector('.energy').classList.toggle('hide',v!=='hoje');$('verse').classList.toggle('hide',v!=='hoje');$('convite').classList.toggle('hide',v!=='hoje');window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+$('ajuda').onclick=()=>{location.href='../como-usar/'};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)show(g.dataset.goto)});
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-done],[data-del],[data-focus],[data-step],[data-sdel],[data-mk],[data-min],[data-ed],[data-troca],[data-ev],[data-cc]');if(!t)return;
@@ -1514,9 +1556,9 @@ function render(){renderWeek();
  // calma
  const m=d.min||{};
  $('min').innerHTML=MIN.map((t,i)=>`<li class="task${m[i]?' done':''}" style="grid-template-columns:auto minmax(0,1fr)"><button class="chk" data-min="${i}" aria-label="Marcar"></button><div class="t">${t}</div></li>`).join('');
- senhaTela();renderCal();
+ senhaTela();fotoTela();renderCal();
  renderFin();renderVerse();renderStudy();renderShop();renderCharts();
- $('store').textContent=mode==='conta'?estado:'Salvo só neste aparelho. Para ver em outros, entre com Google em Mais.';
+ $('store').textContent=mode==='conta'?estado:'Salvo só neste aparelho. Para ver em outros, entre com Google em Minha conta.';
 }
 render();
 setInterval(()=>{if(!tick)render()},60000);
