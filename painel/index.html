@@ -48,15 +48,17 @@ const $=i=>document.getElementById(i);
 const S='https://ritmododia.com.br/';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const MS=[
- ['pedir','Antes do convite: pedir o e-mail','2026-12-28',`Oi! Vou abrir o teste do Ritmo do Dia, um organizador diário que eu criei, para poucas pessoas, de 4 a 17 de janeiro. É grátis, e queria você no grupo. Se topar, me mande o seu e-mail do Google (Gmail), porque a entrada é só para quem está na lista.`],
- ['convite','Convite',D.ini,`Oi! Estou testando o Ritmo do Dia, um organizador diário que eu criei, e queria a sua ajuda por duas semanas, de 4 a 17 de janeiro. É grátis.
-
-Faça a inscrição neste link, no Chrome (Android ou computador) ou no Safari (iPhone). Leva um minuto, e a página explica o resto. Entre com o mesmo e-mail que você me passou, porque só ele está liberado:
+ ['pedir','Antes de liberar: pedir o e-mail','2026-12-27',`Oi! Estou testando o Ritmo do Dia, um organizador diário que eu criei, com poucas pessoas. É grátis, e queria você no grupo. Se topar, me mande o seu e-mail do Google (Gmail), porque a entrada é só para quem está na lista. Assim que você me mandar, eu libero o seu acesso e te envio o link.`],
+ ['convite','Link de acesso: envie depois de incluir o e-mail na lista','2026-12-27',`Pronto, seu acesso ao Ritmo do Dia está liberado! Faça a inscrição neste link, com o mesmo e-mail que você me mandou:
 ${S}teste/
 
-Use do seu jeito. Se algo der errado ou ficar confuso, me mande um print e diga qual é o seu aparelho.
+No iPhone, abra pelo Safari. No Android ou no computador, abra pelo Chrome.
 
-Quem usar o Ritmo do Dia nesse período e responder às duas rodadas de perguntas ganha 1 ano de assinatura grátis, contado a partir do dia em que o app começar a ser vendido. Você não precisa cadastrar cartão, e nada será cobrado sem a sua autorização.
+Você já pode usar a partir de hoje. As perguntas abrem em 10 e em 17 de janeiro, e o próprio app avisa. Para ganhar o ano grátis, use entre 4 e 17 de janeiro e responda às duas rodadas. Você não precisa cadastrar cartão.
+
+Eu ainda estou melhorando o app, então alguma tela pode mudar até lá. Se algo der errado ou ficar confuso, me mande um print e diga qual é o seu aparelho.
+
+Se tiver dúvida, os vídeos curtos estão em Mais, no botão "Como usar".
 
 Como eu administro o sistema, tenho acesso técnico ao banco de dados, mas não vou abrir as anotações de ninguém sem pedir. Se preferir, use valores inventados em Dinheiro.`],
  ['d3','Terceiro dia: conferir a entrada','2027-01-06',`Oi, pessoal! Todo mundo conseguiu entrar no Ritmo do Dia e colocar o ícone na tela? Se alguém travou, me mande um print e diga qual é o aparelho.
@@ -79,7 +81,7 @@ let L=[];
 function mensagens(){const h=hoje();const vez=[...MS].reverse().find(m=>m[2]<=h)||MS[0];
  $('msgs').replaceChildren(...MS.map(m=>{const d=el('details','m'),s=el('summary',null,m[1]+' ('+m[2].slice(8)+'/'+m[2].slice(5,7)+')');if(m===vez)d.open=true;d.append(s,el('pre',null,m[3]),acoes(m[3]));return d}))}
 function agora(){const h=hoje(),n=L.length,f1=L.filter(p=>!p.r1).map(p=>p.nome),f2=L.filter(p=>!p.r2).map(p=>p.nome);
- return h<D.ini?'O teste começa na segunda, 4 de janeiro. Inclua os e-mails na lista de convidados e envie o convite. '+(n?'Já há '+n+(n>1?' pessoas inscritas.':' pessoa inscrita.'):'Ninguém se inscreveu ainda.')
+ return h<D.ini?'As entradas já estão abertas, e o teste conta a partir de segunda, 4 de janeiro. Inclua o e-mail na lista de convidados e depois envie a mensagem com o link. '+(n?'Já há '+n+(n>1?' pessoas inscritas.':' pessoa inscrita.'):'Ninguém se inscreveu ainda.')
  :h<D.r1?'Primeira semana em andamento. As perguntas abrem no domingo, 10.'
  :h<D.r2?(f1.length?'Falta responder às perguntas da primeira semana: '+f1.join(', ')+'.':'Todos responderam à primeira rodada. A próxima abre no domingo, 17.')
  :h<=D.limite?(f2.length?'Falta responder às perguntas finais: '+f2.join(', ')+'.':'Todos responderam. Confira quem ganhou o ano grátis.')
