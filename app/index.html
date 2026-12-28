@@ -338,7 +338,25 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  </div>
 </section>
 
+<section class="view hide" id="v-treinos">
+ <div class="card">
+  <div class="cap"><h2>Treinos</h2><span class="small" id="treino-sum"></span></div>
+  <div class="trd" id="treino-dias" role="group" aria-label="Dia do treino"></div>
+  <div class="cap" style="margin:16px 0 4px"><h3 id="treino-h" style="overflow-wrap:anywhere;min-width:0"></h3><button class="x" id="treino-nome" style="flex:none"></button></div>
+  <ul class="list" id="treino-l"></ul>
+  <form class="add" id="f-treino" style="grid-template-columns:minmax(0,1fr);margin:12px 0 0"><input id="treino-t" placeholder="Qual exercício?" maxlength="120" autocomplete="off" aria-label="Exercício"><button class="primary full">Adicionar</button></form>
+  <p class="small" style="margin:12px 0 0">Toque no círculo quando fizer o exercício. Toda segunda-feira, os círculos voltam vazios.</p>
+ </div>
+</section>
+<dialog class="jan" id="treinoj" aria-labelledby="treinoj-h"><form id="f-treinoj"><h2 id="treinoj-h"></h2>
+ <label class="cpo" for="treinoj-t"><span id="treinoj-r"></span><input id="treinoj-t" maxlength="120" autocomplete="off"></label>
+ <div class="bts"><button class="primary">Salvar</button><button type="button" class="ghost" id="treinoj-can">Cancelar</button></div></form></dialog>
+
 <style>
+.trd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.trd button{background:var(--card2);color:var(--ink);min-height:44px;padding:0;font-size:14px;font-weight:700;border-radius:2px;box-shadow:none;min-width:0;letter-spacing:0;text-transform:none}
+.trd button[aria-pressed=true]{background:var(--olive);color:var(--on)}
+@media(max-width:350px){.trd{gap:2px}.trd button{font-size:12.5px}}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tiles button{background:var(--card);border-radius:24px;min-height:120px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:16px;text-align:left;box-shadow:0 10px 24px -12px var(--sh),inset 0 1px 0 var(--hi);color:var(--ink)}
 .tiles i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--card2);color:var(--olive)}
@@ -353,6 +371,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
   <button data-goto="compras"><i><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></i><b>Compras</b><span>Listas para o comércio</span></button>
   <button data-goto="despejo"><i><svg viewBox="0 0 24 24"><path d="M5 4h14v12H9l-4 4z"/></svg></i><b>Anotar ideias</b><span>Tire as ideias da cabeça</span></button>
   <button data-goto="calma"><i><svg viewBox="0 0 24 24"><path d="M3 15c3-3 6 3 9 0s6 3 9 0M3 10c3-3 6 3 9 0s6 3 9 0"/></svg></i><b>Calma</b><span>Respirar e o mínimo do dia</span></button>
+  <button data-goto="treinos" style="grid-column:1/-1"><i><svg viewBox="0 0 24 24"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/></svg></i><b>Treinos</b><span>Seus exercícios em cada dia da semana</span></button>
   <button id="ajuda" style="grid-column:1/-1"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></i><b>Como usar</b><span>Vídeos curtos, um para cada assunto</span></button>
  </div>
  <div class="card" id="instalar" hidden style="margin-top:16px">
@@ -1296,6 +1315,26 @@ function renderShop(){
  $('s-items').innerHTML=its.length?its.map(i=>`<li class="item${i.done?' done':''} task" style="grid-template-columns:auto minmax(0,1fr) auto"><button class="chk" data-ci2="${esc(i.id)}" aria-label="${i.done?'Comprado':'Falta comprar'}: ${esc(i.t)}"></button><div><div class="t">${esc(i.t)}</div>${i.q?`<div class="m">${esc(i.q)}</div>`:''}</div><button class="x" data-del="${esc(i.id)}" aria-label="Apagar ${esc(i.t)}">Apagar</button></li>`).join(''):`<li class="empty">${ls.length?'Lista vazia. Escreva acima o que vai comprar.':'Escreva acima o primeiro item. Ele entra numa lista Mercado.'}</li>`;
 }
 
+/* ---------- treinos ---------- */
+// tdia: nome do treino de cada dia; trex: exercício. sem guarda a segunda-feira da semana em que foi feito, por isso o círculo volta vazio sozinho
+const TREDIA=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+let trDx=new Date().getDay(),trEx=null;
+const trSemx=()=>{const n=new Date();return dayKey(new Date(n.getFullYear(),n.getMonth(),n.getDate()-(n.getDay()+6)%7))};
+$('treino-dias').onclick=e=>{const b=e.target.closest('[data-trd]');if(b){trDx=+b.dataset.trd;renderTreinos()}};
+$('f-treino').onsubmit=e=>{e.preventDefault();const t=$('treino-t').value.trim();if(!t)return;put({id:'trex-'+uid(),k:'trex',d:trDx,t,sem:'',at:Date.now()});$('treino-t').value='';$('treino-t').focus()};
+function trAbrex(o){trEx=o||null;$('treinoj-h').textContent=o?'Mudar exercício':'Nome do treino';$('treinoj-r').textContent=o?'Exercício':TREDIA[trDx];$('treinoj-t').placeholder=o?'':'Ex.: Costas e bíceps';$('treinoj-t').value=o?o.t:(items.get('tdia-'+trDx)||{}).t||'';$('treinoj').showModal()}
+$('treino-nome').onclick=()=>trAbrex();$('treinoj-can').onclick=()=>$('treinoj').close();
+$('treino-l').onclick=e=>{const b=e.target.closest('[data-trc],[data-tre]'),o=b&&items.get(b.dataset.trc||b.dataset.tre);if(!o)return;if(b.dataset.tre)trAbrex(o);else put({...o,sem:o.sem===trSemx()?'':trSemx()})};
+$('f-treinoj').onsubmit=e=>{e.preventDefault();const t=$('treinoj-t').value.trim();
+ if(trEx){const o=items.get(trEx.id);if(!t)return;if(o)put({...o,t})}
+ else{const id='tdia-'+trDx;if(t)put({id,k:'tdia',d:trDx,t});else if(items.get(id))del(id)}
+ $('treinoj').close()};
+function renderTreinos(){const s=trSemx(),l=all('trex').filter(o=>o.d===trDx).sort((a,b)=>a.at-b.at),n=l.filter(o=>o.sem===s).length,nm=(items.get('tdia-'+trDx)||{}).t;
+ $('treino-dias').innerHTML=WO.map(d=>`<button data-trd="${d}" aria-pressed="${d===trDx}" aria-label="${TREDIA[d]}">${WD[d]}</button>`).join('');
+ $('treino-h').textContent=TREDIA[trDx]+(nm?': '+nm:'');$('treino-nome').textContent=nm?'Mudar nome':'Dar nome ao treino';
+ $('treino-sum').textContent=l.length?n+' de '+l.length+(l.length===1?' feito':' feitos'):'';
+ $('treino-l').innerHTML=l.map(o=>`<li class="task${o.sem===s?' done':''}"><button class="chk" data-trc="${esc(o.id)}" aria-pressed="${o.sem===s}" aria-label="Marcar ${esc(o.t)} como feito"></button><div><button class="t tt" data-tre="${esc(o.id)}" aria-label="Mudar ${esc(o.t)}">${esc(o.t)}</button></div><button class="x" data-del="${esc(o.id)}" aria-label="Apagar ${esc(o.t)}">Apagar</button></li>`).join('')||'<li class="empty">Nenhum exercício neste dia. Escreva abaixo o primeiro.</li>'}
+
 /* ---------- gráficos ---------- */
 let gMon=monthKey();
 $('g-prev').onclick=()=>{gMon=addMon(gMon,-1);render()};$('g-next').onclick=()=>{gMon=addMon(gMon,1);render()};
@@ -1448,12 +1487,12 @@ function renderCal(){
 
 /* ---------- telas ---------- */
 function show(v){document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
- const nv=['foco','despejo','calma','compras'].includes(v)?'mais':v;document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.v===nv)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ const nv=['foco','despejo','calma','compras','treinos'].includes(v)?'mais':v;document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.v===nv)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  $('eu').classList.toggle('hide',!['hoje','mais','conta'].includes(v));v==='conta'?$('eu').setAttribute('aria-current','page'):$('eu').removeAttribute('aria-current');
  document.getElementById('hero').classList.toggle('hide',v!=='hoje');document.querySelector('.energy').classList.toggle('hide',v!=='hoje');$('verse').classList.toggle('hide',v!=='hoje');$('convite').classList.toggle('hide',v!=='hoje');window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 $('ajuda').onclick=()=>{location.href='../como-usar/'};
-document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)show(g.dataset.goto)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g){if(g.dataset.goto==='treinos'){trDx=new Date().getDay();renderTreinos()}show(g.dataset.goto)}});
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-done],[data-del],[data-focus],[data-step],[data-sdel],[data-mk],[data-min],[data-ed],[data-troca],[data-ev],[data-cc]');if(!t)return;
  if(t.dataset.cc){conclui(t.dataset.cc,t.dataset.ck);return}
@@ -1567,7 +1606,7 @@ function render(){renderWeek();
  const m=d.min||{};
  $('min').innerHTML=MIN.map((t,i)=>`<li class="task${m[i]?' done':''}" style="grid-template-columns:auto minmax(0,1fr)"><button class="chk" data-min="${i}" aria-label="Marcar"></button><div class="t">${t}</div></li>`).join('');
  senhaTela();fotoTela();renderCal();
- renderFin();renderVerse();renderStudy();renderShop();renderCharts();
+ renderFin();renderVerse();renderStudy();renderShop();renderTreinos();renderCharts();
  $('store').textContent=mode==='conta'?estado:'Salvo só neste aparelho. Para ver em outros, entre com Google em Minha conta.';
 }
 render();
