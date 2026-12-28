@@ -20,7 +20,7 @@ textarea{min-height:84px;resize:vertical}
 .op{display:flex;flex-wrap:wrap;gap:8px}.op label{margin:0;font-weight:400;border:1px solid #C9AFA3;padding:10px 14px;display:flex;gap:8px;align-items:center;min-height:46px;cursor:pointer}.op input{accent-color:#7A6258;width:18px;height:18px;margin:0}
 .op label:has(:checked){background:#E8D8CE;border-color:#7A6258}
 .n{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.n div{background:#FBF7F4;border:1px solid #DCC8BC;padding:14px}.n b{display:block;font:600 34px/1 "Cormorant Garamond",Georgia,serif}.n{margin-bottom:14px}
-.d{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;max-width:380px;margin:10px 0}.d i{height:16px;background:#E8D8CE}.d i.u{background:#7A6258}.d i.f{background:transparent;border:1px solid #DCC8BC}
+.d{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;max-width:380px;margin:10px 0}.d i{height:16px;background:#E8D8CE}.d i.u{background:#7A6258}.d i.f{background:transparent;border:1px solid #DCC8BC}
 .m{border-top:1px solid #DCC8BC;padding:14px 0}.m:first-of-type{border-top:0}.m pre{white-space:pre-wrap;font:15px/1.5 Mulish,Arial,sans-serif;margin:8px 0 12px;background:#F3EAE4;padding:12px}.m summary{cursor:pointer;font-weight:700;min-height:32px}
 dl{margin:10px 0 0}dt{font-weight:700;font-size:15px;margin-top:10px}dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}.tag{display:inline-block;background:#E8D8CE;padding:3px 10px;font-size:14px;margin:0 6px 6px 0}.tag.s{background:#7A6258;color:#FBF7F4}</style></head><body><main>
 <div class="card">
@@ -42,7 +42,7 @@ dl{margin:10px 0 0}dt{font-weight:700;font-size:15px;margin-top:10px}dd{margin:0
  <h2 style="margin:22px 0 10px">Participantes do teste</h2><div id="lista"></div>
 </div>
 </main><script src="../app/nuvem-f1805d06.js"></script><script>
-const D={ini:'2027-01-04',r1:'2027-01-10',r2:'2027-01-17',fim:'2027-01-17',limite:'2027-01-24'};
+const D={ini:'2026-12-27',r1:'2027-01-10',r2:'2027-01-17',fim:'2027-01-17',limite:'2027-01-24'};
 const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const $=i=>document.getElementById(i);
 const S='https://ritmododia.com.br/';
@@ -54,7 +54,7 @@ ${S}teste/
 
 No iPhone, abra pelo Safari. No Android ou no computador, abra pelo Chrome.
 
-Você já pode usar a partir de hoje. As perguntas abrem em 10 e em 17 de janeiro, e o próprio app avisa. Para ganhar o ano grátis, use entre 4 e 17 de janeiro e responda às duas rodadas. Você não precisa cadastrar cartão.
+Você já pode usar a partir de hoje. As perguntas abrem em 10 e em 17 de janeiro, e o próprio app avisa. Para ganhar o ano grátis, use o app antes do dia 10, use de novo entre os dias 10 e 17 e responda às duas rodadas. Você não precisa cadastrar cartão.
 
 Eu ainda estou melhorando o app, então alguma tela pode mudar até lá. Se algo der errado ou ficar confuso, me mande um print e diga qual é o seu aparelho.
 
@@ -71,7 +71,8 @@ ${S}teste/
 
 Obrigada por usar e por contar o que não funcionou. Sua conta e suas anotações continuam no mesmo lugar, e o uso segue grátis até a venda começar.`]];
 const PERG={entrou:'Entrou sem ajuda?',travou:'Onde travou',mais:'Tela mais usada',duvida:'Palavra ou botão com dúvida',continuar:'O que faria continuar',parar:'O que faria parar',faltou:'O que faltou',pagaria:'Pagaria?',quanto:'Quanto por mês (R$)',indicaria:'Indicaria para'};
-const dias=[...Array(14)].map((_,i)=>'2027-01-'+String(4+i).padStart(2,'0'));
+// de 27/12, quando as entradas abriram, até 17/01
+const dias=[...Array(22)].map((_,i)=>new Date(Date.UTC(2026,11,27+i)).toISOString().slice(0,10));
 const usados=p=>dias.filter(d=>(p.dias||[]).includes(d));
 const completa=p=>!!(p.r1&&p.r2&&usados(p).some(d=>d<D.r1)&&usados(p).some(d=>d>=D.r1));
 async function copia(t,b){const a=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){b.textContent='Não copiou'}setTimeout(()=>b.textContent=a,1800)}
@@ -81,8 +82,7 @@ let L=[];
 function mensagens(){const h=hoje();const vez=[...MS].reverse().find(m=>m[2]<=h)||MS[0];
  $('msgs').replaceChildren(...MS.map(m=>{const d=el('details','m'),s=el('summary',null,m[1]+' ('+m[2].slice(8)+'/'+m[2].slice(5,7)+')');if(m===vez)d.open=true;d.append(s,el('pre',null,m[3]),acoes(m[3]));return d}))}
 function agora(){const h=hoje(),n=L.length,f1=L.filter(p=>!p.r1).map(p=>p.nome),f2=L.filter(p=>!p.r2).map(p=>p.nome);
- return h<D.ini?'As entradas já estão abertas, e o teste conta a partir de segunda, 4 de janeiro. Inclua o e-mail na lista de convidados e depois envie a mensagem com o link. '+(n?'Já há '+n+(n>1?' pessoas inscritas.':' pessoa inscrita.'):'Ninguém se inscreveu ainda.')
- :h<D.r1?'Primeira semana em andamento. As perguntas abrem no domingo, 10.'
+ return h<D.r1?'As perguntas da primeira rodada abrem no domingo, 10 de janeiro. Para liberar alguém, inclua o e-mail na lista de convidados e depois envie a mensagem com o link. '+(n?'Já há '+n+(n>1?' pessoas inscritas.':' pessoa inscrita.'):'Ninguém se inscreveu ainda.')
  :h<D.r2?(f1.length?'Falta responder às perguntas da primeira semana: '+f1.join(', ')+'.':'Todos responderam à primeira rodada. A próxima abre no domingo, 17.')
  :h<=D.limite?(f2.length?'Falta responder às perguntas finais: '+f2.join(', ')+'.':'Todos responderam. Confira quem ganhou o ano grátis.')
  :'O teste terminou. Confira quem ganhou o ano grátis e baixe a planilha.'}
@@ -91,8 +91,8 @@ function pinta(){const abertos=new Set([...document.querySelectorAll('#lista det
  $('agora').textContent=agora();
  $('lista').replaceChildren(...(L.length?L.map(p=>{const c=el('div','card'),u=usados(p);
   c.append(el('h3',null,p.nome),el('p','p',p.email+' · '+(p.aparelhos||[]).join(', ')));
-  const g=el('div','d');g.setAttribute('role','img');g.setAttribute('aria-label','Usou em '+u.length+' de 14 dias');dias.forEach(d=>{const i=el('i',u.includes(d)?'u':d>hoje()?'f':'');i.title=d.slice(8)+'/01';g.append(i)});
-  c.append(g,el('p','p','Abriu o Ritmo do Dia em '+u.length+' dos 14 dias do teste.'));
+  const g=el('div','d');g.setAttribute('role','img');g.setAttribute('aria-label','Usou em '+u.length+' de '+dias.length+' dias');dias.forEach(d=>{const i=el('i',u.includes(d)?'u':d>hoje()?'f':'');i.title=d.slice(8)+'/'+d.slice(5,7);g.append(i)});
+  c.append(g,el('p','p','Abriu o Ritmo do Dia em '+u.length+' dos '+dias.length+' dias do teste.'));
   const t=el('div');t.append(el('span','tag'+(p.r1?' s':''),p.r1?'1ª rodada respondida':'1ª rodada pendente'),el('span','tag'+(p.r2?' s':''),p.r2?'Final respondida':'Final pendente'));
   if(p.presente)t.append(el('span','tag s','1 ano grátis confirmado'));else if(completa(p))t.append(el('span','tag','Cumpriu tudo para ganhar 1 ano'));c.append(t);
   if(p.r1||p.r2){const d=el('details','m');d.dataset.id=p.uid;d.open=abertos.has(p.uid);d.append(el('summary',null,'Ver respostas'));const dl=el('dl');[p.r1,p.r2].forEach(r=>r&&Object.keys(PERG).forEach(k=>{if(r[k])dl.append(el('dt',null,PERG[k]),el('dd',null,r[k]))}));d.append(dl);c.append(d)}
