@@ -304,7 +304,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
     <input id="e-tot" inputmode="numeric" placeholder="Total (ex.: 12)" aria-label="Total de partes">
     <select id="e-unit" aria-label="Partes"><option>aulas</option><option>capítulos</option><option>módulos</option><option>lições</option><option>páginas</option></select>
     <input class="full" id="e-goal" inputmode="numeric" placeholder="Meta de minutos por semana (opcional)" aria-label="Meta semanal em minutos">
-    <button class="primary full">Adicionar</button>
+    <button class="primary full">Adicionar</button><button type="button" class="ghost full" data-canc="f-mat">Cancelar</button>
    </form>
   </details>
  </div>
@@ -318,20 +318,21 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
 .item.done .t{text-decoration:line-through;color:var(--mute)}
 </style>
 <section class="view hide" id="v-compras">
+ <button class="ghost volta" data-volta>Voltar</button>
  <div class="card">
   <div class="cap"><h2>Compras</h2><span class="small" id="s-sum"></span></div>
   <div class="lists" id="s-lists" role="group" aria-label="Listas"></div>
   <form class="add" id="f-item" style="grid-template-columns:minmax(0,1fr) 84px">
    <input id="s-t" placeholder="O que comprar?" autocomplete="off" aria-label="Item">
    <input id="s-q" placeholder="Qtd." autocomplete="off" aria-label="Quantidade">
-   <button class="primary full">Adicionar</button>
+   <button class="primary full">Adicionar</button><button type="button" class="ghost full hide" data-canc="f-item">Cancelar</button>
   </form>
   <ul class="list" id="s-items"></ul>
   <div class="row" style="margin-top:14px;justify-content:flex-start"><button class="ghost" id="s-clear">Apagar os comprados</button><button class="ghost" id="s-reset">Desmarcar tudo</button></div>
  </div>
  <div class="card">
   <details class="later" id="s-nova"><summary>Adicionar lista</summary>
-   <form class="add" id="f-list" style="grid-template-columns:minmax(0,1fr);margin-top:8px"><input id="s-ln" placeholder="Nome (ex.: Mercado, Farmácia, Feira)" autocomplete="off" aria-label="Nome da lista"><button class="primary full">Adicionar</button></form>
+   <form class="add" id="f-list" style="grid-template-columns:minmax(0,1fr);margin-top:8px"><input id="s-ln" placeholder="Nome (ex.: Mercado, Farmácia, Feira)" autocomplete="off" aria-label="Nome da lista"><button class="primary full">Adicionar</button><button type="button" class="ghost full" data-canc="f-list">Cancelar</button></form>
    <div class="chips" id="s-quick"></div>
   </details>
   <button class="x" id="s-del" style="margin-top:6px">Apagar esta lista</button>
@@ -339,12 +340,13 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
 </section>
 
 <section class="view hide" id="v-treinos">
+ <button class="ghost volta" data-volta>Voltar</button>
  <div class="card">
   <div class="cap"><h2>Treinos</h2><span class="small" id="treino-sum"></span></div>
   <div class="trd" id="treino-dias" role="group" aria-label="Dia do treino"></div>
   <div class="cap" style="margin:16px 0 4px"><h3 id="treino-h" style="overflow-wrap:anywhere;min-width:0"></h3><button class="x" id="treino-nome" style="flex:none"></button></div>
   <ul class="list" id="treino-l"></ul>
-  <form class="add" id="f-treino" style="grid-template-columns:minmax(0,1fr);margin:12px 0 0"><input id="treino-t" placeholder="Qual exercício?" maxlength="120" autocomplete="off" aria-label="Exercício"><button class="primary full">Adicionar</button></form>
+  <form class="add" id="f-treino" style="grid-template-columns:minmax(0,1fr);margin:12px 0 0"><input id="treino-t" placeholder="Qual exercício?" maxlength="120" autocomplete="off" aria-label="Exercício"><button class="primary full">Adicionar</button><button type="button" class="ghost full hide" data-canc="f-treino">Cancelar</button></form>
   <p class="small" style="margin:12px 0 0">Toque no círculo quando fizer o exercício. Toda segunda-feira, os círculos voltam vazios.</p>
  </div>
 </section>
@@ -353,6 +355,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  <div class="bts"><button class="primary">Salvar</button><button type="button" class="ghost" id="treinoj-can">Cancelar</button></div></form></dialog>
 
 <style>
+.volta{justify-self:start;margin:0 0 12px}
 .trd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .trd button{background:var(--card2);color:var(--ink);min-height:44px;padding:0;font-size:14px;font-weight:700;border-radius:2px;box-shadow:none;min-width:0;letter-spacing:0;text-transform:none}
 .trd button[aria-pressed=true]{background:var(--olive);color:var(--on)}
@@ -396,6 +399,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
 </section>
 
 <section class="view hide" id="v-conta">
+ <button class="ghost volta" data-volta>Voltar</button>
  <div class="cap" style="padding:4px 4px 0"><h2>Minha conta</h2></div>
  <div class="card" id="conta" hidden>
   <div class="eu" id="ct-eu" hidden><span class="av" id="ct-av"></span><div><b id="ct-nome"></b><span id="ct-mail"></span></div></div>
@@ -422,6 +426,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
 </section>
 
 <section class="view hide" id="v-foco">
+ <button class="ghost volta" data-volta>Voltar</button>
  <div class="card">
   <div class="cap"><h2>Foco</h2><span class="small">uma coisa por vez</span></div>
   <div id="foco-empty" class="empty">Escolha uma tarefa em Hoje e toque em Focar.</div>
@@ -447,7 +452,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
   <p class="small" id="split-msg" style="margin-top:0">Tarefa grande trava. Escreva o primeiro passo bem pequeno: qual é a primeira coisa que suas mãos fazem?</p>
   <form class="add" id="f-step" style="grid-template-columns:minmax(0,1fr)">
    <input id="s-new" placeholder="Próximo passo pequeno" autocomplete="off" aria-label="Novo passo">
-   <button class="primary full">Adicionar</button>
+   <button class="primary full">Adicionar</button><button type="button" class="ghost full hide" data-canc="f-step">Cancelar</button>
   </form>
   <ul class="list" id="steps"></ul>
   <div class="row" style="margin-top:14px"><button class="primary" id="finish">Terminei a tarefa</button></div>
@@ -516,12 +521,12 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
   <div class="cap"><h2 style="font-size:27px">Hábitos</h2><div class="mnav"><button class="ghost" id="h-prev" aria-label="Semana anterior">‹</button><button class="ghost" id="h-next" aria-label="Próxima semana">›</button></div></div>
   <p class="small" id="h-sem" style="margin:0"></p>
   <div id="h-lista"></div>
-  <details class="later" id="h-det"><summary id="h-sum">Adicionar hábito</summary><form class="sform" id="f-hab"><input class="full" id="h-t" placeholder="Ex.: caminhar, ler, beber água" autocomplete="off" aria-label="Hábito"><label class="full">Vezes por semana<select id="h-n"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label><button class="primary full" id="h-ok">Adicionar</button><button type="button" class="ghost hide" id="h-can">Cancelar</button><button type="button" class="ghost hide" id="h-del">Apagar</button></form></details>
+  <details class="later" id="h-det"><summary id="h-sum">Adicionar hábito</summary><form class="sform" id="f-hab"><input class="full" id="h-t" placeholder="Ex.: caminhar, ler, beber água" autocomplete="off" aria-label="Hábito"><label class="full">Vezes por semana<select id="h-n"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label><button class="primary full" id="h-ok">Adicionar</button><button type="button" class="ghost full" id="h-can">Cancelar</button><button type="button" class="ghost full hide" id="h-del">Apagar</button></form></details>
  </div>
  <div class="card">
   <div class="cap"><h2 style="font-size:27px">Fixo todo mês</h2></div>
   <div id="w-fx"></div>
-  <details class="later" id="w-fdet"><summary id="w-fsum">Adicionar atividade do mês</summary><form class="sform" id="f-fx"><label class="full">O que é?<input id="w-ft" placeholder="Ex.: feira, consulta" autocomplete="off" required></label><label class="full">Que dia do mês?<input id="w-fd" type="number" inputmode="numeric" min="1" max="31" placeholder="De 1 a 31" required></label><button class="primary full" id="w-fok">Adicionar</button><button type="button" class="ghost full hide" id="w-fcan">Cancelar</button></form></details>
+  <details class="later" id="w-fdet"><summary id="w-fsum">Adicionar atividade do mês</summary><form class="sform" id="f-fx"><label class="full">O que é?<input id="w-ft" placeholder="Ex.: feira, consulta" autocomplete="off" required></label><label class="full">Que dia do mês?<input id="w-fd" type="number" inputmode="numeric" min="1" max="31" placeholder="De 1 a 31" required></label><button class="primary full" id="w-fok">Adicionar</button><button type="button" class="ghost full" id="w-fcan">Cancelar</button></form></details>
  </div>
 </section>
 
@@ -530,11 +535,12 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
 .dump textarea{min-height:120px;resize:vertical}
 </style>
 <section class="view hide" id="v-despejo">
+ <button class="ghost volta" data-volta>Voltar</button>
  <div class="card">
   <div class="cap"><h2>Anotar ideias</h2><span class="small">anote agora, organize depois</span></div>
   <form class="dump" id="f-dump">
    <textarea id="d-new" placeholder="Ideia, lembrete, preocupação, coisa para comprar..." aria-label="Ideia"></textarea>
-   <button class="primary">Adicionar</button>
+   <button class="primary">Adicionar</button><button type="button" class="ghost full hide" data-canc="f-dump">Cancelar</button>
   </form>
   <ul class="list" id="dumps"></ul>
  </div>
@@ -590,7 +596,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
    <p class="small full" style="margin:0">Escreva o banco onde fica seu dinheiro. Cada Pix, débito ou dinheiro que você anotar vai sendo descontado daqui.</p>
    <input id="q-name" placeholder="Banco (ex.: Caixa, Nubank)" autocomplete="off" aria-label="Nome do banco">
    <input id="q-ini" inputmode="decimal" placeholder="Saldo de hoje (R$)" aria-label="Saldo de hoje">
-   <button class="primary full">Adicionar</button>
+   <button class="primary full">Adicionar</button><button type="button" class="ghost full hide" data-canc="f-qacct">Cancelar</button>
   </form>
  </div>
  <div class="card">
@@ -607,7 +613,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
    <input id="m-src" class="hide" list="l-src" placeholder="Fonte (ex.: salário)" autocomplete="off" aria-label="Fonte da receita">
    <datalist id="l-acc"></datalist><datalist id="l-src"></datalist>
    <p class="small full hide" id="m-prev" style="margin:0"></p>
-   <button class="primary full">Adicionar</button>
+   <button class="primary full">Adicionar</button><button type="button" class="ghost full hide" data-canc="f-money">Cancelar</button>
    <p class="small full" id="m-ok" style="margin:0" aria-live="polite"></p>
   </form>
  </div>
@@ -622,7 +628,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
    <select id="b-r" aria-label="Repetir"><option value="m">Todo mês</option><option value="">Só uma vez</option></select>
    <input id="b-acc" list="l-acc" placeholder="Banco ou cartão" autocomplete="off" aria-label="Banco ou cartão para pagar">
    <label class="sens full hide" id="b-gl" for="b-g" style="margin-top:4px">Lembrar no Google Agenda <input type="checkbox" class="sw" id="b-g"></label>
-   <button class="primary full">Adicionar</button>
+   <button class="primary full">Adicionar</button><button type="button" class="ghost full" data-canc="f-bill">Cancelar</button>
   </form></details>
   <p class="small" id="b-msg" style="margin:8px 0 0"></p>
  </div>
@@ -668,7 +674,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
      <input id="c-name" placeholder="Nome (ex.: mercado, farmácia, lazer)" autocomplete="off" aria-label="Nome da categoria">
      <span class="small">Cor</span><div class="pick" id="c-colors" role="group" aria-label="Cor"></div>
      <span class="small">Ícone</span><div class="pick" id="c-icons" role="group" aria-label="Ícone"></div>
-     <button class="primary">Adicionar</button>
+     <button class="primary">Adicionar</button><button type="button" class="ghost full" data-canc="f-cat">Cancelar</button>
     </form>
    </details>
   </div>
@@ -685,7 +691,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
      <input class="full hide" id="a-lim" inputmode="decimal" placeholder="Limite do cartão (R$)" aria-label="Limite do cartão">
      <input class="hide" id="a-fecha" inputmode="numeric" placeholder="Dia que fecha" aria-label="Dia de fechamento da fatura">
      <input class="hide" id="a-vence" inputmode="numeric" placeholder="Dia que vence" aria-label="Dia de vencimento da fatura">
-     <button class="primary full">Adicionar</button>
+     <button class="primary full">Adicionar</button><button type="button" class="ghost full" data-canc="f-acct">Cancelar</button>
     </form>
    </details>
    <p class="small" style="margin:8px 0 0">Use só o nome do banco ou do cartão. O Ritmo do Dia não precisa de número de conta nem de cartão.</p>
@@ -702,7 +708,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
      <input id="dv-p" inputmode="numeric" placeholder="Já pagas (0)" aria-label="Parcelas já pagas">
      <input id="dv-d" inputmode="numeric" placeholder="Dia que vence" aria-label="Dia de vencimento">
      <input class="full" id="dv-acc" list="l-acc" placeholder="Qual banco ou cartão? (opcional)" autocomplete="off" aria-label="Banco ou cartão usado">
-     <button class="primary full">Adicionar</button>
+     <button class="primary full">Adicionar</button><button type="button" class="ghost full" data-canc="f-debt">Cancelar</button>
     </form>
    </details>
   </div>
@@ -715,6 +721,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
 #breath-t{position:relative;max-width:90px;text-align:center;line-height:1.1!important;font:700 20px Mulish,Arial,sans-serif;color:var(--on)}
 </style>
 <section class="view hide" id="v-calma">
+ <button class="ghost volta" data-volta>Voltar</button>
  <div class="card">
   <div class="cap"><h2>Calma</h2><span class="small">para quando tudo está demais</span></div>
   <div class="breath"><div id="ball"></div><span id="breath-t">Toque abaixo</span></div>
@@ -1071,7 +1078,7 @@ function abreCronograma(){if(!location.hash.startsWith('#cronograma=')||$('cron'
  $('cr-ok').classList.toggle('hide',!n);$('cr-no').textContent=n?'Agora não':'Fechar';$('cr-m').textContent='';$('cr-gl').classList.toggle('hide',mode!=='conta'||!n);$('cron').showModal()}
 // o quinto campo traz o nome anterior da tarefa: quem já a tem recebe o nome novo, sem repetir
 const crNovas=()=>crL.filter(o=>{const v=items.get(o.id);return !v||(o.antes&&v.t===o.antes&&!v.done)});
-const limpaHash=()=>history.replaceState(null,'',location.pathname+location.search);
+const limpaHash=()=>history.replaceState(history.state,'',location.pathname+location.search);
 addEventListener('hashchange',()=>{if(avPronto)abreCronograma()});
 $('cr-no').onclick=()=>$('cron').close();$('cron').onclose=()=>{limpaHash();mostraAviso()};
 $('cr-ok').onclick=async()=>{const velhas=[],novas=crNovas().map(({antes,...o})=>{const v=items.get(o.id);if(!v)return o;velhas.push(v);return{...v,t:o.t,ge:''}}),g=mode==='conta'&&$('cr-g').checked;$('cr-ok').classList.add('hide');$('cr-gl').classList.add('hide');$('cr-no').textContent='Fechar';
@@ -1251,7 +1258,7 @@ function renderFin(){
  if($('m-acc').dataset.auto!==''&&!$('m-acc').value)autoAcc();else prevBal();
  // contas
  const ac=all('acct').sort((a,b)=>a.at-b.at);$('accts').innerHTML=ac.length?ac.map(acctCard).join(''):'<div class="card"><p class="empty">Adicione seus bancos e cartões para ver saldo e faturas.</p></div>';
- $('a-add').open=!ac.length||$('a-add').open;
+ $('a-add').open=!ac.length&&!$('a-add').dataset.nao||$('a-add').open;
  // dívidas
  const ds=all('debt').sort((a,b)=>(a.paid>=a.n)-(b.paid>=b.n)||a.at-b.at),left=ds.reduce((t,d)=>t+(d.n-d.paid)*d.v,0);
  $('d-sum').textContent=left?'falta pagar '+brl(left):'';
@@ -1260,7 +1267,7 @@ function renderFin(){
   <div class="meter"><i style="width:${d.paid/d.n*100}%;background:var(--olive)"></i></div>
   <div class="m">${d.paid} de ${d.n} parcelas de ${brl(d.v)} pagas${!done&&nd?' · próxima '+nd.slice(8)+'/'+nd.slice(5,7):''}${d.acc?' · '+esc(d.acc):''}</div>
   <div class="twin">${done?'':`<button class="pay" data-dpay="${esc(d.id)}">Paguei a parcela</button>`}${d.paid?`<button class="ghost" style="min-height:40px" data-dundo="${esc(d.id)}">Desfazer</button>`:''}<button class="ghost" style="min-height:40px" data-del="${esc(d.id)}">Apagar dívida</button></div></div></li>`}).join(''):'<li class="empty">Nenhuma dívida cadastrada.</li>';
- $('d-add').open=!ds.length||$('d-add').open;
+ $('d-add').open=!ds.length&&!$('d-add').dataset.nao||$('d-add').open;
 }
 
 /* ---------- versículo do dia ---------- */
@@ -1290,7 +1297,7 @@ function renderStudy(){
   <div class="kv small"><span>${wm} min nesta semana${m.goal?' de '+m.goal:''}</span>${m.goal&&wm>=m.goal?'<span class="pos">meta da semana feita</span>':''}</div>
   ${m.goal?`<div class="meter"><i style="width:${Math.min(100,wm/m.goal*100)}%;background:var(--olive)"></i></div>`:''}
   <div class="chips"><button data-mp="${esc(m.id)}">+1 ${esc((m.unit||'aula').replace(/s$/,''))}</button>${m.done?`<button data-mm="${esc(m.id)}" aria-label="Tirar uma">−1</button>`:''}${[15,30,45,60].map(n=>`<button data-ms="${esc(m.id)}" data-min="${n}">+${n} min</button>`).join('')}</div></div>`}).join(''):'<p class="empty">Adicione sua primeira matéria ou curso abaixo.</p>';
- $('e-add').open=!ms.length||$('e-add').open;
+ $('e-add').open=!ms.length&&!$('e-add').dataset.nao||$('e-add').open;
 }
 
 /* ---------- compras ---------- */
@@ -1309,7 +1316,7 @@ function renderShop(){
  const ls=all('clist').sort((a,b)=>a.at-b.at);if(!curList||!items.get(curList))curList=ls[0]?.id||null;
  $('s-lists').innerHTML=ls.map(l=>`<button data-l="${esc(l.id)}" aria-pressed="${l.id===curList}">${esc(l.name)} · ${all('citem').filter(i=>i.list===l.id&&!i.done).length}</button>`).join('');
  $('s-quick').innerHTML=QUICK.filter(q=>!ls.some(l=>l.name===q)).map(q=>`<button type="button" data-q="${q}">${q}</button>`).join('');
- $('s-nova').open=!ls.length||$('s-nova').open;$('s-del').classList.toggle('hide',!curList);
+ $('s-nova').open=!ls.length&&!$('s-nova').dataset.nao||$('s-nova').open;$('s-del').classList.toggle('hide',!curList);
  const its=all('citem').filter(i=>i.list===curList).sort((a,b)=>(a.done-b.done)||a.at-b.at),left=its.filter(i=>!i.done).length;
  $('s-sum').textContent=its.length?left+(left===1?' item falta':' itens faltam'):'';
  $('s-items').innerHTML=its.length?its.map(i=>`<li class="item${i.done?' done':''} task" style="grid-template-columns:auto minmax(0,1fr) auto"><button class="chk" data-ci2="${esc(i.id)}" aria-label="${i.done?'Comprado':'Falta comprar'}: ${esc(i.t)}"></button><div><div class="t">${esc(i.t)}</div>${i.q?`<div class="m">${esc(i.q)}</div>`:''}</div><button class="x" data-del="${esc(i.id)}" aria-label="Apagar ${esc(i.t)}">Apagar</button></li>`).join(''):`<li class="empty">${ls.length?'Lista vazia. Escreva acima o que vai comprar.':'Escreva acima o primeiro item. Ele entra numa lista Mercado.'}</li>`;
@@ -1485,8 +1492,33 @@ function renderCal(){
  $('evs-box').classList.toggle('hide',!feitos.length);$('evs-sum').textContent='Concluídas ('+feitos.length+')';$('today-dia').innerHTML=td.filter(e=>!e.h).map(e=>evRow(e,tk,true)).join('');$('evs-resto').innerHTML=feitos.map(e=>evRow(e,tk)).join('');
 }
 
+/* ---------- cancelar ---------- */
+// limpa o que foi digitado e fecha o quadro; nas telas em que o campo fica sempre à vista, o botão só aparece quando há algo escrito
+const ESCRITO={'f-money':['m-val','m-desc','m-src'],'f-item':['s-t','s-q'],'f-treino':['treino-t'],'f-step':['s-new'],'f-dump':['d-new'],'f-qacct':['q-name','q-ini']};
+function cancVe(){for(const f in ESCRITO)document.querySelector(`[data-canc="${f}"]`).classList.toggle('hide',!ESCRITO[f].some(i=>$(i).value.trim()))}
+document.addEventListener('input',cancVe);document.addEventListener('submit',()=>setTimeout(cancVe));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-canc]');if(!b)return;const f=b.dataset.canc,d=b.closest('details');$(f).reset();
+ if(f==='f-money'){document.querySelector('.seg [data-k=out]').click();$('m-acc').dataset.auto='1';$('m-ok').textContent=''}
+ if(f==='f-acct')document.querySelector('[data-at=conta]').click();
+ if(f==='f-bill'){$('b-d').value=dayKey();$('b-msg').textContent=''}
+ if(f==='f-cat'){cColor=COLORS[0];cIcon='carrinho';drawPick()}
+ if(d){d.dataset.nao=1;d.open=false}cancVe()});
+
 /* ---------- telas ---------- */
-function show(v){document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
+// caminho até a tela atual: Hoje, depois uma tela do menu, depois uma tela aberta dentro de outra. O botão voltar do aparelho segue esse caminho
+const DENTRO=['foco','despejo','calma','compras','treinos','conta'];
+let cam=['hoje'],indo=false;history.replaceState({p:cam},'');
+// janela aberta conta como mais um passo, para o voltar fechar só a janela. No iPhone e iPad não: lá a ida ao Google sai da página logo depois de fechar a janela
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+const janela=()=>[...document.querySelectorAll('dialog[open]')].pop();
+function anda(){if(indo)return;const s=history.state||{},j=!IOS&&janela()?1:0,h=(s.p||['hoje']).length+(s.j||0),n=cam.length+j,o={p:cam,j};if(n>h)history.pushState(o,'');else if(n===h)history.replaceState(o,'');else{indo=true;history.go(n-h)}}
+if(!IOS){const mo=new MutationObserver(anda);document.querySelectorAll('dialog').forEach(d=>mo.observe(d,{attributes:true,attributeFilter:['open']}))}
+function show(v){const era=cam[cam.length-1];if(v!==era){cam=v==='hoje'?['hoje']:DENTRO.includes(v)?[...cam.filter(x=>!DENTRO.includes(x)),v]:['hoje',v];anda()}mostra(v)}
+addEventListener('popstate',e=>{if(indo){indo=false;anda();return}
+ const d=janela();if(d){if(d.id!=='tranca'&&d.id!=='origem')d.close();anda();return}
+ cam=e.state&&e.state.p||['hoje'];mostra(cam[cam.length-1])});
+document.addEventListener('click',e=>{if(e.target.closest('[data-volta]'))history.back()});
+function mostra(v){document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
  const nv=['foco','despejo','calma','compras','treinos'].includes(v)?'mais':v;document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.v===nv)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  $('eu').classList.toggle('hide',!['hoje','mais','conta'].includes(v));v==='conta'?$('eu').setAttribute('aria-current','page'):$('eu').removeAttribute('aria-current');
  document.getElementById('hero').classList.toggle('hide',v!=='hoje');document.querySelector('.energy').classList.toggle('hide',v!=='hoje');$('verse').classList.toggle('hide',v!=='hoje');$('convite').classList.toggle('hide',v!=='hoje');window.scrollTo(0,0)}
@@ -1530,13 +1562,13 @@ $('f-rot').onsubmit=e=>{e.preventDefault();const t=$('w-t').value.trim(),dias=WO
 $('w-can').onclick=()=>{wForm();$('w-det').open=false};
 $('w-del').onclick=()=>{const o=items.get(wEd);if(o)apaga('"'+rotHoje(o).t+'"',()=>{wForm();$('w-det').open=false;del(o.id)},'Sai de todos os dias e de todas as semanas.')};
 let fEd=null;
-function fForm(o){fEd=o?o.id:null;$('w-ft').value=o?o.t:'';$('w-fd').value=o&&o.dia||'';$('w-fsum').textContent=o?'Mudar atividade do mês':'Adicionar atividade do mês';$('w-fok').textContent=o?'Salvar':'Adicionar';$('w-fcan').classList.toggle('hide',!o)}
+function fForm(o){fEd=o?o.id:null;$('w-ft').value=o?o.t:'';$('w-fd').value=o&&o.dia||'';$('w-fsum').textContent=o?'Mudar atividade do mês':'Adicionar atividade do mês';$('w-fok').textContent=o?'Salvar':'Adicionar';}
 function fAbre(o){show('semana');fForm(o);$('w-fdet').open=true;$('w-fdet').scrollIntoView({block:'center'})}
 $('w-fcan').onclick=()=>{fForm();$('w-fdet').open=false};
 $('w-fx').onclick=e=>{const b=e.target.closest('[data-fx]'),o=b&&items.get(b.dataset.fx);if(o)fAbre(o)};
 $('f-fx').onsubmit=e=>{e.preventDefault();const t=$('w-ft').value.trim(),dia=+$('w-fd').value;if(!t||!(dia>=1&&dia<=31))return;put({...(fEd&&items.get(fEd)||{id:'fixo-'+uid(),k:'fixo',at:Date.now()}),t,dia});fForm();$('w-fdet').open=false};
 let hs=0,hEd=null;
-function hForm(o){hEd=o?o.id:null;$('h-t').value=o?o.t:'';$('h-n').value=o?o.n:3;$('h-sum').textContent=o?'Mudar hábito':'Adicionar hábito';$('h-ok').textContent=o?'Salvar':'Adicionar';$('h-del').textContent='Apagar';$('h-can').classList.toggle('hide',!o);$('h-del').classList.toggle('hide',!o)}
+function hForm(o){hEd=o?o.id:null;$('h-t').value=o?o.t:'';$('h-n').value=o?o.n:3;$('h-sum').textContent=o?'Mudar hábito':'Adicionar hábito';$('h-ok').textContent=o?'Salvar':'Adicionar';$('h-del').textContent='Apagar';$('h-del').classList.toggle('hide',!o)}
 $('h-prev').onclick=()=>{hs--;renderHab()};$('h-next').onclick=()=>{hs++;renderHab()};
 $('h-lista').onclick=e=>{const b=e.target.closest('[data-hd],[data-hed]');if(!b)return;if(b.dataset.hed){const o=items.get(b.dataset.hed);if(o){hForm(o);$('h-det').open=true}return}
  const [id,k]=b.dataset.hd.split('|'),o=items.get(id);if(!o)return;const f={...(o.f||{})};if(f[k])delete f[k];else f[k]=1;put({...o,f})};
@@ -1598,7 +1630,7 @@ function render(){renderWeek();
  const bl=all('bill').map(b=>[b,billState(b)]).sort((a,b)=>(a[1].paid-b[1].paid)||a[1].due.localeCompare(b[1].due));
  $('bills').innerHTML=bl.length?bl.map(([b])=>billRow(b)).join(''):'<li class="empty">Nenhuma conta a pagar. Toque em Adicionar conta a pagar.</li>';
  const opn=bl.filter(([,s])=>!s.paid);$('bills-sum').textContent=opn.length?brl(opn.reduce((t,[b])=>t+b.v,0))+' em aberto':'';
- $('b-add').open=!bl.length||$('b-add').open;
+ $('b-add').open=!bl.length&&!$('b-add').dataset.nao||$('b-add').open;
  const soon=opn.filter(([,s])=>daysTo(s.due)<=3);
  $('today-bills').innerHTML=soon.map(([b,s])=>`<li class="task"><span class="hr" style="color:var(--terra);font:14px/1.3 Mulish,Arial,sans-serif!important">conta a<br>pagar</span><div><div class="t">${esc(b.t)} · ${brl(b.v)}</div><div class="m ${daysTo(s.due)<0?'late':''}">${whenTxt(s.due)}</div></div><button class="ghost" data-goto="dinheiro">Ver</button></li>`).join('');
  $('moves').innerHTML=ms.length?ms.map(o=>`<li class="task" style="grid-template-columns:minmax(0,1fr) auto auto"><div><div class="t ${o.dir==='in'?'pos':'neg'}">${o.dir==='in'?'+':'−'} ${brl(o.v)}</div><div class="m">${esc(o.area)}${o.t?' · '+esc(o.t):''}${o.pay?' · '+esc(o.pay):''}${o.parc?' '+esc(o.parc)+' (total '+brl(o.total)+')':''}${o.pay==='Crédito'&&o.g?' · fatura de '+new Date(o.mon+'-15T12:00').toLocaleDateString('pt-BR',{month:'long'}):''}${o.acc?(o.dir==='in'?' · entrou em ':' · saiu de ')+esc(o.acc):''}${o.src?' · fonte: '+esc(o.src):''} · ${o.day.slice(8)}/${o.day.slice(5,7)}</div></div><button class="ghost" style="min-height:40px;padding:0 12px" data-del="${esc(o.id)}" aria-label="Apagar lançamento de ${brl(o.v)}">Apagar</button></li>`).join(''):'<li class="empty">Anote cada gasto na hora, com dois toques. No fim do mês, o total já está pronto.</li>';
