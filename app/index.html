@@ -238,6 +238,10 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  <div class="bts"><button class="primary">Salvar</button><button type="button" class="ghost" id="se-nao">Agora não</button></div></form></dialog>
 <dialog class="jan" id="origem" aria-labelledby="or-h"><h2 id="or-h" tabindex="-1" autofocus style="outline:none">Como você conheceu o Ritmo do Dia?</h2>
  <div class="bts" id="or-l"></div><p class="small" style="margin:14px 0 0">Só usamos a resposta para saber onde divulgar.</p></dialog>
+<dialog class="jan" id="brr" aria-labelledby="brr-h"><form id="f-brr"><h2 id="brr-h">Barra de baixo</h2>
+ <p class="small" style="margin:0 0 8px">Marque até 4 telas. Hoje e Mais ficam sempre na barra. As telas que você não marcar ficam em Mais.</p>
+ <div id="brr-l"></div><p class="small" id="brr-m" role="status" style="margin:10px 0 0;min-height:1.4em"></p>
+ <div class="bts"><button class="primary">Salvar</button><button type="button" class="ghost" id="brr-can">Cancelar</button></div></form></dialog>
 <dialog class="jan" id="apg" aria-labelledby="ap-h"><h2 id="ap-h"></h2><p id="ap-t"></p>
  <div class="bts"><button class="primary" id="ap-sim">Apagar</button><button class="ghost" id="ap-nao">Não apagar</button></div></dialog>
 <dialog class="jan" id="cron" aria-labelledby="cr-h"><h2 id="cr-h">Colocar cronograma no Ritmo do Dia?</h2><p id="cr-t"></p>
@@ -319,7 +323,6 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
 .item.done .t{text-decoration:line-through;color:var(--mute)}
 </style>
 <section class="view hide" id="v-compras">
- <button class="ghost volta" data-volta>Voltar</button>
  <div class="card">
   <div class="cap"><h2>Compras</h2><span class="small" id="s-sum"></span></div>
   <div class="lists" id="s-lists" role="group" aria-label="Listas"></div>
@@ -341,7 +344,6 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
 </section>
 
 <section class="view hide" id="v-treinos">
- <button class="ghost volta" data-volta>Voltar</button>
  <div class="card">
   <div class="cap"><h2>Treinos</h2><span class="small" id="treino-sum"></span></div>
   <div class="trd" id="treino-dias" role="group" aria-label="Dia do treino"></div>
@@ -356,7 +358,6 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  <div class="bts"><button class="primary">Salvar</button><button type="button" class="ghost" id="treinoj-can">Cancelar</button></div></form></dialog>
 
 <style>
-.volta{justify-self:start;margin:0 0 12px}
 .trd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .trd button{background:var(--card2);color:var(--ink);min-height:44px;padding:0;font-size:14px;font-weight:700;border-radius:2px;box-shadow:none;min-width:0;letter-spacing:0;text-transform:none}
 .trd button[aria-pressed=true]{background:var(--olive);color:var(--on)}
@@ -370,13 +371,10 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
 </style>
 <section class="view hide" id="v-mais">
  <div class="cap" style="padding:4px 4px 0"><h2>Mais</h2></div>
- <div class="tiles">
-  <button data-goto="foco"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg></i><b>Foco</b><span>Timer e uma tarefa por vez</span></button>
-  <button data-goto="compras"><i><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></i><b>Compras</b><span>Listas para o comércio</span></button>
-  <button data-goto="despejo"><i><svg viewBox="0 0 24 24"><path d="M5 4h14v12H9l-4 4z"/></svg></i><b>Anotar ideias</b><span>Tire as ideias da cabeça</span></button>
-  <button data-goto="calma"><i><svg viewBox="0 0 24 24"><path d="M3 15c3-3 6 3 9 0s6 3 9 0M3 10c3-3 6 3 9 0s6 3 9 0"/></svg></i><b>Calma</b><span>Respirar e o mínimo do dia</span></button>
-  <button data-goto="treinos" style="grid-column:1/-1"><i><svg viewBox="0 0 24 24"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/></svg></i><b>Treinos</b><span>Seus exercícios em cada dia da semana</span></button>
+ <div class="tiles" id="mais-t"></div>
+ <div class="tiles" style="margin-top:12px">
   <button id="ajuda" style="grid-column:1/-1"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></i><b>Como usar</b><span>Vídeos curtos, um para cada assunto</span></button>
+  <button id="brr-abre" style="grid-column:1/-1"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15h18M8 17.5h.01M12 17.5h.01M16 17.5h.01"/></svg></i><b>Barra de baixo</b><span>Escolha as telas que ficam na barra</span></button>
  </div>
  <div class="card" id="instalar" hidden style="margin-top:16px">
   <h2 style="font-size:26px">Ícone na tela do aparelho</h2>
@@ -400,7 +398,6 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
 </section>
 
 <section class="view hide" id="v-conta">
- <button class="ghost volta" data-volta>Voltar</button>
  <div class="cap" style="padding:4px 4px 0"><h2>Minha conta</h2></div>
  <div class="card" id="conta" hidden>
   <div class="eu" id="ct-eu" hidden><span class="av" id="ct-av"></span><div><b id="ct-nome"></b><span id="ct-mail"></span></div></div>
@@ -427,7 +424,6 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
 </section>
 
 <section class="view hide" id="v-foco">
- <button class="ghost volta" data-volta>Voltar</button>
  <div class="card">
   <div class="cap"><h2>Foco</h2><span class="small">uma coisa por vez</span></div>
   <div id="foco-empty" class="empty">Escolha uma tarefa em Hoje e toque em Focar.</div>
@@ -536,7 +532,6 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
 .dump textarea{min-height:120px;resize:vertical}
 </style>
 <section class="view hide" id="v-despejo">
- <button class="ghost volta" data-volta>Voltar</button>
  <div class="card">
   <div class="cap"><h2>Anotar ideias</h2><span class="small">anote agora, organize depois</span></div>
   <form class="dump" id="f-dump">
@@ -722,7 +717,6 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
 #breath-t{position:relative;max-width:90px;text-align:center;line-height:1.1!important;font:700 20px Mulish,Arial,sans-serif;color:var(--on)}
 </style>
 <section class="view hide" id="v-calma">
- <button class="ghost volta" data-volta>Voltar</button>
  <div class="card">
   <div class="cap"><h2>Calma</h2><span class="small">para quando tudo está demais</span></div>
   <div class="breath"><div id="ball"></div><span id="breath-t">Toque abaixo</span></div>
@@ -804,9 +798,13 @@ nav .in{background:#3B2F2A!important;border:0!important;border-radius:4px!import
 nav button{color:#E8D8CE!important;font-weight:600!important;letter-spacing:.03em}
 nav button i{background:none!important;box-shadow:none!important}
 nav button[aria-current=page]{color:#FBF7F4!important}
+nav .vh{pointer-events:auto;display:block;width:100%;max-width:560px;min-height:46px;margin:0 auto 8px;background:#FBF7F4!important;color:#3B2F2A!important;border:1px solid #B98F88;border-radius:4px;font-size:15px;letter-spacing:0;white-space:normal}
+nav .vh.hide{display:none}
+nav .in button[data-v=despejo]{white-space:normal}
+body.dentro{padding-bottom:54px}
 nav button[aria-current=page] i,nav button[data-v][aria-current=page] i{background:#B98F88!important;color:#3B2F2A!important}
 </style>
-<nav aria-label="Telas"><div class="in">
+<nav aria-label="Telas"><button class="vh hide" id="vh">Voltar para Hoje</button><div class="in">
  <button data-v="hoje" aria-current="page"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></i>Hoje</button>
  <button data-v="semana"><i><svg viewBox="0 0 24 24"><path d="M4 6h3M4 12h3M4 18h3M11 6h9M11 12h9M11 18h6"/></svg></i>Semana</button>
  <button data-v="agenda"><i><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></i>Agenda</button>
@@ -816,7 +814,7 @@ nav button[aria-current=page] i,nav button[data-v][aria-current=page] i{backgrou
 </div></nav>
 <script>
 // encolhe a letra das abas até todos os nomes caberem inteiros
-(()=>{const nav=document.querySelector('nav .in');const fit=()=>{const bs=[...nav.querySelectorAll('button')];bs.forEach(b=>b.style.fontSize='');let f=parseFloat(getComputedStyle(bs[0]).fontSize);while(f>9&&bs.some(b=>b.scrollWidth>b.clientWidth+1)){f-=.5;bs.forEach(b=>b.style.fontSize=f+'px')}};fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit)})();
+(()=>{const nav=document.querySelector('nav .in');const fit=()=>{const bs=[...nav.querySelectorAll('button')];bs.forEach(b=>b.style.fontSize='');let f=parseFloat(getComputedStyle(bs[0]).fontSize);while(f>9&&bs.some(b=>b.scrollWidth>b.clientWidth+1)){f-=.5;bs.forEach(b=>b.style.fontSize=f+'px')}};fit();window.ajustaBarra=fit;addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit)})();
 </script>
 <script>
 {
@@ -1505,27 +1503,52 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-canc]');if
  if(f==='f-cat'){cColor=COLORS[0];cIcon='carrinho';drawPick()}
  if(d){d.dataset.nao=1;d.open=false}cancVe()});
 
+/* ---------- barra de baixo ---------- */
+// cada pessoa escolhe até 4 telas; as outras aparecem em Mais
+const TELAS={
+ semana:['Semana','Rotina, hábitos e o que é fixo','<path d="M4 6h3M4 12h3M4 18h3M11 6h9M11 12h9M11 18h6"/>'],
+ agenda:['Agenda','Calendário do mês','<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>'],
+ estudos:['Estudos','Matérias e minutos de estudo','<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 7h6"/>'],
+ dinheiro:['Dinheiro','O que entra, o que sai e contas','<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>'],
+ foco:['Foco','Timer e uma tarefa por vez','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>'],
+ compras:['Compras','Listas para o comércio','<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>'],
+ despejo:['Anotar ideias','Tire as ideias da cabeça','<path d="M5 4h14v12H9l-4 4z"/>'],
+ calma:['Calma','Respirar e o mínimo do dia','<path d="M3 15c3-3 6 3 9 0s6 3 9 0M3 10c3-3 6 3 9 0s6 3 9 0"/>'],
+ treinos:['Treinos','Seus exercícios em cada dia da semana','<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>']};
+const barra=()=>{const o=items.get('cfg-barra');return Object.keys(TELAS).filter(k=>(o&&o.v||['semana','agenda','estudos','dinheiro']).includes(k))};
+const svgT=k=>`<i><svg viewBox="0 0 24 24">${TELAS[k][2]}</svg></i>`;
+let barraK=null;
+function renderBarra(){const b=barra(),k=b.join();if(k===barraK)return;barraK=k;const n=document.querySelector('nav .in');
+ n.querySelectorAll('button').forEach(x=>{if(TELAS[x.dataset.v])x.remove()});n.querySelector('[data-v=mais]').insertAdjacentHTML('beforebegin',b.map(t=>`<button data-v="${t}">${svgT(t)}${TELAS[t][0]}</button>`).join(''));
+ n.style.gridTemplateColumns=`repeat(${b.length+2},minmax(0,1fr))`;ajustaBarra();
+ const f=Object.keys(TELAS).filter(t=>!b.includes(t));$('mais-t').innerHTML=f.map((t,i)=>`<button data-goto="${t}"${f.length%2&&i===f.length-1?' style="grid-column:1/-1"':''}>${svgT(t)}<b>${TELAS[t][0]}</b><span>${TELAS[t][1]}</span></button>`).join('');marcaNav()}
+const brrN=()=>[...document.querySelectorAll('#brr-l input:checked')];
+$('brr-abre').onclick=()=>{const b=barra();$('brr-m').textContent='';$('brr-l').innerHTML=Object.keys(TELAS).map(t=>`<label class="sens" for="brr-${t}">${TELAS[t][0]} <input type="checkbox" class="sw" id="brr-${t}" value="${t}"${b.includes(t)?' checked':''}></label>`).join('');$('brr').showModal()};
+$('brr-l').onchange=e=>{const c=brrN().length>4;if(c)e.target.checked=false;$('brr-m').textContent=c?'A barra já tem 4 telas. Desmarque uma para marcar outra.':''};
+$('brr-can').onclick=()=>$('brr').close();
+$('f-brr').onsubmit=e=>{e.preventDefault();put({id:'cfg-barra',k:'cfg',v:brrN().map(x=>x.value)});$('brr').close()};
+
 /* ---------- telas ---------- */
 // caminho até a tela atual: Hoje, depois uma tela do menu, depois uma tela aberta dentro de outra. O botão voltar do aparelho segue esse caminho
-const DENTRO=['foco','despejo','calma','compras','treinos','conta'];
+const dentro=v=>v==='conta'||!!TELAS[v]&&!barra().includes(v);
 let cam=['hoje'],indo=false;history.replaceState({p:cam},'');
 // janela aberta conta como mais um passo, para o voltar fechar só a janela. No iPhone e iPad não: lá a ida ao Google sai da página logo depois de fechar a janela
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 const janela=()=>[...document.querySelectorAll('dialog[open]')].pop();
 function anda(){if(indo)return;const s=history.state||{},j=!IOS&&janela()?1:0,h=(s.p||['hoje']).length+(s.j||0),n=cam.length+j,o={p:cam,j};if(n>h)history.pushState(o,'');else if(n===h)history.replaceState(o,'');else{indo=true;history.go(n-h)}}
 if(!IOS){const mo=new MutationObserver(anda);document.querySelectorAll('dialog').forEach(d=>mo.observe(d,{attributes:true,attributeFilter:['open']}))}
-function show(v){const era=cam[cam.length-1];if(v!==era){cam=v==='hoje'?['hoje']:DENTRO.includes(v)?[...cam.filter(x=>!DENTRO.includes(x)),v]:['hoje',v];anda()}mostra(v)}
+function show(v){const era=cam[cam.length-1];if(v!==era){cam=v==='hoje'?['hoje']:dentro(v)?[...cam.filter(x=>!dentro(x)),v]:['hoje',v];anda()}if(v==='treinos'){trDx=new Date().getDay();renderTreinos()}mostra(v)}
 addEventListener('popstate',e=>{if(indo){indo=false;anda();return}
  const d=janela();if(d){if(d.id!=='tranca'&&d.id!=='origem')d.close();anda();return}
  cam=e.state&&e.state.p||['hoje'];mostra(cam[cam.length-1])});
-document.addEventListener('click',e=>{if(e.target.closest('[data-volta]'))history.back()});
+function marcaNav(){const v=cam[cam.length-1],nv=TELAS[v]&&dentro(v)?'mais':v;document.querySelectorAll('nav .in button').forEach(b=>{if(b.dataset.v===nv)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('vh').classList.toggle('hide',v==='hoje');document.body.classList.toggle('dentro',v!=='hoje')}
 function mostra(v){document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
- const nv=['foco','despejo','calma','compras','treinos'].includes(v)?'mais':v;document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.v===nv)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ marcaNav();
  $('eu').classList.toggle('hide',!['hoje','mais','conta'].includes(v));v==='conta'?$('eu').setAttribute('aria-current','page'):$('eu').removeAttribute('aria-current');
  document.getElementById('hero').classList.toggle('hide',v!=='hoje');document.querySelector('.energy').classList.toggle('hide',v!=='hoje');$('verse').classList.toggle('hide',v!=='hoje');$('convite').classList.toggle('hide',v!=='hoje');window.scrollTo(0,0)}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+document.querySelector('nav .in').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};$('vh').onclick=()=>show('hoje');
 $('ajuda').onclick=()=>{location.href='../como-usar/'};
-document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g){if(g.dataset.goto==='treinos'){trDx=new Date().getDay();renderTreinos()}show(g.dataset.goto)}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)show(g.dataset.goto)});
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-done],[data-del],[data-focus],[data-step],[data-sdel],[data-mk],[data-min],[data-ed],[data-troca],[data-ev],[data-cc]');if(!t)return;
  if(t.dataset.cc){conclui(t.dataset.cc,t.dataset.ck);return}
@@ -1586,7 +1609,7 @@ function renderWeek(){renderHab();const h=new Date().getDay();
 
 /* ---------- desenho ---------- */
 const MSG={0:['Como está sua energia hoje?','Escolha uma. O app mostra só o que cabe nela.'],1:['Energia baixa','Só uma tarefa importa hoje. O resto espera, sem culpa.'],2:['Energia média','Até três tarefas. Comece pela menor.'],3:['Energia alta','Até cinco tarefas. Lembre de parar para comer.']};
-function render(){renderWeek();
+function render(){renderBarra();renderWeek();
  const d=today(),cap=capacity();
  document.querySelectorAll('.bat button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.e===d.e));
  $('sens').checked=!!d.sens;
