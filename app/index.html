@@ -238,8 +238,8 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  <div class="bts"><button class="primary">Salvar</button><button type="button" class="ghost" id="se-nao">Agora não</button></div></form></dialog>
 <dialog class="jan" id="origem" aria-labelledby="or-h"><h2 id="or-h" tabindex="-1" autofocus style="outline:none">Como você conheceu o Ritmo do Dia?</h2>
  <div class="bts" id="or-l"></div><p class="small" style="margin:14px 0 0">Só usamos a resposta para saber onde divulgar.</p></dialog>
-<dialog class="jan" id="brr" aria-labelledby="brr-h"><form id="f-brr"><h2 id="brr-h">Barra de baixo</h2>
- <p class="small" style="margin:0 0 8px">Marque até 4 telas. Hoje e Mais ficam sempre na barra. As telas que você não marcar ficam em Mais.</p>
+<dialog class="jan" id="brr" aria-labelledby="brr-h"><form id="f-brr"><h2 id="brr-h">Meus atalhos</h2>
+ <p class="small" style="margin:0 0 8px">Marque até 4 telas. Elas ficam embaixo, entre Hoje e Mais. As telas que você não marcar ficam em Mais.</p>
  <div id="brr-l"></div><p class="small" id="brr-m" role="status" style="margin:10px 0 0;min-height:1.4em"></p>
  <div class="bts"><button class="primary">Salvar</button><button type="button" class="ghost" id="brr-can">Cancelar</button></div></form></dialog>
 <dialog class="jan" id="apg" aria-labelledby="ap-h"><h2 id="ap-h"></h2><p id="ap-t"></p>
@@ -374,7 +374,7 @@ dialog.jan .bts{display:grid;gap:8px;margin-top:18px}
  <div class="tiles" id="mais-t"></div>
  <div class="tiles" style="margin-top:12px">
   <button id="ajuda" style="grid-column:1/-1"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></i><b>Como usar</b><span>Vídeos curtos, um para cada assunto</span></button>
-  <button id="brr-abre" style="grid-column:1/-1"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15h18M8 17.5h.01M12 17.5h.01M16 17.5h.01"/></svg></i><b>Barra de baixo</b><span>Escolha as telas que ficam na barra</span></button>
+  <button id="brr-abre" style="grid-column:1/-1"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15h18M8 17.5h.01M12 17.5h.01M16 17.5h.01"/></svg></i><b>Meus atalhos</b><span>Escolha as telas que ficam embaixo</span></button>
  </div>
  <div class="card" id="instalar" hidden style="margin-top:16px">
   <h2 style="font-size:26px">Ícone na tela do aparelho</h2>
@@ -1503,7 +1503,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-canc]');if
  if(f==='f-cat'){cColor=COLORS[0];cIcon='carrinho';drawPick()}
  if(d){d.dataset.nao=1;d.open=false}cancVe()});
 
-/* ---------- barra de baixo ---------- */
+/* ---------- meus atalhos (barra de baixo) ---------- */
 // cada pessoa escolhe até 4 telas; as outras aparecem em Mais
 const TELAS={
  semana:['Semana','Rotina, hábitos e o que é fixo','<path d="M4 6h3M4 12h3M4 18h3M11 6h9M11 12h9M11 18h6"/>'],
@@ -1524,7 +1524,7 @@ function renderBarra(){const b=barra(),k=b.join();if(k===barraK)return;barraK=k;
  const f=Object.keys(TELAS).filter(t=>!b.includes(t));$('mais-t').innerHTML=f.map((t,i)=>`<button data-goto="${t}"${f.length%2&&i===f.length-1?' style="grid-column:1/-1"':''}>${svgT(t)}<b>${TELAS[t][0]}</b><span>${TELAS[t][1]}</span></button>`).join('');marcaNav()}
 const brrN=()=>[...document.querySelectorAll('#brr-l input:checked')];
 $('brr-abre').onclick=()=>{const b=barra();$('brr-m').textContent='';$('brr-l').innerHTML=Object.keys(TELAS).map(t=>`<label class="sens" for="brr-${t}">${TELAS[t][0]} <input type="checkbox" class="sw" id="brr-${t}" value="${t}"${b.includes(t)?' checked':''}></label>`).join('');$('brr').showModal()};
-$('brr-l').onchange=e=>{const c=brrN().length>4;if(c)e.target.checked=false;$('brr-m').textContent=c?'A barra já tem 4 telas. Desmarque uma para marcar outra.':''};
+$('brr-l').onchange=e=>{const c=brrN().length>4;if(c)e.target.checked=false;$('brr-m').textContent=c?'Você já marcou 4 telas. Desmarque uma para marcar outra.':''};
 $('brr-can').onclick=()=>$('brr').close();
 $('f-brr').onsubmit=e=>{e.preventDefault();put({id:'cfg-barra',k:'cfg',v:brrN().map(x=>x.value)});$('brr').close()};
 
